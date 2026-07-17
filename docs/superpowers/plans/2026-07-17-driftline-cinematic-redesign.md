@@ -19,6 +19,7 @@
 - `public/images/driftline/featured-collection.webp` — wet gear macro for the featured collection.
 - `public/images/driftline/field-journal.webp` — Colorado river editorial image.
 - `public/images/driftline/about-river.webp` — About page image.
+- `public/images/driftline/catalog/*.webp` — seven category-specific product still lifes.
 - `public/images/driftline/ASSET-SOURCES.md` — source or generation provenance and alt guidance.
 - `src/lib/data/brand.ts` — navigation, trust, featured product, and editorial content.
 - `src/lib/data/catalog.ts` — grouping and selection helpers over existing `Product[]`.
@@ -282,6 +283,16 @@ export const brandImages = {
   journal: '/images/driftline/field-journal.webp',
   about: '/images/driftline/about-river.webp',
 } as const;
+
+export const catalogImages = {
+  'line-storage': '/images/driftline/catalog/line-storage.webp',
+  'hook-boxes': '/images/driftline/catalog/hook-boxes.webp',
+  'lure-storage': '/images/driftline/catalog/lure-storage.webp',
+  tools: '/images/driftline/catalog/tools.webp',
+  'tackle-bags': '/images/driftline/catalog/tackle-bags.webp',
+  waterproof: '/images/driftline/catalog/waterproof.webp',
+  electronics: '/images/driftline/catalog/electronics.webp',
+} as const;
 ```
 
 - [ ] **Step 5: Generate and store five fitted image assets**
@@ -300,6 +311,12 @@ Use the selected Option 3 mock as the visual reference. Generate:
    distant angler, landscape-first.
 5. `about-river.webp`, 1800×1350: hands organizing compact fishing gear beside
    a tailwater, documentary tone.
+6. Seven 1400×1400 category still lifes under `catalog/`: line spools and wraps;
+   premium fly/hook boxes; lure organizers; pliers/forceps/scissors; tackle
+   bags; waterproof pouches/cases; compact fish-finding and lighting
+   electronics. Each uses a clean warm-stone or wet-rock setting, Obsidian /
+   Moss / Ember accents, no rods or reels, and enough negative space for a
+   consistent square crop.
 
 Save locally and convert to WebP without stretching. Create
 `public/images/driftline/ASSET-SOURCES.md` listing for each asset: generation
@@ -624,6 +641,9 @@ Maintain local selected product state initialized from `product`. Render:
 - a secondary quick-add icon/button that adds the selected SKU through the
   existing store and opens the existing drawer.
 
+Use `catalogImages[selected.category]` for the visible card and cart image so no
+offline SVG placeholder appears in the redesigned catalog.
+
 Do not show a full-width black Add to Cart pill on every card.
 
 - [ ] **Step 2: Implement the mobile filter dialog**
@@ -723,6 +743,8 @@ Mobile:
 - specifications and related products.
 
 Keep the existing `handleAdd` payload and cart drawer behavior.
+Build the gallery from the category image plus the relevant featured-collection
+and field image where appropriate; do not render `productImage(...)` data URIs.
 
 - [ ] **Step 3: Verify interaction**
 
