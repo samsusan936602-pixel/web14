@@ -7,7 +7,7 @@ import { CartDrawer } from '@/components/CartDrawer';
 export const metadata: Metadata = {
   title: 'Driftline — Premium Fishing Lifestyle Gear',
   description:
-    'Premium storage, organization & tools built for life on the water. A fishing lifestyle brand based in Colorado.',
+    'Premium fishing storage, tools, and field-ready gear designed in Colorado for considered days on the water.',
 };
 
 export default function RootLayout({
@@ -18,6 +18,12 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className="bg-ivory font-sans text-ink antialiased">
+        <a
+          href="#main-content"
+          className="fixed left-4 top-4 z-[100] -translate-y-24 rounded-lg bg-ink px-4 py-3 font-semibold text-ivory transition-transform focus:translate-y-0"
+        >
+          Skip to main content
+        </a>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -29,7 +35,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
         <Nav />
-        <main>{children}</main>
+        <main id="main-content">{children}</main>
         <Footer />
         <CartDrawer />
       </body>
