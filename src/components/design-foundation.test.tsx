@@ -1,5 +1,12 @@
 import { render, screen } from '@testing-library/react';
+import {
+  Children,
+  isValidElement,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
 import { beforeAll, describe, expect, it, vi } from 'vitest';
+import RootLayout from '@/app/layout';
 import { IconButton } from './IconButton';
 import { MediaFrame } from './MediaFrame';
 import { Reveal } from './Reveal';
@@ -107,7 +114,7 @@ describe('SectionIntro', () => {
 });
 
 describe('Reveal', () => {
-  it('preserves children without hiding or translating them initially', () => {
+  it('preserves children with an explicitly visible baseline', () => {
     render(
       <Reveal>
         <p>Visible expedition story</p>
@@ -116,9 +123,29 @@ describe('Reveal', () => {
 
     const content = screen.getByText('Visible expedition story');
     expect(content).toBeVisible();
-    expect(content.parentElement).not.toHaveStyle({ opacity: '0' });
-    expect(content.parentElement).not.toHaveStyle({
-      transform: 'translateY(18px)',
+    expect(content.parentElement).toHaveStyle({
+      opacity: '1',
+      transform: 'translateY(0)',
     });
+  });
+});
+
+describe('RootLayout', () => {
+  it('reveals the skip link only for visible keyboard focus', () => {
+    const root = RootLayout({ children: <p>Page content</p> });
+    const body = root.props.children as ReactElement<{
+      children: ReactNode;
+    }>;
+    const skipLink = Children.toArray(body.props.children).find(
+      (
+        child
+      ): child is ReactElement<{ href?: string; className?: string }> =>
+        isValidElement<{ href?: string; className?: string }>(child) &&
+        child.props.href === '#main-content'
+    );
+    const classes = skipLink?.props.className?.split(' ') ?? [];
+
+    expect(classes).toContain('focus-visible:translate-y-0');
+    expect(classes).not.toContain('focus:translate-y-0');
   });
 });
