@@ -1,4 +1,5 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { StrictMode } from 'react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { allProducts } from '@/lib/data/products';
@@ -197,6 +198,73 @@ describe('HomePage', () => {
     expect(
       await screen.findByRole('link', { name: /Tackle Tote/ })
     ).toHaveAttribute('href', '/product/tackle-tote-moss');
+  });
+
+  it('ignores an older StrictMode request that resolves after the current request', async () => {
+    const olderRequest = deferred<typeof allProducts>();
+    const newerRequest = deferred<typeof allProducts>();
+    getProductsMock
+      .mockReturnValueOnce(olderRequest.promise)
+      .mockReturnValueOnce(newerRequest.promise);
+
+    render(
+      <StrictMode>
+        <HomePage />
+      </StrictMode>
+    );
+
+    await waitFor(() => expect(getProductsMock).toHaveBeenCalledTimes(2));
+    await act(async () => {
+      newerRequest.resolve(allProducts);
+      await newerRequest.promise;
+    });
+    expect(
+      await screen.findByRole('link', { name: /Tackle Tote/ })
+    ).toHaveAttribute('href', '/product/tackle-tote-moss');
+
+    await act(async () => {
+      olderRequest.resolve([]);
+      await olderRequest.promise;
+    });
+
+    expect(
+      screen.getByRole('link', { name: /Tackle Tote/ })
+    ).toHaveAttribute('href', '/product/tackle-tote-moss');
+    expect(
+      screen.queryByText('The field selection is being restocked.')
+    ).not.toBeInTheDocument();
+  });
+
+  it('does not consume or report errors from a catalog result after unmount', async () => {
+    const request = deferred<typeof allProducts>();
+    const catalogRead = vi.fn();
+    const lateProducts = new Proxy([] as typeof allProducts, {
+      get(target, property, receiver) {
+        if (property === Symbol.iterator) catalogRead();
+        return Reflect.get(target, property, receiver);
+      },
+    });
+    const consoleError = vi
+      .spyOn(console, 'error')
+      .mockImplementation(() => undefined);
+    getProductsMock.mockReturnValue(request.promise);
+
+    const { unmount } = render(<HomePage />);
+    await waitFor(() => expect(getProductsMock).toHaveBeenCalledTimes(1));
+    unmount();
+
+    try {
+      await act(async () => {
+        request.resolve(lateProducts);
+        await request.promise;
+        await Promise.resolve();
+      });
+
+      expect(catalogRead).not.toHaveBeenCalled();
+      expect(consoleError).not.toHaveBeenCalled();
+    } finally {
+      consoleError.mockRestore();
+    }
   });
 
   it('offers a useful collection action when no products are available', async () => {

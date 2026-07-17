@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
@@ -75,23 +75,48 @@ export default function HomePage() {
     status: 'loading',
     products: [],
   });
+  const mountedRef = useRef(false);
+  const requestIdRef = useRef(0);
 
   const loadBestsellers = useCallback(async () => {
-    setCatalog({ status: 'loading', products: [] });
+    const requestId = ++requestIdRef.current;
+
+    if (mountedRef.current) {
+      setCatalog({ status: 'loading', products: [] });
+    }
 
     try {
       const products = await api.getProducts({ sort: 'rating' });
+
+      if (
+        !mountedRef.current ||
+        requestId !== requestIdRef.current
+      ) {
+        return;
+      }
+
       setCatalog({
         status: 'success',
         products: selectFeaturedVariants(products),
       });
     } catch {
-      setCatalog({ status: 'error', products: [] });
+      if (
+        mountedRef.current &&
+        requestId === requestIdRef.current
+      ) {
+        setCatalog({ status: 'error', products: [] });
+      }
     }
   }, []);
 
   useEffect(() => {
+    mountedRef.current = true;
     void loadBestsellers();
+
+    return () => {
+      mountedRef.current = false;
+      requestIdRef.current += 1;
+    };
   }, [loadBestsellers]);
 
   return (
