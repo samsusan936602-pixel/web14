@@ -123,7 +123,7 @@ export default function HomePage() {
     <div className="overflow-hidden bg-ivory">
       <section
         aria-labelledby="home-hero-title"
-        className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink text-ivory sm:min-h-[min(900px,100svh)]"
+        className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink text-ivory sm:min-h-[720px] lg:min-h-[640px]"
       >
         <MediaFrame
           desktopSrc={brandImages.heroDesktop}
@@ -138,7 +138,7 @@ export default function HomePage() {
           className="absolute inset-0 -z-10 bg-black/35 sm:bg-black/20"
         />
 
-        <div className="mx-auto flex w-full max-w-7xl flex-col justify-end px-5 pb-10 pt-32 sm:px-8 sm:pb-14 lg:min-h-[min(900px,100svh)] lg:px-12 lg:pb-12">
+        <div className="mx-auto flex w-full max-w-7xl flex-col justify-end px-5 pb-10 pt-32 sm:px-8 sm:pb-14 lg:min-h-[640px] lg:px-12 lg:pb-12">
           <div className="max-w-2xl">
             <p className="eyebrow text-white/75">{hero.eyebrow}</p>
             <h1

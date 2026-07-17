@@ -18,6 +18,7 @@ output/
 
 # Local worktrees
 .worktrees/
+tsconfig.tsbuildinfo
 
 # System and editor files
 .DS_Store
