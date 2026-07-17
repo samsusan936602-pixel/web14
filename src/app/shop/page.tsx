@@ -36,6 +36,12 @@ const catalogGridClasses =
   'grid grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3';
 
 type SortOption = NonNullable<ProductQuery['sort']>;
+const sortOptions: readonly SortOption[] = [
+  'featured',
+  'price-asc',
+  'price-desc',
+  'rating',
+];
 
 function parseMax(value: string | null) {
   if (!value) return defaultMax;
@@ -44,12 +50,19 @@ function parseMax(value: string | null) {
   return Math.min(defaultMax, Math.max(10, parsed));
 }
 
+function parseSort(value: string | null): SortOption {
+  return sortOptions.includes(value as SortOption)
+    ? (value as SortOption)
+    : 'featured';
+}
+
 function ShopInner() {
   const params = useSearchParams();
   const router = useRouter();
+  const push = router.push;
   const paramsString = params.toString();
   const cat = params.get('cat') || '';
-  const sort = (params.get('sort') || 'featured') as SortOption;
+  const sort = parseSort(params.get('sort'));
   const tag = params.get('tag') || '';
   const searchParam = params.get('q') || '';
   const max = parseMax(params.get('max'));
@@ -59,13 +72,29 @@ function ShopInner() {
   const [error, setError] = useState(false);
   const [retryKey, setRetryKey] = useState(0);
   const [search, setSearch] = useState(searchParam);
+  const [desktopMaxDraft, setDesktopMaxDraft] = useState(max);
+  const [mobileMaxDraft, setMobileMaxDraft] = useState(max);
   const [filterOpen, setFilterOpen] = useState(false);
   const requestGeneration = useRef(0);
   const mounted = useRef(false);
+  const queryDraft = useRef(new URLSearchParams(paramsString));
+  const observedParams = useRef(paramsString);
+  const pendingQuery = useRef<string | null>(null);
+
+  if (observedParams.current !== paramsString) {
+    observedParams.current = paramsString;
+    if (
+      pendingQuery.current === null ||
+      pendingQuery.current === paramsString
+    ) {
+      queryDraft.current = new URLSearchParams(paramsString);
+      if (pendingQuery.current === paramsString) pendingQuery.current = null;
+    }
+  }
 
   const setQuery = useCallback(
     (key: string, value: string) => {
-      const next = new URLSearchParams(paramsString);
+      const next = new URLSearchParams(queryDraft.current.toString());
       if (
         !value ||
         (key === 'sort' && value === 'featured') ||
@@ -76,15 +105,21 @@ function ShopInner() {
         next.set(key, value);
       }
       const query = next.toString();
-      router.push(query ? `/shop?${query}` : '/shop');
+      queryDraft.current = next;
+      pendingQuery.current = query;
+      push(query ? `/shop?${query}` : '/shop');
     },
-    [paramsString, router]
+    [push]
   );
 
   const resetFilters = useCallback(() => {
     setSearch('');
-    router.push('/shop');
-  }, [router]);
+    setDesktopMaxDraft(defaultMax);
+    setMobileMaxDraft(defaultMax);
+    queryDraft.current = new URLSearchParams();
+    pendingQuery.current = '';
+    push('/shop');
+  }, [push]);
 
   useEffect(() => {
     mounted.current = true;
@@ -98,12 +133,25 @@ function ShopInner() {
   }, [searchParam]);
 
   useEffect(() => {
+    setDesktopMaxDraft(max);
+    setMobileMaxDraft(max);
+  }, [max]);
+
+  useEffect(() => {
     if (search === searchParam) return;
     const timeout = window.setTimeout(() => {
       setQuery('q', search.trim());
     }, 250);
     return () => window.clearTimeout(timeout);
   }, [search, searchParam, setQuery]);
+
+  useEffect(() => {
+    if (desktopMaxDraft === max) return;
+    const timeout = window.setTimeout(() => {
+      setQuery('max', String(desktopMaxDraft));
+    }, 250);
+    return () => window.clearTimeout(timeout);
+  }, [desktopMaxDraft, max, setQuery]);
 
   useEffect(() => {
     const generation = ++requestGeneration.current;
@@ -182,12 +230,17 @@ function ShopInner() {
     products.length === 1 ? 'variant' : 'variants'
   }`;
 
-  const filters = (idPrefix: string) => (
+  const filters = (
+    idPrefix: string,
+    priceValue: number,
+    onPriceChange: (value: number) => void
+  ) => (
     <FilterControls
       idPrefix={idPrefix}
       cat={cat}
       tag={tag}
-      max={max}
+      priceValue={priceValue}
+      onPriceChange={onPriceChange}
       setQuery={setQuery}
     />
   );
@@ -311,7 +364,7 @@ function ShopInner() {
             aria-label="Catalog filters"
             className="hidden border-r border-line pr-6 md:block"
           >
-            {filters('desktop')}
+            {filters('desktop', desktopMaxDraft, setDesktopMaxDraft)}
           </aside>
 
           <section aria-label="Catalog results" className="min-w-0">
@@ -368,11 +421,16 @@ function ShopInner() {
         onClose={() => setFilterOpen(false)}
         activeCount={activeFilters.length}
         onClear={resetFilters}
+        onApply={() => {
+          if (mobileMaxDraft !== max) {
+            setQuery('max', String(mobileMaxDraft));
+          }
+        }}
         resultLabel={
           loading ? 'View results' : `View ${groups.length} ${groups.length === 1 ? 'result' : 'results'}`
         }
       >
-        {filters('mobile')}
+        {filters('mobile', mobileMaxDraft, setMobileMaxDraft)}
       </FilterDrawer>
     </div>
   );
@@ -382,13 +440,15 @@ function FilterControls({
   idPrefix,
   cat,
   tag,
-  max,
+  priceValue,
+  onPriceChange,
   setQuery,
 }: {
   idPrefix: string;
   cat: string;
   tag: string;
-  max: number;
+  priceValue: number;
+  onPriceChange: (value: number) => void;
   setQuery: (key: string, value: string) => void;
 }) {
   return (
@@ -457,7 +517,7 @@ function FilterControls({
         >
           Price
           <span className="font-sans text-xs normal-case tracking-normal text-muted">
-            Up to {formatUSD(max)}
+            Up to {formatUSD(priceValue)}
           </span>
         </label>
         <input
@@ -467,8 +527,8 @@ function FilterControls({
           min={10}
           max={defaultMax}
           step={5}
-          value={max}
-          onChange={(event) => setQuery('max', event.target.value)}
+          value={priceValue}
+          onChange={(event) => onPriceChange(Number(event.target.value))}
           className="mt-4 min-h-11 w-full accent-ember"
         />
       </div>

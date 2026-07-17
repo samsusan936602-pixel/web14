@@ -1,4 +1,11 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { api } from '@/lib/api/client';
@@ -97,6 +104,21 @@ describe('ShopPage', () => {
     );
   });
 
+  it('falls back to featured when the URL sort value is not supported', async () => {
+    navigation.query = 'sort=unexpected';
+    getProductsMock.mockResolvedValue([]);
+
+    render(<ShopPage />);
+
+    await screen.findByText(/No gear systems match/i);
+    expect(getProductsMock).toHaveBeenCalledWith(
+      expect.objectContaining({ sort: 'featured' })
+    );
+    expect(
+      screen.getByRole('combobox', { name: 'Sort products' })
+    ).toHaveValue('featured');
+  });
+
   it('updates URL queries from category, tag, price, sort, and debounced search controls', async () => {
     const user = userEvent.setup();
     getProductsMock.mockResolvedValue(allProducts);
@@ -112,27 +134,125 @@ describe('ShopPage', () => {
     await user.click(
       within(filters).getByRole('button', { name: 'Filter by waterproof' })
     );
-    expect(navigation.push).toHaveBeenLastCalledWith('/shop?tag=waterproof');
+    expect(navigation.push).toHaveBeenLastCalledWith(
+      '/shop?cat=tools&tag=waterproof'
+    );
 
     fireEvent.change(within(filters).getByLabelText('Maximum price'), {
       target: { value: '95' },
     });
-    expect(navigation.push).toHaveBeenLastCalledWith('/shop?max=95');
+    await waitFor(() =>
+      expect(navigation.push).toHaveBeenLastCalledWith(
+        '/shop?cat=tools&tag=waterproof&max=95'
+      )
+    );
 
     await user.selectOptions(
       screen.getByRole('combobox', { name: 'Sort products' }),
       'rating'
     );
-    expect(navigation.push).toHaveBeenLastCalledWith('/shop?sort=rating');
+    expect(navigation.push).toHaveBeenLastCalledWith(
+      '/shop?cat=tools&tag=waterproof&max=95&sort=rating'
+    );
 
     await user.type(
       screen.getByRole('searchbox', { name: 'Search gear' }),
       'fly'
     );
     await waitFor(
-      () => expect(navigation.push).toHaveBeenLastCalledWith('/shop?q=fly'),
+      () =>
+        expect(navigation.push).toHaveBeenLastCalledWith(
+          '/shop?cat=tools&tag=waterproof&max=95&sort=rating&q=fly'
+        ),
       { timeout: 1000 }
     );
+  });
+
+  it('composes rapid category, tag, and debounced search updates atomically', async () => {
+    const user = userEvent.setup();
+    getProductsMock.mockResolvedValue(allProducts);
+    render(<ShopPage />);
+    await screen.findByText('26 gear systems');
+    const filters = screen.getByRole('complementary', {
+      name: 'Catalog filters',
+    });
+
+    await user.click(within(filters).getByRole('button', { name: 'Tools' }));
+    await user.click(
+      within(filters).getByRole('button', { name: 'Filter by waterproof' })
+    );
+
+    expect(navigation.push).toHaveBeenNthCalledWith(1, '/shop?cat=tools');
+    expect(navigation.push).toHaveBeenNthCalledWith(
+      2,
+      '/shop?cat=tools&tag=waterproof'
+    );
+
+    await user.type(
+      screen.getByRole('searchbox', { name: 'Search gear' }),
+      'fly'
+    );
+    await waitFor(
+      () =>
+        expect(navigation.push).toHaveBeenLastCalledWith(
+          '/shop?cat=tools&tag=waterproof&q=fly'
+        ),
+      { timeout: 1000 }
+    );
+  });
+
+  it('debounces desktop price changes into one final navigation and API refresh', async () => {
+    getProductsMock.mockResolvedValue(allProducts);
+    navigation.push.mockImplementation((url: string) => {
+      navigation.query = url.split('?')[1] ?? '';
+    });
+    const { rerender } = render(<ShopPage />);
+    await screen.findByText('26 gear systems');
+    const price = within(
+      screen.getByRole('complementary', { name: 'Catalog filters' })
+    ).getByLabelText('Maximum price');
+
+    vi.useFakeTimers();
+    try {
+      fireEvent.change(price, { target: { value: '120' } });
+      fireEvent.change(price, { target: { value: '105' } });
+      fireEvent.change(price, { target: { value: '95' } });
+
+      expect(navigation.push).not.toHaveBeenCalled();
+      act(() => vi.advanceTimersByTime(249));
+      expect(navigation.push).not.toHaveBeenCalled();
+      act(() => vi.advanceTimersByTime(1));
+      expect(navigation.push).toHaveBeenCalledTimes(1);
+      expect(navigation.push).toHaveBeenLastCalledWith('/shop?max=95');
+    } finally {
+      vi.useRealTimers();
+    }
+
+    rerender(<ShopPage />);
+    await waitFor(() => expect(getProductsMock).toHaveBeenCalledTimes(2));
+    expect(getProductsMock).toHaveBeenLastCalledWith(
+      expect.objectContaining({ max: 95 })
+    );
+  });
+
+  it('commits a mobile price draft only when viewing results', async () => {
+    const user = userEvent.setup();
+    getProductsMock.mockResolvedValue(allProducts);
+    render(<ShopPage />);
+    await screen.findByText('26 gear systems');
+    await user.click(screen.getByRole('button', { name: 'Open filters' }));
+    const drawer = screen.getByRole('dialog', { name: 'Filters' });
+
+    fireEvent.change(within(drawer).getByLabelText('Maximum price'), {
+      target: { value: '95' },
+    });
+    expect(navigation.push).not.toHaveBeenCalled();
+
+    await user.click(
+      within(drawer).getByRole('button', { name: 'View 26 results' })
+    );
+    expect(navigation.push).toHaveBeenCalledOnce();
+    expect(navigation.push).toHaveBeenLastCalledWith('/shop?max=95');
   });
 
   it('shows active filters, removes them individually, and clears without a trailing query', async () => {

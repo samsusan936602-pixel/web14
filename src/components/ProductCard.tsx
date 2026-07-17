@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Plus, ShoppingBag, Star } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import type { Product } from '@/lib/api/types';
 import { catalogImages } from '@/lib/data/brand';
 import { formatUSD } from '@/lib/format';
@@ -23,10 +23,14 @@ const colorClasses: Record<string, string> = {
 
 export function ProductCard({
   product,
-  variants = [product],
+  variants,
   priority = false,
 }: ProductCardProps) {
   const [selected, setSelected] = useState(product);
+  const availableVariants = useMemo(
+    () => variants ?? [product],
+    [product, variants]
+  );
   const add = useCart((state) => state.add);
   const setCart = useUI((state) => state.setCart);
   const color = selected.attributes.Color;
@@ -113,13 +117,13 @@ export function ProductCard({
           </p>
         </div>
 
-        {variants.length > 1 && (
+        {availableVariants.length > 1 && (
           <div
             role="group"
             aria-label={`Colors for ${selected.title}`}
             className="mt-4 flex flex-wrap gap-2"
           >
-            {variants.map((variant) => {
+            {availableVariants.map((variant) => {
               const variantColor = variant.attributes.Color;
               const isSelected = variant.id === selected.id;
 
