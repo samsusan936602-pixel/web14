@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { featuredProductSlugs } from './brand';
 import { allProducts } from './products';
 import { groupCatalogProducts, pickProductsBySlug } from './catalog';
 
@@ -20,6 +21,21 @@ describe('groupCatalogProducts', () => {
       'Moss',
     ]);
   });
+
+  it('preserves group insertion order for interleaved products', () => {
+    const byId = new Map(allProducts.map((product) => [product.id, product]));
+    const reordered = [
+      byId.get('fly-box-classic-ink'),
+      byId.get('line-wraps-pro-moss'),
+      byId.get('fly-box-classic-moss'),
+      byId.get('line-wraps-pro-ink'),
+    ].filter((product) => product !== undefined);
+
+    expect(groupCatalogProducts(reordered).map((group) => group.slug)).toEqual([
+      'fly-box-classic',
+      'line-wraps-pro',
+    ]);
+  });
 });
 
 describe('pickProductsBySlug', () => {
@@ -30,6 +46,18 @@ describe('pickProductsBySlug', () => {
         'fly-box-classic',
         'line-wraps-pro',
       ]).map((product) => product.id)
+    ).toEqual([
+      'tackle-tote-ink',
+      'fly-box-classic-ink',
+      'line-wraps-pro-ink',
+    ]);
+  });
+
+  it('accepts the readonly featured product selection', () => {
+    expect(
+      pickProductsBySlug(allProducts, featuredProductSlugs).map(
+        (product) => product.id
+      )
     ).toEqual([
       'tackle-tote-ink',
       'fly-box-classic-ink',

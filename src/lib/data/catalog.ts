@@ -1,4 +1,4 @@
-import { Product } from '@/lib/api/types';
+import type { Product } from '@/lib/api/types';
 
 export interface CatalogProduct {
   slug: string;
@@ -8,7 +8,9 @@ export interface CatalogProduct {
 
 const baseSlug = (id: string) => id.replace(/-(ink|moss|amber)$/, '');
 
-export function groupCatalogProducts(products: Product[]): CatalogProduct[] {
+export function groupCatalogProducts(
+  products: readonly Product[]
+): CatalogProduct[] {
   const groups = new Map<string, Product[]>();
 
   for (const product of products) {
@@ -24,8 +26,8 @@ export function groupCatalogProducts(products: Product[]): CatalogProduct[] {
 }
 
 export function pickProductsBySlug(
-  products: Product[],
-  slugs: string[]
+  products: readonly Product[],
+  slugs: readonly string[]
 ): Product[] {
   const grouped = groupCatalogProducts(products);
   return slugs.flatMap(
