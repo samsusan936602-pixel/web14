@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Product } from '@/lib/api/types';
 import { useCart } from '@/lib/store/cart';
@@ -8,6 +8,7 @@ import { useUI } from '@/lib/store/ui';
 import { formatUSD } from '@/lib/format';
 import { ProductCard } from '@/components/ProductCard';
 import { Reveal } from '@/components/Reveal';
+import { groupCatalogProducts } from '@/lib/data/catalog';
 
 export function ProductView({
   product,
@@ -22,6 +23,7 @@ export function ProductView({
   const [added, setAdded] = useState(false);
   const add = useCart((s) => s.add);
   const setCart = useUI((s) => s.setCart);
+  const relatedGroups = useMemo(() => groupCatalogProducts(related), [related]);
 
   const colorOptions = product.variants[0]?.options ?? [];
 
@@ -148,8 +150,12 @@ export function ProductView({
             <h2 className="font-serif text-3xl">You may also like</h2>
           </Reveal>
           <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-3">
-            {related.map((p) => (
-              <ProductCard key={p.id} product={p} />
+            {relatedGroups.map((group) => (
+              <ProductCard
+                key={group.slug}
+                product={group.primary}
+                variants={group.variants}
+              />
             ))}
           </div>
         </section>
