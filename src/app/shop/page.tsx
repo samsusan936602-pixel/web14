@@ -211,10 +211,11 @@ function ShopInner() {
             {!loading && !error && (
               <p className="flex flex-wrap items-center gap-2 text-sm text-muted">
                 <span className="font-semibold text-ink">{countLabel}</span>
-                <span aria-hidden="true">·</span>
-                <span>{variantLabel}</span>
-                {!allView && (
-                  <span className="sr-only">in the filtered catalog</span>
+                {allView && (
+                  <>
+                    <span aria-hidden="true">·</span>
+                    <span>{variantLabel}</span>
+                  </>
                 )}
               </p>
             )}

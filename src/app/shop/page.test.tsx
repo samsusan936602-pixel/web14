@@ -75,6 +75,7 @@ describe('ShopPage', () => {
     render(<ShopPage />);
 
     await screen.findByText('1 gear system');
+    expect(screen.queryByText('2 variants')).not.toBeInTheDocument();
     expect(getProductsMock).toHaveBeenCalledWith({
       category: 'tools',
       sort: 'rating',
