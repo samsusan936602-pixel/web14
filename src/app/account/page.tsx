@@ -33,12 +33,12 @@ export default function AccountPage() {
 
   if (user) {
     return (
-      <div className="mx-auto max-w-2xl px-4 py-16">
-        <h1 className="font-serif text-4xl">Welcome, {user.name}</h1>
-        <p className="mt-2 text-muted">{user.email}</p>
+      <main className="min-h-[70vh] bg-bone">
+        <header className="bg-ink text-bone"><div className="mx-auto max-w-5xl px-5 py-16 sm:px-8"><p className="text-xs font-semibold uppercase tracking-[.22em] text-amber">Field account</p><h1 className="mt-3 font-serif text-5xl">Welcome, {user.name}</h1><p className="mt-3 text-bone/55">{user.email}</p></div></header>
+        <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8">
 
-        <div className="mt-8 rounded-xl border border-line bg-white p-6">
-          <h2 className="font-serif text-xl">Account</h2>
+        <div className="max-w-2xl border-t-2 border-ink bg-ivory p-6">
+          <h2 className="font-serif text-2xl">Account</h2>
           <dl className="mt-4 space-y-2 text-sm">
             <div className="flex justify-between border-b border-line pb-2">
               <dt className="text-muted">Member ID</dt>
@@ -51,7 +51,7 @@ export default function AccountPage() {
           </dl>
           <button
             onClick={logout}
-            className="mt-5 rounded-full border border-line px-6 py-2 text-sm transition-colors hover:bg-ivory"
+            className="mt-5 min-h-11 border border-line px-6 text-sm transition-colors hover:border-ink"
           >
             Log out
           </button>
@@ -59,20 +59,23 @@ export default function AccountPage() {
 
         <Link
           href="/shop"
-          className="mt-6 inline-block rounded-full bg-ember px-6 py-3 text-white transition-colors hover:bg-amber"
+          className="mt-6 inline-flex min-h-11 items-center bg-ember px-6 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-amber"
         >
           Continue shopping
         </Link>
-      </div>
+        </div>
+      </main>
     );
   }
 
   return (
-    <div className="mx-auto max-w-md px-4 py-16">
-      <h1 className="font-serif text-4xl">
+    <main className="min-h-[72vh] bg-ink px-5 py-16 text-bone sm:py-24">
+      <div className="mx-auto max-w-md">
+      <p className="text-xs font-semibold uppercase tracking-[.22em] text-amber">Field account</p>
+      <h1 className="mt-4 font-serif text-5xl">
         {mode === 'login' ? 'Login' : 'Create account'}
       </h1>
-      <p className="mt-2 text-muted">
+      <p className="mt-3 text-bone/55">
         {mode === 'login'
           ? 'Welcome back to Driftline.'
           : 'Join the drift — accounts are stored locally in this prototype.'}
@@ -84,8 +87,10 @@ export default function AccountPage() {
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Full name"
+            aria-label="Full name"
+            autoComplete="name"
             required
-            className="w-full rounded-lg border border-line bg-white px-4 py-3 text-sm outline-none focus:border-ember"
+            className="min-h-11 w-full border border-bone/25 bg-bone/5 px-4 py-3 text-sm outline-none focus:border-amber"
           />
         )}
         <input
@@ -93,22 +98,26 @@ export default function AccountPage() {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Email"
+          aria-label="Email"
+          autoComplete="email"
           required
-          className="w-full rounded-lg border border-line bg-white px-4 py-3 text-sm outline-none focus:border-ember"
+          className="min-h-11 w-full border border-bone/25 bg-bone/5 px-4 py-3 text-sm outline-none focus:border-amber"
         />
         <input
           type="password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           placeholder="Password"
+          aria-label="Password"
+          autoComplete={mode === 'login' ? 'current-password' : 'new-password'}
           required
-          className="w-full rounded-lg border border-line bg-white px-4 py-3 text-sm outline-none focus:border-ember"
+          className="min-h-11 w-full border border-bone/25 bg-bone/5 px-4 py-3 text-sm outline-none focus:border-amber"
         />
         {error && <p className="text-sm text-ember">{error}</p>}
         <button
           type="submit"
           disabled={busy}
-          className="w-full rounded-full bg-ember py-3 text-white transition-colors hover:bg-amber disabled:opacity-60"
+          className="min-h-11 w-full bg-ember py-3 text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-amber disabled:opacity-60"
         >
           {busy ? 'Please wait…' : mode === 'login' ? 'Login' : 'Register'}
         </button>
@@ -119,12 +128,13 @@ export default function AccountPage() {
           setMode(mode === 'login' ? 'register' : 'login');
           setError('');
         }}
-        className="mt-4 text-sm text-muted hover:text-ink"
+        className="min-h-11 text-sm text-bone/55 hover:text-bone"
       >
         {mode === 'login'
           ? 'Need an account? Register'
           : 'Have an account? Login'}
       </button>
-    </div>
+      </div>
+    </main>
   );
 }
