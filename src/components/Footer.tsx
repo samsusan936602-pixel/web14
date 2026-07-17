@@ -1,80 +1,107 @@
-import Link from 'next/link';
+'use client';
 
-const shopLinks = [
-  ['Line Storage', '/shop?cat=line-storage'],
-  ['Hook Boxes', '/shop?cat=hook-boxes'],
-  ['Lure Storage', '/shop?cat=lure-storage'],
-  ['Tools', '/shop?cat=tools'],
-  ['Tackle Bags', '/shop?cat=tackle-bags'],
-  ['Waterproof Gear', '/shop?cat=waterproof'],
-  ['Electronics', '/shop?cat=electronics'],
-];
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { TrustStrip } from '@/components/TrustStrip';
+
+const footerLinks = {
+  Shop: [
+    { label: 'All gear', href: '/shop' },
+    { label: 'Line storage', href: '/shop?cat=line-storage' },
+    { label: 'Tackle bags', href: '/shop?cat=tackle-bags' },
+    { label: 'Waterproof gear', href: '/shop?cat=waterproof' },
+  ],
+  Company: [
+    { label: 'Our story', href: '/about' },
+    { label: 'Account', href: '/account' },
+    { label: 'Cart', href: '/cart' },
+  ],
+  Legal: [
+    { label: 'Privacy policy', href: '/privacy' },
+    { label: 'Refund policy', href: '/refund' },
+    { label: 'Terms of service', href: '/terms' },
+  ],
+} as const;
 
 export function Footer() {
+  const pathname = usePathname();
+  const compact = ['/checkout', '/privacy', '/refund', '/terms'].includes(
+    pathname
+  );
+
   return (
-    <footer className="bg-ink text-bone">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
-        <div>
-          <div className="font-serif text-xl">DRIFTLINE</div>
-          <p className="mt-2 text-sm text-muted">
-            Premium fishing lifestyle gear. Est. Colorado.
-          </p>
+    <footer className="border-t border-white/10 bg-ink text-ivory">
+      {!compact && (
+        <div className="border-b border-white/10">
+          <TrustStrip variant="dark" />
         </div>
-        <div>
-          <div className="mb-2 text-sm font-semibold">Shop</div>
-          <ul className="space-y-1 text-sm text-muted">
-            {shopLinks.map(([label, href]) => (
-              <li key={href}>
-                <Link href={href} className="transition-colors hover:text-ember">
-                  {label}
+      )}
+
+      <div
+        className={`mx-auto max-w-7xl px-5 sm:px-8 ${
+          compact ? 'py-8' : 'py-12 lg:py-16'
+        }`}
+      >
+        <div
+          className={`grid gap-10 ${
+            compact
+              ? 'md:grid-cols-[1fr_auto]'
+              : 'md:grid-cols-2 lg:grid-cols-[1.6fr_repeat(3,1fr)]'
+          }`}
+        >
+          <div className={compact ? '' : 'max-w-md'}>
+            <Link
+              href="/"
+              aria-label="Driftline home"
+              className="font-serif text-2xl tracking-[0.16em]"
+            >
+              DRIFTLINE
+            </Link>
+            <p className="mt-5 max-w-sm font-serif text-xl leading-relaxed text-white/75">
+              Considered fishing gear for a life shaped by moving water.
+            </p>
+          </div>
+
+          {compact ? (
+            <nav
+              aria-label="Footer legal links"
+              className="flex flex-wrap items-start gap-x-6 gap-y-3 text-sm text-white/65"
+            >
+              {footerLinks.Legal.map((link) => (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className="transition-colors hover:text-amber"
+                >
+                  {link.label}
                 </Link>
-              </li>
-            ))}
-          </ul>
+              ))}
+            </nav>
+          ) : (
+            Object.entries(footerLinks).map(([heading, links]) => (
+              <div key={heading}>
+                <h2 className="eyebrow text-amber">{heading}</h2>
+                <ul className="mt-5 space-y-3 text-sm text-white/65">
+                  {links.map((link) => (
+                    <li key={link.href}>
+                      <Link
+                        href={link.href}
+                        className="transition-colors hover:text-ivory"
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          )}
         </div>
-        <div>
-          <div className="mb-2 text-sm font-semibold">Company</div>
-          <ul className="space-y-1 text-sm text-muted">
-            <li>
-              <Link href="/about" className="transition-colors hover:text-ember">
-                Our Story
-              </Link>
-            </li>
-            <li>
-              <Link href="/account" className="transition-colors hover:text-ember">
-                Account
-              </Link>
-            </li>
-            <li>
-              <Link href="/cart" className="transition-colors hover:text-ember">
-                Cart
-              </Link>
-            </li>
-          </ul>
+
+        <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between">
+          <p>© 2026 Driftline. Built for the water.</p>
+          <p>Designed and tested in Colorado.</p>
         </div>
-        <div>
-          <div className="mb-2 text-sm font-semibold">Legal</div>
-          <ul className="space-y-1 text-sm text-muted">
-            <li>
-              <Link href="/privacy" className="transition-colors hover:text-ember">
-                Privacy Policy
-              </Link>
-            </li>
-            <li>
-              <Link href="/refund" className="transition-colors hover:text-ember">
-                Refund Policy
-              </Link>
-            </li>
-            <li>
-              <Link href="/terms" className="transition-colors hover:text-ember">
-                Terms of Service
-              </Link>
-            </li>
-          </ul>
-        </div>
-      </div>
-      <div className="border-t border-white/10 py-4 text-center text-xs text-muted">
-        © 2026 Driftline. Privacy · Refund · Terms · Built for the water.
       </div>
     </footer>
   );

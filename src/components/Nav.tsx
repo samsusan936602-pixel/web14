@@ -1,74 +1,221 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
-import { useCart, cartCount } from '@/lib/store/cart';
+import { usePathname } from 'next/navigation';
+import {
+  Menu,
+  Search,
+  ShoppingBag,
+  UserRound,
+  X,
+} from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { IconButton } from '@/components/IconButton';
+import { primaryNavigation } from '@/lib/data/brand';
 import { useAuth } from '@/lib/store/auth';
+import { cartCount, useCart } from '@/lib/store/cart';
 import { useUI } from '@/lib/store/ui';
 
+const focusableSelector =
+  'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 export function Nav() {
-  const items = useCart((s) => s.items);
+  const pathname = usePathname();
+  const items = useCart((state) => state.items);
   const count = cartCount(items);
-  const user = useAuth((s) => s.user);
-  const setCart = useUI((s) => s.setCart);
+  const user = useAuth((state) => state.user);
+  const setCart = useUI((state) => state.setCart);
   const [scrolled, setScrolled] = useState(false);
-  const [menu, setMenu] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuTriggerRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
     onScroll();
-    window.addEventListener('scroll', onScroll);
+    window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  useEffect(() => {
+    if (!menuOpen) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    closeButtonRef.current?.focus();
+
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setMenuOpen(false);
+        return;
+      }
+
+      if (event.key !== 'Tab' || !dialogRef.current) return;
+      const focusable = Array.from(
+        dialogRef.current.querySelectorAll<HTMLElement>(focusableSelector)
+      );
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = previousOverflow;
+      menuTriggerRef.current?.focus();
+    };
+  }, [menuOpen]);
+
+  const homeOverlay = pathname === '/' && !scrolled;
+  const accountLabel = user ? 'Account' : 'Login';
+  const cartLabel = `Cart, ${count} ${count === 1 ? 'item' : 'items'}`;
+  const iconLinkClasses =
+    'inline-flex h-11 w-11 items-center justify-center rounded-full border border-current/20 transition-colors duration-300 ease-cinematic hover:border-ember hover:bg-ember hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ember';
+
   return (
     <header
-      className={`sticky top-0 z-50 transition-colors duration-300 ${
-        scrolled ? 'bg-ink/90 backdrop-blur' : 'bg-ink'
+      className={`sticky top-0 z-50 text-bone transition-colors duration-300 ${
+        homeOverlay
+          ? 'bg-transparent'
+          : 'bg-ink/95 shadow-sm backdrop-blur-md'
       }`}
     >
-      <nav className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 text-bone">
-        <Link href="/" className="font-serif text-xl tracking-wide">
+      <nav
+        aria-label="Primary navigation"
+        className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-5 px-5 sm:px-8"
+      >
+        <Link
+          href="/"
+          aria-label="Driftline home"
+          className="font-serif text-xl tracking-[0.16em] sm:text-2xl"
+        >
           DRIFTLINE
         </Link>
-        <div className="hidden gap-7 text-sm md:flex">
-          <Link href="/shop" className="transition-colors hover:text-ember">
-            Shop
-          </Link>
-          <Link href="/about" className="transition-colors hover:text-ember">
-            Story
-          </Link>
-          <Link href="/account" className="transition-colors hover:text-ember">
-            {user ? 'Account' : 'Login'}
-          </Link>
+
+        <div className="hidden items-center gap-7 lg:flex">
+          {primaryNavigation.map((item) => (
+            <Link
+              key={`${item.label}-${item.href}`}
+              href={item.href}
+              className="text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:text-amber"
+            >
+              {item.label}
+            </Link>
+          ))}
         </div>
-        <div className="flex items-center gap-3">
-          <button
+
+        <div className="flex items-center gap-1 sm:gap-2">
+          <Link href="/shop" aria-label="Search" className={iconLinkClasses}>
+            <Search aria-hidden="true" className="h-5 w-5" strokeWidth={1.6} />
+          </Link>
+          <Link
+            href="/account"
+            aria-label={accountLabel}
+            className={`${iconLinkClasses} hidden sm:inline-flex`}
+          >
+            <UserRound
+              aria-hidden="true"
+              className="h-5 w-5"
+              strokeWidth={1.6}
+            />
+          </Link>
+          <IconButton
+            label={cartLabel}
             onClick={() => setCart(true)}
-            className="rounded-full bg-ember px-3 py-1 text-sm text-white transition-colors hover:bg-amber"
+            className="relative border-current/20"
           >
-            Cart{count > 0 && <span className="ml-1 font-semibold">{count}</span>}
-          </button>
-          <button
-            className="text-bone md:hidden"
-            onClick={() => setMenu(!menu)}
-            aria-label="Menu"
+            <ShoppingBag
+              aria-hidden="true"
+              className="h-5 w-5"
+              strokeWidth={1.6}
+            />
+            {count > 0 && (
+              <span
+                aria-hidden="true"
+                className="absolute -right-1 -top-1 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-ember px-1 text-[10px] font-bold text-white"
+              >
+                {count}
+              </span>
+            )}
+          </IconButton>
+          <IconButton
+            ref={menuTriggerRef}
+            label="Open menu"
+            onClick={() => setMenuOpen(true)}
+            aria-haspopup="dialog"
+            aria-expanded={menuOpen}
+            className="lg:hidden"
           >
-            ☰
-          </button>
+            <Menu aria-hidden="true" className="h-5 w-5" strokeWidth={1.6} />
+          </IconButton>
         </div>
       </nav>
-      {menu && (
-        <div className="flex flex-col gap-2 border-t border-white/10 px-4 py-3 text-sm text-bone md:hidden">
-          <Link href="/shop" onClick={() => setMenu(false)}>
-            Shop
-          </Link>
-          <Link href="/about" onClick={() => setMenu(false)}>
-            Story
-          </Link>
-          <Link href="/account" onClick={() => setMenu(false)}>
-            {user ? 'Account' : 'Login'}
-          </Link>
+
+      {menuOpen && (
+        <div
+          ref={dialogRef}
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="navigation-menu-title"
+          className="fixed inset-0 z-[80] flex min-h-dvh flex-col bg-ink px-5 pb-10 text-bone sm:px-8 lg:hidden"
+        >
+          <div className="flex min-h-20 items-center justify-between border-b border-white/15">
+            <p
+              id="navigation-menu-title"
+              className="font-serif text-xl tracking-[0.16em]"
+            >
+              Navigation menu
+            </p>
+            <IconButton
+              ref={closeButtonRef}
+              label="Close menu"
+              onClick={() => setMenuOpen(false)}
+            >
+              <X aria-hidden="true" className="h-5 w-5" strokeWidth={1.6} />
+            </IconButton>
+          </div>
+          <div className="flex flex-1 flex-col justify-center">
+            {primaryNavigation.map((item, index) => (
+              <Link
+                key={`${item.label}-${item.href}`}
+                href={item.href}
+                onClick={() => setMenuOpen(false)}
+                className="border-b border-white/15 py-5 font-serif text-3xl transition-colors hover:text-amber sm:text-5xl"
+              >
+                <span
+                  aria-hidden="true"
+                  className="mr-5 align-middle font-sans text-xs text-ember"
+                >
+                  0{index + 1}
+                </span>
+                {item.label}
+              </Link>
+            ))}
+            <Link
+              href="/account"
+              onClick={() => setMenuOpen(false)}
+              className="border-b border-white/15 py-5 font-serif text-3xl transition-colors hover:text-amber sm:text-5xl"
+            >
+              <span
+                aria-hidden="true"
+                className="mr-5 align-middle font-sans text-xs text-ember"
+              >
+                05
+              </span>
+              {accountLabel}
+            </Link>
+          </div>
         </div>
       )}
     </header>
