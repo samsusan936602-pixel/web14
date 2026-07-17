@@ -36,3 +36,52 @@ All listed images are original generated assets with no external hotlinks.
 - Prompt / art direction: Documentary close-up of two hands organizing a compact fly box and line wrap in a near-black waterproof pouch beside a tailwater; wet stone, matte forceps, cool dawn light, restrained warm highlights.
 - Intended crop / consumer: 1800 × 1350 (4:3) editorial image for the Our Story page.
 - Alt recommendation: Hands organizing compact fishing gear in a waterproof pouch beside a river.
+
+## `catalog/line-storage.webp`
+
+- Source: Generated with OpenAI ImageGen on 2026-07-17.
+- Prompt / art direction: Premium fly-line storage still life with dark spools, compact line wraps, and neatly coiled leaders on wet Colorado river stone; obsidian and moss materials, restrained ember hardware, and warm dawn highlights.
+- Intended crop / consumer: 1400 × 1400 (1:1) square Shop/Product card.
+- Alt recommendation: Fly-line spools, compact line wraps, and coiled leaders arranged on wet river stone at dawn.
+
+## `catalog/hook-boxes.webp`
+
+- Source: Generated with OpenAI ImageGen on 2026-07-17.
+- Prompt / art direction: Two open premium fly and hook boxes with orderly silicone slit rows, realistic flies, and bare hooks; obsidian and moss shells on wet stone with restrained ember and warm bone accents.
+- Intended crop / consumer: 1400 × 1400 (1:1) square Shop/Product card.
+- Alt recommendation: Two open fly boxes filled with organized trout flies and hooks on wet river stone.
+
+## `catalog/lure-storage.webp`
+
+- Source: Generated with OpenAI ImageGen on 2026-07-17.
+- Prompt / art direction: Open rugged lure organizers protecting hard baits, spoons, jigs, and soft lures in divided compartments; black and moss cases with water droplets in cinematic Colorado dawn light.
+- Intended crop / consumer: 1400 × 1400 (1:1) square Shop/Product card.
+- Alt recommendation: Open compartmented tackle cases holding neatly organized hard baits and soft lures on wet stone.
+
+## `catalog/tools.webp`
+
+- Source: Generated with OpenAI ImageGen on 2026-07-17.
+- Prompt / art direction: Field-tool still life of fishing pliers, forceps, scissors, and a compact hook-removal tool on water-beaded dark river stone; matte black and moss finishes with a restrained ember detail.
+- Intended crop / consumer: 1400 × 1400 (1:1) square Shop/Product card.
+- Alt recommendation: Fishing pliers, forceps, scissors, and a hook-removal tool arranged on wet river stone.
+
+## `catalog/tackle-bags.webp`
+
+- Source: Generated with OpenAI ImageGen on 2026-07-17.
+- Prompt / art direction: Premium structured tackle bag and streamlined sling pack in moss and obsidian technical fabric; visible water droplets, ember zipper pulls, and warm Colorado dawn backlight.
+- Intended crop / consumer: 1400 × 1400 (1:1) square Shop/Product card.
+- Alt recommendation: Water-beaded tackle bag and sling pack standing beside a mountain river at dawn.
+
+## `catalog/waterproof.webp`
+
+- Source: Generated with OpenAI ImageGen on 2026-07-17.
+- Prompt / art direction: Waterproof gear grouping with a moss roll-top dry bag, obsidian phone pouch, and compact sealed hard case; tactile droplets, ember closure accents, and cinematic dawn light.
+- Intended crop / consumer: 1400 × 1400 (1:1) square Shop/Product card.
+- Alt recommendation: Roll-top dry bag, waterproof phone pouch, and sealed hard case on wet river stone.
+
+## `catalog/electronics.webp`
+
+- Source: Generated with OpenAI ImageGen on 2026-07-17.
+- Prompt / art direction: Rugged river electronics still life with a compact digital fish scale, small waterproof accessory device, and headlamp; moss and obsidian housings, ember controls, water droplets, and warm dawn rim light.
+- Intended crop / consumer: 1400 × 1400 (1:1) square Shop/Product card.
+- Alt recommendation: Waterproof digital fish scale, compact accessory device, and headlamp arranged on wet river stone.
