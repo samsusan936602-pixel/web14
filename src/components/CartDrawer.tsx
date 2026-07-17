@@ -11,6 +11,24 @@ import { useUI } from '@/lib/store/ui';
 
 const focusableSelector =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const cartLockOwner = 'cart';
+
+function lockBodyScroll(owner: string) {
+  if (!document.body.dataset.driftlineOverlayLock) {
+    document.body.dataset.driftlineOriginalOverflow =
+      document.body.style.overflow;
+  }
+  document.body.dataset.driftlineOverlayLock = owner;
+  document.body.style.overflow = 'hidden';
+}
+
+function unlockBodyScroll(owner: string) {
+  if (document.body.dataset.driftlineOverlayLock !== owner) return;
+  document.body.style.overflow =
+    document.body.dataset.driftlineOriginalOverflow ?? '';
+  delete document.body.dataset.driftlineOverlayLock;
+  delete document.body.dataset.driftlineOriginalOverflow;
+}
 
 export function CartDrawer() {
   const items = useCart((state) => state.items);
@@ -30,8 +48,7 @@ export function CartDrawer() {
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
-    const previousOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
+    lockBodyScroll(cartLockOwner);
     closeButtonRef.current?.focus();
 
     const onKeyDown = (event: KeyboardEvent) => {
@@ -61,7 +78,7 @@ export function CartDrawer() {
     document.addEventListener('keydown', onKeyDown);
     return () => {
       document.removeEventListener('keydown', onKeyDown);
-      document.body.style.overflow = previousOverflow;
+      unlockBodyScroll(cartLockOwner);
       restoreFocusRef.current?.focus();
     };
   }, [open, setCart]);
@@ -75,7 +92,6 @@ export function CartDrawer() {
             className="fixed inset-0 z-[60] bg-ink/65 backdrop-blur-sm"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
             onClick={() => setCart(false)}
           />
           <motion.aside
@@ -86,7 +102,6 @@ export function CartDrawer() {
             className="fixed right-0 top-0 z-[70] flex h-full w-full max-w-md flex-col bg-ivory text-ink shadow-2xl"
             initial={{ x: '100%' }}
             animate={{ x: 0 }}
-            exit={{ x: '100%' }}
             transition={{ type: 'tween', duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
           >
             <div className="flex min-h-20 items-center justify-between border-b border-line px-5 sm:px-7">

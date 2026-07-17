@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { primaryNavigation } from '@/lib/data/brand';
@@ -7,16 +7,57 @@ import { useCart } from '@/lib/store/cart';
 import { useUI } from '@/lib/store/ui';
 import { Nav } from './Nav';
 
+const route = vi.hoisted(() => ({ pathname: '/' }));
+
 vi.mock('next/navigation', () => ({
-  usePathname: () => '/',
+  usePathname: () => route.pathname,
 }));
 
 describe('Nav', () => {
+  let desktopListener: ((event: MediaQueryListEvent) => void) | undefined;
+
   beforeEach(() => {
+    route.pathname = '/';
     useCart.setState({ items: [] });
     useAuth.setState({ user: null });
     useUI.setState({ cartOpen: false });
     document.body.style.overflow = '';
+    delete document.body.dataset.driftlineOverlayLock;
+    delete document.body.dataset.driftlineOriginalOverflow;
+    desktopListener = undefined;
+    window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+      matches: false,
+      media: query,
+      onchange: null,
+      addEventListener: (
+        _type: string,
+        listener: (event: MediaQueryListEvent) => void
+      ) => {
+        desktopListener = listener;
+      },
+      removeEventListener: (
+        _type: string,
+        listener: (event: MediaQueryListEvent) => void
+      ) => {
+        if (desktopListener === listener) desktopListener = undefined;
+      },
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+    }));
+  });
+
+  it('overlays the home hero but reserves header space on internal routes', () => {
+    const { rerender } = render(<Nav />);
+
+    expect(screen.getByRole('banner')).toHaveClass('fixed', 'bg-transparent');
+    expect(screen.queryByTestId('nav-spacer')).not.toBeInTheDocument();
+
+    route.pathname = '/shop';
+    rerender(<Nav />);
+
+    expect(screen.getByRole('banner')).toHaveClass('fixed', 'bg-ink/95');
+    expect(screen.getByTestId('nav-spacer')).toHaveClass('h-20');
   });
 
   it('shows the home link, approved navigation, and named commerce actions', () => {
@@ -113,5 +154,27 @@ describe('Nav', () => {
     await user.click(screen.getByRole('button', { name: 'Open menu' }));
     unmount();
     expect(document.body.style.overflow).toBe('scroll');
+  });
+
+  it('closes the mobile menu when the viewport enters the desktop breakpoint', async () => {
+    const user = userEvent.setup();
+    document.body.style.overflow = 'auto';
+    render(<Nav />);
+    const trigger = screen.getByRole('button', { name: 'Open menu' });
+
+    await user.click(trigger);
+    expect(screen.getByRole('dialog', { name: 'Navigation menu' })).toBeVisible();
+    expect(document.body.style.overflow).toBe('hidden');
+
+    act(() => {
+      desktopListener?.({ matches: true } as MediaQueryListEvent);
+    });
+
+    expect(
+      screen.queryByRole('dialog', { name: 'Navigation menu' })
+    ).not.toBeInTheDocument();
+    expect(document.body.style.overflow).toBe('auto');
+    expect(trigger).toHaveFocus();
+    expect(desktopListener).toBeUndefined();
   });
 });
