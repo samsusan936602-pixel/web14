@@ -2,7 +2,13 @@
 
 import { useCallback, useEffect, useState } from 'react';
 import Link from 'next/link';
-import { ArrowRight } from 'lucide-react';
+import {
+  ArrowRight,
+  Mountain,
+  ShieldCheck,
+  Wrench,
+  type LucideIcon,
+} from 'lucide-react';
 import { MediaFrame } from '@/components/MediaFrame';
 import { Reveal } from '@/components/Reveal';
 import { api } from '@/lib/api/client';
@@ -28,6 +34,42 @@ const hero = {
   secondary: { label: 'Our story', href: '/about' },
 } as const;
 
+const heroProof = [
+  { label: 'Colorado', icon: Mountain },
+  { label: 'Field tested', icon: ShieldCheck },
+  { label: 'Lifetime repair', icon: Wrench },
+] as const satisfies readonly { label: string; icon: LucideIcon }[];
+
+const preferredFeaturedColors = {
+  'tackle-tote': 'moss',
+  'fly-box-classic': 'ink',
+  'line-wraps-pro': 'moss',
+} as const satisfies Record<(typeof featuredProductSlugs)[number], string>;
+
+const productGridClass =
+  'grid gap-x-5 gap-y-8 pt-5 sm:grid-cols-3';
+const productMediaClass = 'aspect-square bg-ink';
+const productTextRowClasses = [
+  'mt-3 min-h-6',
+  'mt-1 min-h-4',
+  'mt-3 min-h-5',
+] as const;
+
+function selectFeaturedVariants(products: readonly Product[]): Product[] {
+  const orderedProducts = pickProductsBySlug(products, featuredProductSlugs);
+
+  return orderedProducts.map((primary) => {
+    const slug = featuredProductSlugs.find((candidate) =>
+      primary.id.startsWith(`${candidate}-`)
+    );
+
+    if (!slug) return primary;
+
+    const preferredId = `${slug}-${preferredFeaturedColors[slug]}`;
+    return products.find((product) => product.id === preferredId) ?? primary;
+  });
+}
+
 export default function HomePage() {
   const [catalog, setCatalog] = useState<CatalogState>({
     status: 'loading',
@@ -41,7 +83,7 @@ export default function HomePage() {
       const products = await api.getProducts({ sort: 'rating' });
       setCatalog({
         status: 'success',
-        products: pickProductsBySlug(products, featuredProductSlugs),
+        products: selectFeaturedVariants(products),
       });
     } catch {
       setCatalog({ status: 'error', products: [] });
@@ -97,6 +139,22 @@ export default function HomePage() {
                 {hero.secondary.label}
               </Link>
             </div>
+            <ul className="mt-9 grid max-w-xl grid-cols-3 gap-3 border-t border-white/25 pt-5">
+              {heroProof.map(({ label, icon: Icon }) => (
+                <li
+                  key={label}
+                  data-hero-proof-item
+                  className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/75 sm:text-xs"
+                >
+                  <Icon
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-white/80"
+                    strokeWidth={1.5}
+                  />
+                  <span>{label}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
@@ -162,7 +220,7 @@ export default function HomePage() {
               </div>
 
               {catalog.status === 'loading' ? (
-                <div className="grid gap-5 pt-5 sm:grid-cols-3">
+                <div className={productGridClass}>
                   <p role="status" className="sr-only">
                     Loading bestsellers
                   </p>
@@ -171,8 +229,26 @@ export default function HomePage() {
                       key={index}
                       data-product-skeleton
                       aria-hidden="true"
-                      className="min-h-64 animate-pulse bg-line/70 sm:min-h-48"
-                    />
+                      className="min-w-0 animate-pulse"
+                    >
+                      <div
+                        data-product-media
+                        className={`${productMediaClass} bg-line/70`}
+                      />
+                      {productTextRowClasses.map((className, rowIndex) => (
+                        <div
+                          key={className}
+                          data-product-text-row
+                          className={`${className} bg-line/70 ${
+                            rowIndex === 0
+                              ? 'w-4/5'
+                              : rowIndex === 1
+                                ? 'w-2/5'
+                                : 'w-1/3'
+                          }`}
+                        />
+                      ))}
+                    </div>
                   ))}
                 </div>
               ) : null}
@@ -209,27 +285,41 @@ export default function HomePage() {
 
               {catalog.status === 'success' &&
               catalog.products.length > 0 ? (
-                <div className="grid gap-x-5 gap-y-8 pt-5 sm:grid-cols-3">
+                <div className={productGridClass}>
                   {catalog.products.map((product) => (
                     <Link
                       key={product.id}
                       href={`/product/${product.id}`}
                       className="group block min-w-0"
                     >
-                      <MediaFrame
-                        desktopSrc={catalogImages[product.category]}
-                        alt={`${product.title} in the Driftline field collection`}
-                        sizes="(min-width: 1024px) 14vw, (min-width: 640px) 30vw, 100vw"
-                        className="aspect-[4/3] bg-ink sm:aspect-square"
-                        imageClassName="transition-transform duration-500 ease-cinematic group-hover:scale-[1.025]"
-                      />
-                      <h4 className="mt-3 font-serif text-lg leading-tight">
+                      <div
+                        data-product-media
+                        className={productMediaClass}
+                      >
+                        <MediaFrame
+                          desktopSrc={catalogImages[product.category]}
+                          alt={`${product.title} in the Driftline field collection`}
+                          sizes="(min-width: 1024px) 14vw, (min-width: 640px) 30vw, 100vw"
+                          className="h-full"
+                          imageClassName="transition-transform duration-500 ease-cinematic group-hover:scale-[1.025]"
+                        />
+                      </div>
+                      <h4
+                        data-product-text-row
+                        className={`${productTextRowClasses[0]} font-serif text-lg leading-tight`}
+                      >
                         {product.title}
                       </h4>
-                      <p className="mt-1 text-xs text-ink/55">
+                      <p
+                        data-product-text-row
+                        className={`${productTextRowClasses[1]} text-xs text-ink/55`}
+                      >
                         {product.attributes.Color}
                       </p>
-                      <p className="mt-3 text-sm font-semibold text-ember">
+                      <p
+                        data-product-text-row
+                        className={`${productTextRowClasses[2]} text-sm font-semibold text-ember`}
+                      >
                         {formatUSD(product.price)}
                       </p>
                     </Link>

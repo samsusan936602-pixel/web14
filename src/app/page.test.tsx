@@ -79,6 +79,22 @@ describe('HomePage', () => {
     expect(screen.queryByText('Join the drift')).not.toBeInTheDocument();
   });
 
+  it('renders the compact field proof row inside the hero', () => {
+    getProductsMock.mockReturnValue(new Promise(() => {}));
+
+    const { container } = render(<HomePage />);
+    const heroRegion = screen.getByRole('region', {
+      name: 'Built for the hours no one sees.',
+    });
+
+    expect(within(heroRegion).getByText('Colorado')).toBeInTheDocument();
+    expect(within(heroRegion).getByText('Field tested')).toBeInTheDocument();
+    expect(within(heroRegion).getByText('Lifetime repair')).toBeInTheDocument();
+    expect(
+      container.querySelectorAll('[data-hero-proof-item] svg')
+    ).toHaveLength(3);
+  });
+
   it('renders the approved bestsellers once the catalog loads', async () => {
     getProductsMock.mockResolvedValue(allProducts);
 
@@ -99,14 +115,24 @@ describe('HomePage', () => {
       expect.stringContaining('Line Wraps Pro'),
     ]);
     expect(productLinks.map((link) => link.getAttribute('href'))).toEqual([
-      '/product/tackle-tote-ink',
+      '/product/tackle-tote-moss',
       '/product/fly-box-classic-ink',
-      '/product/line-wraps-pro-ink',
+      '/product/line-wraps-pro-moss',
     ]);
     expect(within(bestsellers).getByText('$89.00')).toBeInTheDocument();
     expect(within(bestsellers).getByText('$34.00')).toBeInTheDocument();
     expect(within(bestsellers).getByText('$38.00')).toBeInTheDocument();
-    expect(within(bestsellers).getAllByText('Ink')).toHaveLength(3);
+    expect(
+      productLinks.map((link) =>
+        within(link).getByText(/^(Moss|Ink)$/).textContent
+      )
+    ).toEqual(['Moss', 'Ink', 'Moss']);
+    productLinks.forEach((link) => {
+      expect(link.querySelector('[data-product-media]')).toHaveClass(
+        'aspect-square'
+      );
+      expect(link.querySelectorAll('[data-product-text-row]')).toHaveLength(3);
+    });
   });
 
   it('renders the approved featured collection and journal hierarchy', () => {
@@ -136,12 +162,19 @@ describe('HomePage', () => {
     expect(screen.getByRole('status')).toHaveTextContent(
       'Loading bestsellers'
     );
-    expect(container.querySelectorAll('[data-product-skeleton]')).toHaveLength(
-      3
-    );
+    const skeletons = container.querySelectorAll('[data-product-skeleton]');
+    expect(skeletons).toHaveLength(3);
     expect(
       container.querySelectorAll('[data-product-skeleton][aria-hidden="true"]')
     ).toHaveLength(3);
+    skeletons.forEach((skeleton) => {
+      expect(skeleton.querySelector('[data-product-media]')).toHaveClass(
+        'aspect-square'
+      );
+      expect(
+        skeleton.querySelectorAll('[data-product-text-row]')
+      ).toHaveLength(3);
+    });
     expect(
       screen.queryByRole('link', { name: /Tackle Tote|Fly Box|Line Wraps/i })
     ).not.toBeInTheDocument();
@@ -163,7 +196,7 @@ describe('HomePage', () => {
     await waitFor(() => expect(getProductsMock).toHaveBeenCalledTimes(2));
     expect(
       await screen.findByRole('link', { name: /Tackle Tote/ })
-    ).toHaveAttribute('href', '/product/tackle-tote-ink');
+    ).toHaveAttribute('href', '/product/tackle-tote-moss');
   });
 
   it('offers a useful collection action when no products are available', async () => {
