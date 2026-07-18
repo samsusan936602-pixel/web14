@@ -18,7 +18,7 @@
 - `scripts/catalog/schema.mjs`: runtime manifest validation and normalization.
 - `scripts/catalog/validate-manifest.mjs`: family counts, relevance, identity, source, rights, and media validation.
 - `scripts/catalog/download-media.mjs`: deterministic downloading with content-type, checksum, and retry handling.
-- `scripts/catalog/process-media.py`: square-canvas WebP processing without packshot cropping.
+- `scripts/catalog/process_media.py`: square-canvas WebP processing without packshot cropping.
 - `scripts/catalog/build-storefront.mjs`: family-aware storefront JSON generation.
 - `scripts/catalog/audit-report.mjs`: sourcing and quality audit report generation.
 - `src/lib/data/catalog-types.ts`: family-aware storefront grouping types.
@@ -269,7 +269,7 @@ git commit -m "feat: enforce verified catalog source policy"
 - Create: `scripts/catalog/download-media.mjs`
 - Create: `scripts/catalog/download-media.test.mjs`
 - Replace: `scripts/convert-catalog-images.py`
-- Create: `scripts/catalog/process-media.py`
+- Create: `scripts/catalog/process_media.py`
 - Create: `scripts/catalog/test_process_media.py`
 - Create: `public/images/driftline/products/verified/.gitkeep`
 - Modify: `.gitignore`
@@ -427,7 +427,7 @@ Run:
 
 ```bash
 node scripts/catalog/download-media.mjs
-python scripts/catalog/process-media.py
+python scripts/catalog/process_media.py
 ```
 
 Expected: every main image produces a 1600-by-1600 WebP and the report contains

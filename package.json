@@ -11,7 +11,9 @@
     "test:watch": "vitest",
     "catalog:test": "node --test scripts/catalog/*.test.mjs",
     "catalog:validate": "node scripts/catalog/validate-manifest.mjs",
-    "catalog:quarantine": "node scripts/catalog/quarantine-legacy.mjs"
+    "catalog:quarantine": "node scripts/catalog/quarantine-legacy.mjs",
+    "catalog:download": "node scripts/catalog/download-media.mjs",
+    "catalog:images": "python scripts/catalog/process_media.py"
   },
   "dependencies": {
     "framer-motion": "^11.5.4",
