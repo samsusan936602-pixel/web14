@@ -30,7 +30,7 @@ export function PaymentMarks() {
             Payment options
           </h2>
           <p className="mt-1 text-xs text-bone/45">
-            Displayed for checkout planning; availability is confirmed at checkout.
+            Available methods are confirmed during checkout.
           </p>
         </div>
         <p className="sr-only">

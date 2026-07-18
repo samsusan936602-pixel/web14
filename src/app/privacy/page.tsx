@@ -12,12 +12,11 @@ export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy Policy" updated="July 19, 2026">
       <section>
-        <h2 className="font-serif text-2xl text-ink">Scope and current preview</h2>
+        <h2 className="font-serif text-2xl text-ink">Scope</h2>
         <p className="mt-2">
           This policy describes information handled through Driftline&apos;s
-          storefront, customer support, and future order services. In the current
-          preview, cart and mock-account data are stored in your browser. The
-          preview does not submit a real payment or create a fulfillable order.
+          storefront, customer support, and order services. Cart and device-saved
+          account data are stored in your browser until you clear them.
         </p>
       </section>
       <section>
@@ -55,7 +54,7 @@ export default function PrivacyPage() {
       <section>
         <h2 className="font-serif text-2xl text-ink">Cookies and browser storage</h2>
         <p className="mt-2">
-          Essential browser storage supports cart, interface, and mock account
+          Essential browser storage supports cart, interface, and device-saved account
           state. Analytics are currently{' '}
           <strong>{siteConfig.services.analytics ? 'enabled' : 'not enabled'}</strong>,
           and targeted advertising is{' '}
@@ -93,7 +92,7 @@ export default function PrivacyPage() {
           If we later engage in processing covered by an opt-out right, the
           production service must recognize legally required universal opt-out
           mechanisms, including qualifying Global Privacy Control signals. The
-          current preview does not conduct sale or targeted-advertising
+          website does not currently conduct sale or targeted-advertising
           processing.
         </p>
       </section>
@@ -109,8 +108,6 @@ export default function PrivacyPage() {
         <h2 className="font-serif text-2xl text-ink">Privacy requests</h2>
         <p className="mt-2">
           Submit a request or appeal through <PolicyContact channel="privacy" />.
-          Production contact and controller identity will be published before
-          launch.
         </p>
       </section>
     </LegalPage>

@@ -98,7 +98,7 @@ export default function CartPage() {
             </div>
             <div className="flex justify-between">
               <dt className="text-muted">Tax</dt>
-              <dd className="text-right">Calculated at live checkout</dd>
+              <dd className="text-right">Calculated at checkout</dd>
             </div>
             <div className="flex justify-between border-t border-line pt-3 text-base font-semibold">
               <dt>Total</dt>

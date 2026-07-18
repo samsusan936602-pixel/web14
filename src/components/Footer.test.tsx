@@ -44,7 +44,7 @@ describe('Footer', () => {
       screen.getByRole('heading', { name: 'Payment options' })
     ).toBeVisible();
     expect(
-      screen.getByText(/availability is confirmed at checkout/i)
+      screen.getByText(/available methods are confirmed during checkout/i)
     ).toBeVisible();
     expect(
       screen.getByText(/Visa, Mastercard, American Express, PayPal/i)

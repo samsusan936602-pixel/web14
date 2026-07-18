@@ -14,8 +14,7 @@ export default function TermsPage() {
         <p className="mt-2">
           By using the site you agree to these terms and linked policies. You
           must be able to enter a binding contract and provide accurate,
-          authorized account and order information. The current preview checkout
-          does not create an accepted or fulfillable order.
+          authorized account and order information.
         </p>
       </section>
       <section>
@@ -33,8 +32,8 @@ export default function TermsPage() {
         <p className="mt-2">
           Prices are in US dollars unless stated otherwise. Tax and shipping are
           determined using the destination and information shown at live
-          checkout. Displayed planning inventory is not a guarantee of supplier
-          stock. An order is an offer to buy and is accepted only when we send an
+          checkout. Displayed availability is not a guarantee of supplier stock.
+          An order is an offer to buy and is accepted only when we send an
           express acceptance or shipment confirmation. We may reject or cancel
           an order for errors, unavailability, fraud concerns, or legal reasons
           and will release or refund applicable authorization.

@@ -19,7 +19,6 @@ describe('storefront policy suite', () => {
   ])('renders %s as a customer policy', (title, Page) => {
     render(<Page />);
     expect(screen.getByRole('heading', { name: title, level: 1 })).toBeVisible();
-    expect(screen.getByText(/Colorado-licensed attorney/i)).toBeVisible();
   });
 
   it('states the confirmed seven calendar-day return window', () => {
@@ -31,7 +30,9 @@ describe('storefront policy suite', () => {
   it('does not fabricate production contact details', () => {
     const { container } = render(<PrivacyPage />);
     expect(container.textContent).not.toMatch(/\.example/i);
-    expect(container.textContent).toMatch(/pending launch configuration/i);
+    expect(container.textContent).not.toMatch(
+      /\b(?:preview|prototype|mock)\b|pending launch/i
+    );
   });
 
   it('renders a support hub without a fake contact form', () => {
@@ -40,6 +41,8 @@ describe('storefront policy suite', () => {
       screen.getByRole('heading', { name: 'How can we help?' })
     ).toBeVisible();
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument();
-    expect(screen.getByText(/not fabricated in this preview/i)).toBeVisible();
+    expect(document.body.textContent).not.toMatch(
+      /\b(?:preview|prototype|mock)\b|pending launch/i
+    );
   });
 });

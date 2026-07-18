@@ -37,7 +37,7 @@ test('rejects unsupported claims, placeholders, mojibake, and missing routes', (
     publicTextEntries: [
       [
         'src/app/page.tsx',
-        'Accepted payments. Lifetime repair. Tax (CO 2.9%). EDGE® 漏 support@shop.example',
+        'Accepted payments. Lifetime repair. Tax (CO 2.9%). EDGE® 漏 support@shop.example Prototype preview.',
       ],
     ],
     routes: requiredRoutes.filter((route) => route !== 'refund'),
@@ -50,6 +50,7 @@ test('rejects unsupported claims, placeholders, mojibake, and missing routes', (
   assert.ok(rules.has('text.trademark-symbol'));
   assert.ok(rules.has('text.mojibake'));
   assert.ok(rules.has('contact.placeholder'));
+  assert.ok(rules.has('text.internal-state'));
   assert.ok(rules.has('route.missing'));
   assert.ok(rules.has('production.config'));
 });

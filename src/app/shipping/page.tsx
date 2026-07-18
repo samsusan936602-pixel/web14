@@ -13,7 +13,7 @@ export default function ShippingPage() {
       <section>
         <h2 className="font-serif text-2xl text-ink">Where we ship</h2>
         <p className="mt-2">
-          The current storefront is planned for delivery within the contiguous
+          Driftline ships within the contiguous
           United States. Alaska, Hawaii, territories, PO boxes, military
           addresses, and international destinations may have restrictions or
           require a separate quote before an order is accepted.
@@ -25,7 +25,7 @@ export default function ShippingPage() {
           Standard shipping is free on eligible merchandise subtotals of
           ${siteConfig.freeShippingThresholdUsd} or more after discounts and
           before tax. Any available rate and estimated delivery window are shown
-          before live checkout confirmation. Orders normally require one to
+          before checkout confirmation. Orders normally require one to
           three business days to process, but this is an estimate rather than a
           guarantee.
         </p>

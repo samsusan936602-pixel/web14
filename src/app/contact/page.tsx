@@ -68,10 +68,10 @@ export default function ContactPage() {
             </Link>
           ))}
         </div>
-        <section className="mt-12 border-t border-line pt-8">
-          <Mail aria-hidden="true" className="h-6 w-6 text-ember" strokeWidth={1.5} />
-          <h2 className="mt-5 font-serif text-3xl">Contact channel</h2>
-          {supportEmail ? (
+        {supportEmail && (
+          <section className="mt-12 border-t border-line pt-8">
+            <Mail aria-hidden="true" className="h-6 w-6 text-ember" strokeWidth={1.5} />
+            <h2 className="mt-5 font-serif text-3xl">Contact channel</h2>
             <p className="mt-3 text-muted">
               Email{' '}
               <a className="font-semibold text-ember underline" href={`mailto:${supportEmail}`}>
@@ -79,14 +79,8 @@ export default function ContactPage() {
               </a>
               . Include your order number when applicable.
             </p>
-          ) : (
-            <p className="mt-3 max-w-2xl text-muted">
-              Support email, mailing address, and business phone are intentionally
-              not fabricated in this preview. They are required production
-              configuration and must be published before launch.
-            </p>
-          )}
-        </section>
+          </section>
+        )}
       </div>
     </main>
   );

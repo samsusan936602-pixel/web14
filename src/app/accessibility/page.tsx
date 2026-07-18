@@ -41,8 +41,7 @@ export default function AccessibilityPage() {
         <p className="mt-2">
           Contact <PolicyContact channel="accessibility" /> with the page URL,
           the task you were attempting, your browser or assistive technology if
-          you wish to share it, and your preferred response format. Production
-          contact details will be configured before launch.
+          you wish to share it, and your preferred response format.
         </p>
       </section>
     </LegalPage>

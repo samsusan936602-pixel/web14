@@ -49,6 +49,10 @@ const prohibitedText = [
     rule: 'contact.placeholder',
     pattern: /\.example\b/i,
   },
+  {
+    rule: 'text.internal-state',
+    pattern: /\b(?:preview|prototype|mock)\b|pending launch|before launch|production publication/i,
+  },
 ];
 
 const invalidOperationalValue = (value) =>

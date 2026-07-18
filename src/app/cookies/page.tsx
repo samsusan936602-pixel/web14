@@ -20,9 +20,8 @@ export default function CookiesPage() {
       <section>
         <h2 className="font-serif text-2xl text-ink">Strictly necessary storage</h2>
         <p className="mt-2">
-          The current preview uses local storage for cart contents, mock account
-          state, and interface preferences. These functions do not create a real
-          account or order on Driftline servers. Clearing site data resets them.
+          This website uses local storage for cart contents, device-saved account
+          state, and interface preferences. Clearing site data resets them.
         </p>
       </section>
       <section>
@@ -49,7 +48,7 @@ export default function CookiesPage() {
         <h2 className="font-serif text-2xl text-ink">Your controls</h2>
         <p className="mt-2">
           You can clear or block storage through browser settings, though the cart
-          and account preview may stop working. If optional technologies are
+          and device-saved account may stop working. If optional technologies are
           enabled later, the production site will provide any consent and
           privacy-choice controls required by applicable law.
         </p>

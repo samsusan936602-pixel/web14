@@ -23,7 +23,7 @@ export function PolicyContact({
 
   return (
     <Link className="font-semibold text-ember underline" href="/contact">
-      contact details pending launch configuration
+      Driftline customer support
     </Link>
   );
 }

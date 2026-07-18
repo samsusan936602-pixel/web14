@@ -46,7 +46,7 @@ export default function AccountPage() {
             </div>
             <div className="flex justify-between border-b border-line pb-2">
               <dt className="text-muted">Orders</dt>
-              <dd>Mock — none yet in this prototype</dd>
+              <dd>Saved on this device</dd>
             </div>
           </dl>
           <button
@@ -78,7 +78,7 @@ export default function AccountPage() {
       <p className="mt-3 text-bone/55">
         {mode === 'login'
           ? 'Welcome back to Driftline.'
-          : 'Join the drift — accounts are stored locally in this prototype.'}
+          : 'Create a profile for this browser and keep your details close at hand.'}
       </p>
 
       <form onSubmit={submit} className="mt-8 space-y-4">
