@@ -1,0 +1,38 @@
+{
+  "requiredCategories": [
+    "line-storage",
+    "hook-boxes",
+    "lure-storage",
+    "tools",
+    "tackle-bags",
+    "waterproof",
+    "electronics"
+  ],
+  "minimumFamiliesPerCategory": 20,
+  "minimumMainImageLongestSide": 1200,
+  "preferredMainImageLongestSide": 1600,
+  "aiGeneratedMediaAllowed": false,
+  "allowedRightsTypes": [
+    "brand-syndication",
+    "manufacturer-media",
+    "supplier-feed",
+    "open-license"
+  ],
+  "rejectedOriginalCategories": [
+    "Storage Boxes",
+    "Inspection Lamps",
+    "Tablet Cases",
+    "Laptop Cases",
+    "Projector Accessories",
+    "Mobile Device Chargers"
+  ],
+  "rejectedProductTerms": [
+    "office storage",
+    "drawer cabinet",
+    "automotive inspection",
+    "tablet case",
+    "laptop case",
+    "fishing rod",
+    "fishing reel"
+  ]
+}

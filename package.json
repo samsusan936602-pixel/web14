@@ -8,7 +8,10 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "catalog:test": "node --test scripts/catalog/*.test.mjs",
+    "catalog:validate": "node scripts/catalog/validate-manifest.mjs",
+    "catalog:quarantine": "node scripts/catalog/quarantine-legacy.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.5.4",
