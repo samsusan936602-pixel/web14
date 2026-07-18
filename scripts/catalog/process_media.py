@@ -11,6 +11,12 @@ PACKSHOT_BACKGROUND = "#f5f1e8"
 
 
 def process_item(item: dict, output_root: Path) -> dict:
+    if item.get("authenticity") != "real-product-photography":
+        raise ValueError(
+            f"{item['familyId']}: only verified real-product photography "
+            "may be processed"
+        )
+
     source = Path(item["rawPath"])
     with Image.open(source) as opened:
         image = ImageOps.exif_transpose(opened).convert("RGB")

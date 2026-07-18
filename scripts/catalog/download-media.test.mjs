@@ -113,3 +113,27 @@ test('rejects checksum mismatches', async () => {
     }
   );
 });
+
+test('rejects generated or unknown media before making a request', async () => {
+  const outputRoot = await mkdtemp(path.join(os.tmpdir(), 'driftline-media-'));
+  let requested = false;
+  try {
+    await assert.rejects(
+      downloadMedia({
+        manifest: manifest('https://example.com/generated.webp', {
+          authenticity: 'ai-generated',
+        }),
+        outputRoot,
+        retries: 1,
+        fetchImpl: async () => {
+          requested = true;
+          throw new Error('must not request');
+        },
+      }),
+      /Only verified real-product photography/
+    );
+    assert.equal(requested, false);
+  } finally {
+    await rm(outputRoot, { recursive: true, force: true });
+  }
+});

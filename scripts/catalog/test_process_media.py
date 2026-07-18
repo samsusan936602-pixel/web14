@@ -70,6 +70,18 @@ class ProcessMediaTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "do not match"):
                 process_report(report, root / "output")
 
+    def test_rejects_generated_media(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            report = self.make_report(root)
+            data = json.loads(report.read_text(encoding="utf-8"))
+            data["items"][0]["authenticity"] = "ai-generated"
+            report.write_text(json.dumps(data), encoding="utf-8")
+            with self.assertRaisesRegex(
+                ValueError, "only verified real-product photography"
+            ):
+                process_report(report, root / "output")
+
 
 if __name__ == "__main__":
     unittest.main()

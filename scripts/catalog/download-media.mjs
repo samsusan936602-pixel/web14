@@ -44,9 +44,20 @@ export async function downloadMedia({
   retries = 3,
 }) {
   const items = [];
+  const mediaItems = flattenMedia(manifest);
+
+  for (const media of mediaItems) {
+    if (media.authenticity !== 'real-product-photography') {
+      throw new Error(
+        `${media.familyId} media ${media.mediaIndex + 1}: ` +
+          'Only verified real-product photography may be downloaded.'
+      );
+    }
+  }
+
   await mkdir(outputRoot, { recursive: true });
 
-  for (const media of flattenMedia(manifest)) {
+  for (const media of mediaItems) {
     let lastError;
     for (let attempt = 1; attempt <= retries; attempt += 1) {
       try {
