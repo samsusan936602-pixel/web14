@@ -29,6 +29,25 @@ function optionLabel(variant) {
   );
 }
 
+export function storefrontPlanningStock(price, familyId) {
+  const seed = [...String(familyId)].reduce(
+    (total, character) => total + character.charCodeAt(0),
+    0
+  );
+  const [minimum, maximum] =
+    price >= 200
+      ? [4, 6]
+      : price >= 100
+        ? [5, 7]
+        : price >= 50
+          ? [7, 10]
+          : price >= 25
+            ? [9, 12]
+            : [12, 16];
+
+  return minimum + (seed % (maximum - minimum + 1));
+}
+
 export function buildStorefrontProducts(manifest) {
   return manifest.map((family) => {
     const media = family.media.map((item, index) => ({
@@ -86,7 +105,10 @@ export function buildStorefrontProducts(manifest) {
         family.brand.toLowerCase(),
         'verified-real-product',
       ],
-      stock: family.planning.stock,
+      stock: storefrontPlanningStock(
+        family.planning.priceUsd,
+        family.familyId
+      ),
       rating: 0,
       reviews: 0,
     };
