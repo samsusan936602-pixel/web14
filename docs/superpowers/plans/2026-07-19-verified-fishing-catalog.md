@@ -171,6 +171,8 @@ Cover these explicit failures:
 - missing brand, model, source URL, checked date, or procurement URL;
 - `imageRights.type` outside `brand-syndication`, `manufacturer-media`,
   `supplier-feed`, or `open-license`;
+- any media record whose `authenticity` is not
+  `real-product-photography`;
 - packshot under 1200 pixels on the longest source side;
 - office storage, automotive inspection lamps, tablet cases, and laptop cases;
 - a variant counted as a separate family.
@@ -201,6 +203,7 @@ Use:
   "minimumFamiliesPerCategory": 20,
   "minimumMainImageLongestSide": 1200,
   "preferredMainImageLongestSide": 1600,
+  "aiGeneratedMediaAllowed": false,
   "allowedRightsTypes": [
     "brand-syndication",
     "manufacturer-media",
@@ -386,6 +389,7 @@ For each family, record:
     "basis": "Recorded merchant/media-library permission",
     "evidenceUrl": "https://manufacturer.example/media-terms"
   },
+  "mediaAuthenticity": "real-product-photography",
   "variants": [],
   "planning": {
     "priceUsd": 99,
@@ -396,6 +400,8 @@ For each family, record:
 ```
 
 Reject a candidate rather than inventing fishing relevance or image permission.
+Reject it as well when authentic real-product photography cannot be verified;
+no packshot, detail image, or lifestyle scene may be AI-generated.
 
 - [ ] **Step 3: Enforce category and family diversity**
 

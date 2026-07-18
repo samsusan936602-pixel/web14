@@ -81,6 +81,8 @@ merchandising references only, not image sources.
 ### Main product image
 
 - Actual product being sold
+- Authentic photography of the actual product; AI-generated, synthesized,
+  composited replacement, and generative-fill product imagery is prohibited
 - Neutral white or warm-white background
 - Entire product visible
 - No accidental crop
@@ -103,6 +105,10 @@ available:
 
 Products with fewer than three qualified images may remain procurement
 candidates but are not eligible for homepage feature placement.
+
+AI-generated lifestyle scenes are also prohibited. When a family lacks
+licensed authentic photography for a media role, that role remains absent and
+the product is never supplemented with generated imagery.
 
 ### Processing
 
@@ -211,6 +217,8 @@ The generator must fail when:
 - Any category contains fewer than 20 accepted families
 - A family lacks a traceable source
 - A main image lacks recorded rights basis
+- Any product or lifestyle media is AI-generated or has an unknown authenticity
+  basis
 - A main source image is below the resolution threshold
 - Two records represent the same manufacturer family without being grouped
 - A rejected non-fishing source category enters the active catalog
