@@ -1,7 +1,6 @@
 'use client';
 
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import {
   Menu,
   Search,
@@ -43,26 +42,17 @@ function unlockBodyScroll(owner: string) {
 }
 
 export function Nav() {
-  const pathname = usePathname();
   const items = useCart((state) => state.items);
   const count = cartCount(items);
   const user = useAuth((state) => state.user);
   const setCart = useUI((state) => state.setCart);
   const cartOpen = useUI((state) => state.cartOpen);
-  const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const menuTriggerRef = useRef<HTMLButtonElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const cartOpenRef = useRef(cartOpen);
   cartOpenRef.current = cartOpen;
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 20);
-    onScroll();
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
 
   useEffect(() => {
     if (!menuOpen) return;
@@ -116,7 +106,6 @@ export function Nav() {
     setMenuOpen(false);
   }, [cartOpen, menuOpen]);
 
-  const homeOverlay = pathname === '/' && !scrolled;
   const accountLabel = user ? 'Account' : 'Login';
   const cartLabel = `Cart, ${count} ${count === 1 ? 'item' : 'items'}`;
   const iconLinkClasses =
@@ -125,18 +114,12 @@ export function Nav() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 text-bone transition-shadow duration-300 ${
-          homeOverlay ? '' : 'shadow-lg'
-        }`}
+        className="fixed inset-x-0 top-0 z-50 text-bone shadow-lg"
       >
         <CommerceNotice />
         <nav
           aria-label="Primary navigation"
-          className={`transition-colors duration-300 ${
-            homeOverlay
-              ? 'bg-gradient-to-b from-ink/80 to-ink/45 backdrop-blur-sm'
-              : 'bg-ink/95 backdrop-blur-md'
-          }`}
+          className="bg-ink/95 backdrop-blur-md"
         >
           <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-5 px-5 sm:px-8">
             <Link
@@ -291,9 +274,7 @@ export function Nav() {
           </div>
         )}
       </header>
-      {pathname !== '/' && (
-        <div data-testid="nav-spacer" aria-hidden="true" className="h-[138px]" />
-      )}
+      <div data-testid="nav-spacer" aria-hidden="true" className="h-[138px]" />
     </>
   );
 }

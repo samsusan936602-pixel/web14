@@ -50,11 +50,11 @@ describe('Nav', () => {
     }));
   });
 
-  it('overlays the home hero but reserves header space on internal routes', () => {
+  it('reserves the full commerce-header height on every route', () => {
     const { rerender } = render(<Nav />);
 
-    expect(screen.getByRole('banner')).toHaveClass('fixed');
-    expect(screen.queryByTestId('nav-spacer')).not.toBeInTheDocument();
+    expect(screen.getByRole('banner')).toHaveClass('fixed', 'shadow-lg');
+    expect(screen.getByTestId('nav-spacer')).toHaveClass('h-[138px]');
 
     route.pathname = '/shop';
     rerender(<Nav />);
