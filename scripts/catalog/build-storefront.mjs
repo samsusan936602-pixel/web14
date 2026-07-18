@@ -4,20 +4,36 @@ import { fileURLToPath } from 'node:url';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const projectRoot = path.resolve(here, '..', '..');
+const trademarkSymbols = /[®™©]/g;
+
+export function normalizeStorefrontText(value = '') {
+  return String(value)
+    .replace(trademarkSymbols, '')
+    .replace(/^Classic ProLatch\s+/i, 'Classic ')
+    .replace(/^Classic Hydro-Flo\s+/i, 'Classic ')
+    .replace(/^EDGE\s+/i, '')
+    .replace(/^ProLatch\s+/i, '')
+    .replace(/\bEDGE\b/gi, '')
+    .replace(/\s+([,.;:!?])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+}
 
 function localMediaPath(familyId, index, role) {
   return `/images/driftline/products/verified/${familyId}/${String(index + 1).padStart(2, '0')}-${role}.webp`;
 }
 
 function optionLabel(variant) {
-  return variant.name || variant.color || variant.size || 'Standard';
+  return normalizeStorefrontText(
+    variant.name || variant.color || variant.size || 'Standard'
+  );
 }
 
 export function buildStorefrontProducts(manifest) {
   return manifest.map((family) => {
     const media = family.media.map((item, index) => ({
       src: localMediaPath(family.familyId, index, item.role),
-      alt: `${family.brand} ${family.familyName} — ${item.role} view`,
+      alt: `${normalizeStorefrontText(family.brand)} ${normalizeStorefrontText(family.familyName)} — ${item.role} view`,
       role: item.role,
       sourceUrl: item.sourceUrl,
       rightsBasis: item.rightsBasis,
@@ -33,17 +49,17 @@ export function buildStorefrontProducts(manifest) {
     return {
       id: family.familyId,
       sku: family.manufacturerModel,
-      title: family.familyName,
+      title: normalizeStorefrontText(family.familyName),
       category: family.category,
       price: family.planning.priceUsd,
       currency: 'USD',
       images: media.map((item) => item.src),
       media,
       description:
-        family.description ||
+        normalizeStorefrontText(family.description) ||
         `${family.brand} ${family.familyName}, selected from the manufacturer's official fishing catalog.`,
       specs: [
-        { label: 'Brand', value: family.brand },
+        { label: 'Brand', value: normalizeStorefrontText(family.brand) },
         { label: 'Manufacturer model', value: family.manufacturerModel },
         {
           label: 'Source category',
