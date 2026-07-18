@@ -35,6 +35,9 @@ export const siteConfig = {
     livePayments: enabled(
       process.env.NEXT_PUBLIC_LIVE_PAYMENTS_ENABLED
     ),
+    destinationTax: enabled(
+      process.env.NEXT_PUBLIC_DESTINATION_TAX_ENABLED
+    ),
   },
   legalReviewed: enabled(process.env.NEXT_PUBLIC_LEGAL_REVIEWED),
 } as const;

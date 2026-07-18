@@ -246,3 +246,65 @@ npm run build
 - **Newsletter**：订阅界面尚未接入邮件服务或营销平台。
 - **法律定稿**：隐私、退款与条款仍是科罗拉多州合规模板，发布前必须由 CO 执业律师审阅并确认。
 - **部署级运营配置**：真实域名、分析、邮件、支付密钥与生产 API 环境变量不在本次视觉重设计范围内。
+
+## 11. 多来源采购候选导入（2026-07-18）
+
+- 在原有 52 个 Driftline 概念 SKU 之外追加了 8 个真实品牌采购候选，当前目录共 60 个可展示记录、34 个产品系统。
+- 来源不再仅限 Open Icecat：工具分类已改用 New Zealand Strike Indicator 公开经销商资源中的钓鱼专用 Tool Kit，替换适配性较弱的通用检查灯。
+- 候选覆盖全部 7 个站内分类；其中 Leitz 两款为跨场景收纳适配，文案明确说明其原始用途和限制，不宣称为原厂钓鱼产品。
+- 商品身份、GTIN、厂商型号、来源 URL 和适用的目录标识保存在 `attributes`；售价是计划零售价，库存是建议首批采购量，均不是供应商报价或现货承诺。
+- 商品图已下载到 `public/images/driftline/products/icecat/` 和 `public/images/driftline/products/dealer/`，没有远程热链；来源与使用边界记录在 `public/images/driftline/ASSET-SOURCES.md`。
+- 采购前必须逐项核对供应商授权、到岸成本、MOQ、区域保修、实际库存和产品适配性。
+
+---
+
+## 12. Production commerce gate (2026-07-19)
+
+Run these checks before every production build:
+
+```bash
+npm run commerce:test
+npm run commerce:validate
+```
+
+Preview mode may pass with warnings. Production mode fails until all required
+operational values are real and complete.
+
+Required production environment variables:
+
+```text
+NEXT_PUBLIC_SITE_MODE=production
+NEXT_PUBLIC_COMPANY_LEGAL_NAME
+NEXT_PUBLIC_COMPANY_ADDRESS
+NEXT_PUBLIC_SUPPORT_EMAIL
+NEXT_PUBLIC_PRIVACY_EMAIL
+NEXT_PUBLIC_ACCESSIBILITY_EMAIL
+NEXT_PUBLIC_SUPPORT_PHONE
+NEXT_PUBLIC_LEGAL_REVIEWED=true
+NEXT_PUBLIC_LIVE_PAYMENTS_ENABLED=true
+NEXT_PUBLIC_DESTINATION_TAX_ENABLED=true
+```
+
+Optional-service disclosure flags default to `false`:
+
+```text
+NEXT_PUBLIC_ANALYTICS_ENABLED
+NEXT_PUBLIC_MARKETING_EMAIL_ENABLED
+NEXT_PUBLIC_TARGETED_ADVERTISING_ENABLED
+```
+
+Final launch checklist:
+
+- Have a Colorado-licensed attorney approve the final legal entity, venue,
+  privacy, returns, shipping, and contact language, then set
+  `NEXT_PUBLIC_LEGAL_REVIEWED=true`.
+- Connect a real payment provider, complete test and live transactions, confirm
+  the methods actually available, then enable the live-payment flag.
+- Use destination-aware sales-tax calculation; never restore a flat Colorado
+  tax percentage.
+- Replace planning inventory with a supplier or warehouse source of truth.
+- Confirm manufacturer/dealer media authorization for public commercial use.
+- Verify the legal name, mailing address, support, privacy, accessibility, and
+  phone details in the rendered production export.
+- Re-run catalog validation, commerce validation, the full test suite, and the
+  static export.

@@ -15,7 +15,9 @@
     "catalog:download": "node scripts/catalog/download-media.mjs",
     "catalog:images": "python scripts/catalog/process_media.py",
     "catalog:import": "node scripts/catalog/import-official-catalog.mjs",
-    "catalog:build": "node scripts/catalog/build-storefront.mjs"
+    "catalog:build": "node scripts/catalog/build-storefront.mjs",
+    "commerce:validate": "node scripts/validate-commerce.mjs",
+    "commerce:test": "node --test scripts/validate-commerce.test.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.5.4",
