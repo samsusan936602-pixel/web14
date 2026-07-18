@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { useCart, cartSubtotal } from '@/lib/store/cart';
-import { formatUSD, coTax, shipping } from '@/lib/format';
+import { formatUSD, shipping } from '@/lib/format';
 import { Minus, Plus, Trash2 } from 'lucide-react';
 
 export default function CartPage() {
@@ -11,8 +11,7 @@ export default function CartPage() {
   const remove = useCart((s) => s.remove);
   const sub = cartSubtotal(items);
   const ship = shipping(sub);
-  const tax = coTax(sub);
-  const total = sub + ship + tax;
+  const estimatedTotal = sub + ship;
 
   if (items.length === 0) {
     return (
@@ -98,14 +97,17 @@ export default function CartPage() {
               <dd>{ship === 0 ? 'Free' : formatUSD(ship)}</dd>
             </div>
             <div className="flex justify-between">
-              <dt className="text-muted">Tax (CO 2.9%)</dt>
-              <dd>{formatUSD(tax)}</dd>
+              <dt className="text-muted">Tax</dt>
+              <dd className="text-right">Calculated at live checkout</dd>
             </div>
             <div className="flex justify-between border-t border-line pt-3 text-base font-semibold">
               <dt>Total</dt>
-              <dd className="text-ember">{formatUSD(total)}</dd>
+              <dd className="text-ember">{formatUSD(estimatedTotal)}</dd>
             </div>
           </dl>
+          <p className="mt-3 text-xs leading-5 text-muted">
+            Estimated total excludes destination-based tax.
+          </p>
           <Link
             href="/checkout"
             className="mt-6 flex min-h-11 items-center justify-center bg-ember text-center text-sm font-semibold uppercase tracking-wider text-white transition-colors hover:bg-amber"

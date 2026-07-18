@@ -4,9 +4,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import {
   ArrowRight,
-  Mountain,
-  ShieldCheck,
-  Wrench,
+  Camera,
+  RotateCcw,
+  Tags,
   type LucideIcon,
 } from 'lucide-react';
 import { MediaFrame } from '@/components/MediaFrame';
@@ -15,7 +15,6 @@ import { api } from '@/lib/api/client';
 import type { Product } from '@/lib/api/types';
 import {
   brandImages,
-  catalogImages,
   featuredProductSlugs,
 } from '@/lib/data/brand';
 import { pickProductsBySlug } from '@/lib/data/catalog';
@@ -27,24 +26,18 @@ type CatalogState =
   | { status: 'error'; products: Product[] };
 
 const hero = {
-  eyebrow: 'Colorado · Field tested',
-  title: 'Built for the hours no one sees.',
-  body: 'Disciplined organization. Trusted materials. More time on the water that matters.',
-  primary: { label: 'Explore the collection', href: '/shop' },
+  eyebrow: '140 products · 7 focused categories',
+  title: 'Put every piece in its place.',
+  body: 'Fishing storage, tools, waterproof gear, and compact electronics selected for a more deliberate kit.',
+  primary: { label: 'Shop all gear', href: '/shop' },
   secondary: { label: 'Our story', href: '/about' },
 } as const;
 
 const heroProof = [
-  { label: 'Colorado', icon: Mountain },
-  { label: 'Field tested', icon: ShieldCheck },
-  { label: 'Lifetime repair', icon: Wrench },
+  { label: 'Authentic photography', icon: Camera },
+  { label: 'Manufacturer details', icon: Tags },
+  { label: '7-day return requests', icon: RotateCcw },
 ] as const satisfies readonly { label: string; icon: LucideIcon }[];
-
-const preferredFeaturedColors = {
-  'tackle-tote': 'moss',
-  'fly-box-classic': 'ink',
-  'line-wraps-pro': 'moss',
-} as const satisfies Record<(typeof featuredProductSlugs)[number], string>;
 
 const productGridClass =
   'grid gap-x-5 gap-y-8 pt-5 sm:grid-cols-3';
@@ -56,18 +49,7 @@ const productTextRowClasses = [
 ] as const;
 
 function selectFeaturedVariants(products: readonly Product[]): Product[] {
-  const orderedProducts = pickProductsBySlug(products, featuredProductSlugs);
-
-  return orderedProducts.map((primary) => {
-    const slug = featuredProductSlugs.find((candidate) =>
-      primary.id.startsWith(`${candidate}-`)
-    );
-
-    if (!slug) return primary;
-
-    const preferredId = `${slug}-${preferredFeaturedColors[slug]}`;
-    return products.find((product) => product.id === preferredId) ?? primary;
-  });
+  return pickProductsBySlug(products, featuredProductSlugs);
 }
 
 export default function HomePage() {
@@ -123,12 +105,12 @@ export default function HomePage() {
     <div className="overflow-hidden bg-ivory">
       <section
         aria-labelledby="home-hero-title"
-        className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-ink text-ivory sm:min-h-[720px] lg:min-h-[640px]"
+        className="relative isolate flex min-h-[82svh] items-end overflow-hidden bg-ink text-ivory sm:min-h-[660px] lg:min-h-[600px]"
       >
         <MediaFrame
           desktopSrc={brandImages.heroDesktop}
           mobileSrc={brandImages.heroMobile}
-          alt="Angler organizing Driftline field gear beside a Colorado river at dawn"
+          alt="Angler organizing fishing gear beside a river at dawn"
           sizes="100vw"
           className="absolute inset-0 -z-20"
           imageClassName="object-[54%_center] sm:object-center"
@@ -138,7 +120,7 @@ export default function HomePage() {
           className="absolute inset-0 -z-10 bg-black/35 sm:bg-black/20"
         />
 
-        <div className="mx-auto flex w-full max-w-7xl flex-col justify-end px-5 pb-10 pt-32 sm:px-8 sm:pb-14 lg:min-h-[640px] lg:px-12 lg:pb-12">
+        <div className="mx-auto flex w-full max-w-7xl flex-col justify-end px-5 pb-10 pt-44 sm:px-8 sm:pb-14 lg:min-h-[600px] lg:px-12 lg:pb-12">
           <div className="max-w-2xl">
             <p className="eyebrow text-white/75">{hero.eyebrow}</p>
             <h1
@@ -192,7 +174,7 @@ export default function HomePage() {
           <Reveal>
             <MediaFrame
               desktopSrc={brandImages.featured}
-              alt="Water-beaded Driftline tackle organizer, fly boxes, and line storage laid out on river rock"
+          alt="Water-beaded tackle organizer, fly boxes, and line storage laid out on river rock"
               sizes="(min-width: 1024px) 52vw, 100vw"
               className="aspect-[4/5] min-h-full bg-ink sm:aspect-[5/4] lg:aspect-auto"
               imageClassName="object-center"
@@ -211,9 +193,9 @@ export default function HomePage() {
               </h2>
               <div className="mt-7 h-px w-12 bg-ember" aria-hidden="true" />
               <p className="mt-7 max-w-md text-[15px] leading-7 text-ink/65">
-                Every piece we build has a purpose—durability you can feel,
-                details that save time, and a system that keeps you ready for
-                what’s next. No clutter. No compromise.
+                We bring together purpose-built storage, compact tools, and
+                weather-ready accessories from identifiable manufacturers.
+                Compare the details, choose what fits, and keep the kit focused.
               </p>
               <Link
                 href="/shop"
@@ -281,7 +263,7 @@ export default function HomePage() {
               {catalog.status === 'error' ? (
                 <div className="border-b border-line py-8">
                   <p className="text-sm text-ink/70">
-                    We couldn’t load the bestsellers.
+                    We could not load the top-rated products.
                   </p>
                   <button
                     type="button"
@@ -297,7 +279,7 @@ export default function HomePage() {
               catalog.products.length === 0 ? (
                 <div className="border-b border-line py-8">
                   <p className="text-sm text-ink/70">
-                    The field selection is being restocked.
+                    The featured selection is temporarily unavailable.
                   </p>
                   <Link
                     href="/shop"
@@ -322,8 +304,8 @@ export default function HomePage() {
                         className={productMediaClass}
                       >
                         <MediaFrame
-                          desktopSrc={catalogImages[product.category]}
-                          alt={`${product.title} in the Driftline field collection`}
+                          desktopSrc={product.images[0]}
+                          alt={`${product.title} product view`}
                           sizes="(min-width: 1024px) 14vw, (min-width: 640px) 30vw, 100vw"
                           className="h-full"
                           imageClassName="transition-transform duration-500 ease-cinematic group-hover:scale-[1.025]"
@@ -339,7 +321,7 @@ export default function HomePage() {
                         data-product-text-row
                         className={`${productTextRowClasses[1]} text-xs text-ink/55`}
                       >
-                        {product.attributes.Color}
+                        {product.attributes.Brand}
                       </p>
                       <p
                         data-product-text-row
@@ -371,8 +353,8 @@ export default function HomePage() {
                 Notes from the water.
               </h2>
               <p className="mt-5 max-w-sm text-[15px] leading-7 text-ink/60">
-                Colorado field notes on considered gear, changing water, and
-                the lessons carried home.
+                Practical notes on considered gear, changing water, and the
+                systems that make preparation simpler.
               </p>
               <Link
                 href="/about"
@@ -386,7 +368,7 @@ export default function HomePage() {
         </div>
         <MediaFrame
           desktopSrc={brandImages.journal}
-          alt="Angler walking a sunlit Colorado river beneath a mountain canyon"
+          alt="Angler walking a sunlit river beneath a mountain canyon"
           sizes="(min-width: 1024px) 58vw, 100vw"
           className="aspect-[4/3] min-h-full bg-ink sm:aspect-[16/9] lg:aspect-auto lg:min-h-[440px]"
           imageClassName="object-center"

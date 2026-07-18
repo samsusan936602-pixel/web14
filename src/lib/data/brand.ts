@@ -10,30 +10,30 @@ export const primaryNavigation = [
 export const trustPoints = [
   {
     icon: 'mountain',
-    label: 'Built in Colorado',
-    detail: 'Designed and tested on our home waters.',
+    label: 'Focused catalog',
+    detail: 'Storage, tools, waterproof gear, and compact electronics.',
   },
   {
     icon: 'shield',
-    label: 'Lifetime repair',
-    detail: 'We stand behind every piece.',
+    label: 'Clear product provenance',
+    detail: 'Manufacturer and model details remain visible.',
   },
   {
     icon: 'droplet',
-    label: 'Premium materials',
-    detail: 'Rugged, refined, and built to last.',
+    label: 'Seven-day requests',
+    detail: 'Request eligible voluntary returns within seven calendar days.',
   },
   {
     icon: 'package',
-    label: 'Free shipping',
-    detail: 'On orders over $75 within the U.S.',
+    label: 'Free U.S. shipping',
+    detail: 'On eligible orders of $75 or more.',
   },
 ] as const;
 
 export const featuredProductSlugs = [
-  'tackle-tote',
-  'fly-box-classic',
-  'line-wraps-pro',
+  'berkley-mobile-line-spooler',
+  'plano-weekend-tackle-backpack',
+  'frabill-whisper-quiet-deluxe-aerator-1592883',
 ] as const;
 
 export const brandImages = {

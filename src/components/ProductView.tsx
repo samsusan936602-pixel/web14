@@ -165,9 +165,9 @@ export function ProductView({
             </div>
 
             <ul className="mt-7 grid gap-3 border-y border-line py-5 text-sm text-muted sm:grid-cols-3 md:grid-cols-1 lg:grid-cols-3">
-              <li className="flex gap-2"><Package aria-hidden="true" className="h-5 w-5 shrink-0 text-moss" /><span>In stock. Free shipping over $75.</span></li>
-              <li className="flex gap-2"><ShieldCheck aria-hidden="true" className="h-5 w-5 shrink-0 text-moss" /><span>Lifetime repair support.</span></li>
-              <li className="flex gap-2"><RotateCcw aria-hidden="true" className="h-5 w-5 shrink-0 text-moss" /><span>30-day field returns.</span></li>
+              <li className="flex gap-2"><Package aria-hidden="true" className="h-5 w-5 shrink-0 text-moss" /><span>Free U.S. shipping over $75.</span></li>
+              <li className="flex gap-2"><ShieldCheck aria-hidden="true" className="h-5 w-5 shrink-0 text-moss" /><span>Availability confirmed before fulfillment.</span></li>
+              <li className="flex gap-2"><RotateCcw aria-hidden="true" className="h-5 w-5 shrink-0 text-moss" /><span>Return requests within 7 calendar days.</span></li>
             </ul>
           </section>
 

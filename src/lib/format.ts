@@ -5,11 +5,7 @@ export function formatUSD(n: number): string {
   }).format(n);
 }
 
-// Colorado state sales tax (simplified 2.9% state rate) — adjust per jurisdiction at launch.
-export function coTax(subtotal: number): number {
-  return Math.round(subtotal * 0.029 * 100) / 100;
-}
-
 export function shipping(subtotal: number): number {
-  return subtotal >= 75 ? 0 : 6;
+  return subtotal >= siteConfig.freeShippingThresholdUsd ? 0 : 6;
 }
+import { siteConfig } from '@/lib/site-config';

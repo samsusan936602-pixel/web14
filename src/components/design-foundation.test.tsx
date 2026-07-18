@@ -40,10 +40,10 @@ describe('IconButton', () => {
 
 describe('TrustStrip', () => {
   const approvedLabels = [
-    'Built in Colorado',
-    'Lifetime repair',
-    'Premium materials',
-    'Free shipping',
+    'Focused catalog',
+    'Clear product provenance',
+    'Seven-day requests',
+    'Free U.S. shipping',
   ];
 
   it.each([

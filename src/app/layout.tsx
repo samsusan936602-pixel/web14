@@ -5,9 +5,9 @@ import { Footer } from '@/components/Footer';
 import { CartDrawer } from '@/components/CartDrawer';
 
 export const metadata: Metadata = {
-  title: 'Driftline — Premium Fishing Lifestyle Gear',
+  title: 'Driftline | Fishing Storage, Tools & Waterproof Gear',
   description:
-    'Premium fishing storage, tools, and field-ready gear designed in Colorado for considered days on the water.',
+    'Shop fishing storage, hook and lure boxes, tools, tackle bags, waterproof gear, and compact electronics.',
 };
 
 export default function RootLayout({

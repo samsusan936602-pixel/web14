@@ -3,6 +3,8 @@ import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { allProducts } from '@/lib/data/products';
+import { featuredProductSlugs } from '@/lib/data/brand';
+import { pickProductsBySlug } from '@/lib/data/catalog';
 import { api } from '@/lib/api/client';
 import HomePage from './page';
 
@@ -27,6 +29,10 @@ vi.mock('@/lib/api/client', () => ({
 }));
 
 const getProductsMock = vi.mocked(api.getProducts);
+const featuredProducts = pickProductsBySlug(
+  allProducts,
+  featuredProductSlugs
+);
 
 function deferred<T>() {
   let resolve!: (value: T) => void;
@@ -49,21 +55,22 @@ describe('HomePage', () => {
 
     render(<HomePage />);
 
-    expect(screen.getByText('Colorado · Field tested')).toBeInTheDocument();
+    expect(screen.getByText('140 products · 7 focused categories')).toBeInTheDocument();
     expect(
       screen.getByRole('heading', {
         level: 1,
-        name: 'Built for the hours no one sees.',
+        name: 'Put every piece in its place.',
       })
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        'Disciplined organization. Trusted materials. More time on the water that matters.'
+        'Fishing storage, tools, waterproof gear, and compact electronics selected for a more deliberate kit.'
       )
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: 'Explore the collection' })
-    ).toHaveAttribute('href', '/shop');
+    expect(screen.getByRole('link', { name: 'Shop all gear' })).toHaveAttribute(
+      'href',
+      '/shop'
+    );
     expect(screen.getByRole('link', { name: 'Our story' })).toHaveAttribute(
       'href',
       '/about'
@@ -85,12 +92,18 @@ describe('HomePage', () => {
 
     const { container } = render(<HomePage />);
     const heroRegion = screen.getByRole('region', {
-      name: 'Built for the hours no one sees.',
+      name: 'Put every piece in its place.',
     });
 
-    expect(within(heroRegion).getByText('Colorado')).toBeInTheDocument();
-    expect(within(heroRegion).getByText('Field tested')).toBeInTheDocument();
-    expect(within(heroRegion).getByText('Lifetime repair')).toBeInTheDocument();
+    expect(
+      within(heroRegion).getByText('Authentic photography')
+    ).toBeInTheDocument();
+    expect(
+      within(heroRegion).getByText('Manufacturer details')
+    ).toBeInTheDocument();
+    expect(
+      within(heroRegion).getByText('7-day return requests')
+    ).toBeInTheDocument();
     expect(
       container.querySelectorAll('[data-hero-proof-item] svg')
     ).toHaveLength(3);
@@ -104,30 +117,39 @@ describe('HomePage', () => {
     const bestsellers = await screen.findByRole('region', {
       name: 'Bestsellers',
     });
+    await waitFor(
+      () =>
+        expect(
+          within(bestsellers)
+            .getAllByRole('link')
+            .filter((link) => link.getAttribute('href')?.startsWith('/product/'))
+        ).toHaveLength(3),
+      { timeout: 10000 }
+    );
     const productLinks = within(bestsellers)
       .getAllByRole('link')
       .filter((link) => link.getAttribute('href')?.startsWith('/product/'));
 
     expect(getProductsMock).toHaveBeenCalledWith({ sort: 'rating' });
     expect(productLinks).toHaveLength(3);
-    expect(productLinks.map((link) => link.textContent)).toEqual([
-      expect.stringContaining('Tackle Tote'),
-      expect.stringContaining('Fly Box Classic'),
-      expect.stringContaining('Line Wraps Pro'),
-    ]);
-    expect(productLinks.map((link) => link.getAttribute('href'))).toEqual([
-      '/product/tackle-tote-moss',
-      '/product/fly-box-classic-ink',
-      '/product/line-wraps-pro-moss',
-    ]);
-    expect(within(bestsellers).getByText('$89.00')).toBeInTheDocument();
-    expect(within(bestsellers).getByText('$34.00')).toBeInTheDocument();
-    expect(within(bestsellers).getByText('$38.00')).toBeInTheDocument();
-    expect(
-      productLinks.map((link) =>
-        within(link).getByText(/^(Moss|Ink)$/).textContent
+    expect(productLinks.map((link) => link.textContent)).toEqual(
+      featuredProducts.map((product) =>
+        expect.stringContaining(product.title)
       )
-    ).toEqual(['Moss', 'Ink', 'Moss']);
+    );
+    expect(productLinks.map((link) => link.getAttribute('href'))).toEqual(
+      featuredProducts.map((product) => `/product/${product.id}`)
+    );
+    for (const product of featuredProducts) {
+      expect(
+        within(bestsellers).getByText(
+          new Intl.NumberFormat('en-US', {
+            style: 'currency',
+            currency: 'USD',
+          }).format(product.price)
+        )
+      ).toBeInTheDocument();
+    }
     productLinks.forEach((link) => {
       expect(link.querySelector('[data-product-media]')).toHaveClass(
         'aspect-square'
@@ -177,7 +199,9 @@ describe('HomePage', () => {
       ).toHaveLength(3);
     });
     expect(
-      screen.queryByRole('link', { name: /Tackle Tote|Fly Box|Line Wraps/i })
+      screen.queryByRole('link', {
+        name: new RegExp(featuredProducts.map((product) => product.title).join('|')),
+      })
     ).not.toBeInTheDocument();
   });
 
@@ -190,14 +214,16 @@ describe('HomePage', () => {
     render(<HomePage />);
 
     expect(
-      await screen.findByText('We couldn’t load the bestsellers.')
+      await screen.findByText('We could not load the top-rated products.')
     ).toBeInTheDocument();
     await user.click(screen.getByRole('button', { name: 'Retry' }));
 
     await waitFor(() => expect(getProductsMock).toHaveBeenCalledTimes(2));
     expect(
-      await screen.findByRole('link', { name: /Tackle Tote/ })
-    ).toHaveAttribute('href', '/product/tackle-tote-moss');
+      await screen.findByRole('link', {
+        name: new RegExp(featuredProducts[0].title),
+      })
+    ).toHaveAttribute('href', `/product/${featuredProducts[0].id}`);
   });
 
   it('ignores an older StrictMode request that resolves after the current request', async () => {
@@ -219,8 +245,10 @@ describe('HomePage', () => {
       await newerRequest.promise;
     });
     expect(
-      await screen.findByRole('link', { name: /Tackle Tote/ })
-    ).toHaveAttribute('href', '/product/tackle-tote-moss');
+      await screen.findByRole('link', {
+        name: new RegExp(featuredProducts[0].title),
+      })
+    ).toHaveAttribute('href', `/product/${featuredProducts[0].id}`);
 
     await act(async () => {
       olderRequest.resolve([]);
@@ -228,10 +256,12 @@ describe('HomePage', () => {
     });
 
     expect(
-      screen.getByRole('link', { name: /Tackle Tote/ })
-    ).toHaveAttribute('href', '/product/tackle-tote-moss');
+      screen.getByRole('link', {
+        name: new RegExp(featuredProducts[0].title),
+      })
+    ).toHaveAttribute('href', `/product/${featuredProducts[0].id}`);
     expect(
-      screen.queryByText('The field selection is being restocked.')
+      screen.queryByText('The featured selection is temporarily unavailable.')
     ).not.toBeInTheDocument();
   });
 
@@ -273,7 +303,7 @@ describe('HomePage', () => {
     render(<HomePage />);
 
     expect(
-      await screen.findByText('The field selection is being restocked.')
+      await screen.findByText('The featured selection is temporarily unavailable.')
     ).toBeInTheDocument();
     const bestsellers = screen.getByRole('region', { name: 'Bestsellers' });
     expect(
