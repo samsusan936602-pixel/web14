@@ -1,90 +1,116 @@
+import Link from 'next/link';
 import { LegalPage } from '@/components/LegalPage';
+import { PolicyContact } from '@/components/PolicyContact';
+import { siteConfig } from '@/lib/site-config';
 
 export const metadata = {
-  title: 'Privacy Policy — Driftline',
+  title: 'Privacy Policy | Driftline',
+  description: 'How Driftline handles personal data and privacy requests.',
 };
 
 export default function PrivacyPage() {
   return (
-    <LegalPage title="Privacy Policy" updated="2026-07-17">
+    <LegalPage title="Privacy Policy" updated="July 19, 2026">
       <section>
-        <h2 className="font-serif text-xl text-ink">1. Information We Collect</h2>
+        <h2 className="font-serif text-2xl text-ink">Scope and current preview</h2>
         <p className="mt-2">
-          We collect identifiers (name, email, shipping address, phone),
-          commercial information (products viewed, ordered, and cart contents),
-          and device/usage data (IP address, browser, and cookies). Payment
-          card data, when collected, is processed by a PCI-compliant payment
-          processor and is not stored on our servers.
+          This policy describes information handled through Driftline&apos;s
+          storefront, customer support, and future order services. In the current
+          preview, cart and mock-account data are stored in your browser. The
+          preview does not submit a real payment or create a fulfillable order.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">2. How We Use Information</h2>
+        <h2 className="font-serif text-2xl text-ink">Information we handle</h2>
         <p className="mt-2">
-          To fulfill orders, provide customer support, prevent fraud, improve the
-          site, and send transactional and (with consent) marketing
-          communications. We do not use personal data for purposes materially
-          inconsistent with this policy without notice.
+          Depending on how you interact with us, this may include identifiers
+          and contact details; shipping and billing details; order, return, and
+          support history; communications; browser and device information;
+          approximate location derived from IP address; and cookie or local
+          storage identifiers. A live payment processor may receive payment
+          credentials directly; Driftline should not store full card numbers.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">3. Sharing</h2>
+        <h2 className="font-serif text-2xl text-ink">Sources and purposes</h2>
         <p className="mt-2">
-          We share data with service providers who help operate the store
-          (fulfillment, payments, email, analytics). We do not sell personal
-          data. We may disclose data as required by law or to protect rights
-          and safety.
+          We receive information from you, your browser, service providers,
+          carriers, and fraud-prevention partners. We use it to operate the site,
+          process and deliver accepted orders, provide support, prevent fraud,
+          maintain records, comply with law, and improve reliability. Marketing
+          messages are sent only when lawfully permitted and include an opt-out.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">
-          4. Your Colorado Privacy Act (CPA) Rights
-        </h2>
+        <h2 className="font-serif text-2xl text-ink">Disclosure</h2>
         <p className="mt-2">
-          If you are a Colorado resident, you have the right to: (a) confirm
-          whether we process your personal data and access it; (b) correct
-          inaccurate data; (c) delete your data; (d) obtain a portable copy;
-          and (e) opt out of the sale of personal data and of targeted
-          advertising. You may appeal a denial of a request. To exercise these
-          rights, contact us using the details in Section 8. We will not
-          discriminate against you for exercising your rights.
+          Information may be disclosed to vendors performing hosting, commerce,
+          payments, delivery, communications, security, accounting, or legal
+          services; to authorities when required; and as part of a business
+          transaction. Vendors are limited to information reasonably needed for
+          their role. We do not currently sell personal data or use it for
+          targeted advertising.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">5. Cookies</h2>
+        <h2 className="font-serif text-2xl text-ink">Cookies and browser storage</h2>
         <p className="mt-2">
-          We use essential cookies for cart and session functionality, and
-          optional analytics cookies. You can manage cookies through your
-          browser settings.
+          Essential browser storage supports cart, interface, and mock account
+          state. Analytics are currently{' '}
+          <strong>{siteConfig.services.analytics ? 'enabled' : 'not enabled'}</strong>,
+          and targeted advertising is{' '}
+          <strong>
+            {siteConfig.services.targetedAdvertising ? 'enabled' : 'not enabled'}
+          </strong>
+          . See the <Link className="text-ember underline" href="/cookies">Cookie Notice</Link>{' '}
+          for controls and current categories.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">6. Data Security & Retention</h2>
+        <h2 className="font-serif text-2xl text-ink">Retention and security</h2>
         <p className="mt-2">
-          We maintain reasonable safeguards. We retain personal data only as long
-          as necessary for the purposes described, unless a longer period is
-          required by law.
+          We retain data only as reasonably necessary for the stated purpose,
+          legal obligations, dispute resolution, security, and recordkeeping.
+          Duration varies by data type and relationship. We use reasonable
+          administrative, technical, and physical safeguards, but no system or
+          transmission can be guaranteed completely secure.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">7. Children</h2>
+        <h2 className="font-serif text-2xl text-ink">Your choices and US state rights</h2>
         <p className="mt-2">
-          The site is not directed to children under 13, and we do not knowingly
-          collect their data.
+          Subject to applicable law, you may request access, correction,
+          deletion, or a portable copy, and may opt out of sale, targeted
+          advertising, or certain profiling. Colorado residents may appeal a
+          denied request. We will explain verification steps and will not
+          discriminate for exercising a protected right. Authorized agents may
+          submit requests when legally permitted and properly documented.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">8. Contact</h2>
+        <h2 className="font-serif text-2xl text-ink">Universal opt-out signals</h2>
         <p className="mt-2">
-          Driftline LLC, Colorado, USA. Privacy inquiries:
-          privacy@driftline.example. This policy is a template and must be
-          reviewed by a Colorado-licensed attorney before use.
+          If we later engage in processing covered by an opt-out right, the
+          production service must recognize legally required universal opt-out
+          mechanisms, including qualifying Global Privacy Control signals. The
+          current preview does not conduct sale or targeted-advertising
+          processing.
+        </p>
+      </section>
+      <section>
+        <h2 className="font-serif text-2xl text-ink">Children and changes</h2>
+        <p className="mt-2">
+          The service is not directed to children under 13, and we do not
+          knowingly collect their personal data. We may update this policy and
+          will post the revised date and provide additional notice when required.
+        </p>
+      </section>
+      <section>
+        <h2 className="font-serif text-2xl text-ink">Privacy requests</h2>
+        <p className="mt-2">
+          Submit a request or appeal through <PolicyContact channel="privacy" />.
+          Production contact and controller identity will be published before
+          launch.
         </p>
       </section>
     </LegalPage>

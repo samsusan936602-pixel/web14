@@ -1,3 +1,5 @@
+const enabled = (value: string | undefined) => value === 'true';
+
 export const siteConfig = {
   mode:
     process.env.NEXT_PUBLIC_SITE_MODE === 'production'
@@ -22,6 +24,19 @@ export const siteConfig = {
     'paypal',
     'apple-pay',
   ],
+  services: {
+    analytics: enabled(process.env.NEXT_PUBLIC_ANALYTICS_ENABLED),
+    marketingEmail: enabled(
+      process.env.NEXT_PUBLIC_MARKETING_EMAIL_ENABLED
+    ),
+    targetedAdvertising: enabled(
+      process.env.NEXT_PUBLIC_TARGETED_ADVERTISING_ENABLED
+    ),
+    livePayments: enabled(
+      process.env.NEXT_PUBLIC_LIVE_PAYMENTS_ENABLED
+    ),
+  },
+  legalReviewed: enabled(process.env.NEXT_PUBLIC_LEGAL_REVIEWED),
 } as const;
 
 export const companyDetailsPending = Object.values(
