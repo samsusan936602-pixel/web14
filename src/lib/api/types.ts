@@ -23,6 +23,24 @@ export interface Spec {
   value: string;
 }
 
+export type ProductMediaRole =
+  | 'packshot'
+  | 'alternate'
+  | 'interior'
+  | 'detail'
+  | 'scale'
+  | 'lifestyle';
+
+export interface ProductMedia {
+  src: string;
+  alt: string;
+  role: ProductMediaRole;
+  sourceUrl: string;
+  rightsBasis: string;
+  sourceWidth: number;
+  sourceHeight: number;
+}
+
 export interface Product {
   id: string;
   sku: string;
@@ -31,6 +49,7 @@ export interface Product {
   price: number;
   currency: 'USD';
   images: string[];
+  media?: ProductMedia[];
   description: string;
   specs: Spec[];
   attributes: Record<string, string>;

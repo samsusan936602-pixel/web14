@@ -1,12 +1,10 @@
 import type { Product } from '@/lib/api/types';
+import type { CatalogProduct } from '@/lib/data/catalog-types';
 
-export interface CatalogProduct {
-  slug: string;
-  primary: Product;
-  variants: Product[];
-}
+export type { CatalogProduct } from '@/lib/data/catalog-types';
 
-const baseSlug = (id: string) => id.replace(/-(ink|moss|amber)$/, '');
+const familyIdOf = (product: Product) =>
+  product.attributes['Family ID'] || product.id;
 
 export function groupCatalogProducts(
   products: readonly Product[]
@@ -14,12 +12,13 @@ export function groupCatalogProducts(
   const groups = new Map<string, Product[]>();
 
   for (const product of products) {
-    const slug = baseSlug(product.id);
-    groups.set(slug, [...(groups.get(slug) ?? []), product]);
+    const familyId = familyIdOf(product);
+    groups.set(familyId, [...(groups.get(familyId) ?? []), product]);
   }
 
-  return Array.from(groups, ([slug, variants]) => ({
-    slug,
+  return Array.from(groups, ([familyId, variants]) => ({
+    familyId,
+    slug: familyId,
     primary: variants[0],
     variants,
   }));

@@ -3,65 +3,60 @@ import { featuredProductSlugs } from './brand';
 import { allProducts } from './products';
 import { groupCatalogProducts, pickProductsBySlug } from './catalog';
 
-describe('groupCatalogProducts', () => {
-  it('reduces 52 color SKUs to 26 base products', () => {
+describe('real catalog grouping', () => {
+  it('groups color variants by their verified family identity', () => {
+    const source = allProducts[0];
+    const black = {
+      ...source,
+      id: 'fishpond-thunderhead-black',
+      sku: 'FP-THUNDERHEAD-BLACK',
+      attributes: {
+        ...source.attributes,
+        'Family ID': 'fishpond-thunderhead',
+        Color: 'Black',
+      },
+    };
+    const riverbed = {
+      ...source,
+      id: 'fishpond-thunderhead-riverbed',
+      sku: 'FP-THUNDERHEAD-RIVERBED',
+      attributes: {
+        ...source.attributes,
+        'Family ID': 'fishpond-thunderhead',
+        Color: 'Riverbed',
+      },
+    };
+
+    const groups = groupCatalogProducts([black, riverbed]);
+
+    expect(groups).toHaveLength(1);
+    expect(groups[0]).toMatchObject({
+      familyId: 'fishpond-thunderhead',
+      slug: 'fishpond-thunderhead',
+    });
+    expect(groups[0].variants).toEqual([black, riverbed]);
+  });
+
+  it('keeps all 140 real procurement products as distinct systems', () => {
     const groups = groupCatalogProducts(allProducts);
-    expect(allProducts).toHaveLength(52);
-    expect(groups).toHaveLength(26);
-    expect(groups.every((group) => group.variants.length === 2)).toBe(true);
+    expect(allProducts).toHaveLength(140);
+    expect(groups).toHaveLength(140);
+    expect(groups.every((group) => group.variants.length === 1)).toBe(true);
   });
 
-  it('preserves the selected SKU and variant data', () => {
-    const group = groupCatalogProducts(allProducts).find(
-      (item) => item.slug === 'line-wraps-pro'
+  it('preserves source order and identity', () => {
+    expect(groupCatalogProducts(allProducts).map((group) => group.slug)).toEqual(
+      allProducts.map((product) => product.id)
     );
-    expect(group?.primary.id).toBe('line-wraps-pro-ink');
-    expect(group?.variants.map((item) => item.attributes.Color)).toEqual([
-      'Ink',
-      'Moss',
-    ]);
-  });
-
-  it('preserves group insertion order for interleaved products', () => {
-    const byId = new Map(allProducts.map((product) => [product.id, product]));
-    const reordered = [
-      byId.get('fly-box-classic-ink'),
-      byId.get('line-wraps-pro-moss'),
-      byId.get('fly-box-classic-moss'),
-      byId.get('line-wraps-pro-ink'),
-    ].filter((product) => product !== undefined);
-
-    expect(groupCatalogProducts(reordered).map((group) => group.slug)).toEqual([
-      'fly-box-classic',
-      'line-wraps-pro',
-    ]);
   });
 });
 
 describe('pickProductsBySlug', () => {
-  it('returns requested products in requested order', () => {
-    expect(
-      pickProductsBySlug(allProducts, [
-        'tackle-tote',
-        'fly-box-classic',
-        'line-wraps-pro',
-      ]).map((product) => product.id)
-    ).toEqual([
-      'tackle-tote-ink',
-      'fly-box-classic-ink',
-      'line-wraps-pro-ink',
-    ]);
-  });
-
-  it('accepts the readonly featured product selection', () => {
+  it('returns requested real products in requested order', () => {
     expect(
       pickProductsBySlug(allProducts, featuredProductSlugs).map(
         (product) => product.id
       )
-    ).toEqual([
-      'tackle-tote-ink',
-      'fly-box-classic-ink',
-      'line-wraps-pro-ink',
-    ]);
+    ).toEqual(featuredProductSlugs);
   });
 });
