@@ -1,7 +1,10 @@
 import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { primaryNavigation } from '@/lib/data/brand';
+import {
+  categoryNavigation,
+  primaryNavigation,
+} from '@/lib/data/navigation';
 import { useAuth } from '@/lib/store/auth';
 import { useCart } from '@/lib/store/cart';
 import { useUI } from '@/lib/store/ui';
@@ -50,14 +53,14 @@ describe('Nav', () => {
   it('overlays the home hero but reserves header space on internal routes', () => {
     const { rerender } = render(<Nav />);
 
-    expect(screen.getByRole('banner')).toHaveClass('fixed', 'bg-transparent');
+    expect(screen.getByRole('banner')).toHaveClass('fixed');
     expect(screen.queryByTestId('nav-spacer')).not.toBeInTheDocument();
 
     route.pathname = '/shop';
     rerender(<Nav />);
 
-    expect(screen.getByRole('banner')).toHaveClass('fixed', 'bg-ink/95');
-    expect(screen.getByTestId('nav-spacer')).toHaveClass('h-20');
+    expect(screen.getByRole('banner')).toHaveClass('fixed', 'shadow-lg');
+    expect(screen.getByTestId('nav-spacer')).toHaveClass('h-[138px]');
   });
 
   it('shows the home link, approved navigation, and named commerce actions', () => {
@@ -79,7 +82,7 @@ describe('Nav', () => {
     expect(
       screen.getByRole('link', { name: 'Driftline home' })
     ).toBeVisible();
-    expect(screen.getByRole('link', { name: 'Search' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'Search products' })).toHaveAttribute(
       'href',
       '/shop'
     );
@@ -90,6 +93,11 @@ describe('Nav', () => {
     expect(screen.getByRole('button', { name: 'Cart, 2 items' })).toBeVisible();
 
     for (const item of primaryNavigation) {
+      expect(
+        screen.getAllByRole('link', { name: item.label }).length
+      ).toBeGreaterThan(0);
+    }
+    for (const item of categoryNavigation) {
       expect(
         screen.getAllByRole('link', { name: item.label }).length
       ).toBeGreaterThan(0);

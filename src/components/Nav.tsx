@@ -10,8 +10,13 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { CategoryNav } from '@/components/CategoryNav';
+import { CommerceNotice } from '@/components/CommerceNotice';
 import { IconButton } from '@/components/IconButton';
-import { primaryNavigation } from '@/lib/data/brand';
+import {
+  categoryNavigation,
+  primaryNavigation,
+} from '@/lib/data/navigation';
 import { useAuth } from '@/lib/store/auth';
 import { cartCount, useCart } from '@/lib/store/cart';
 import { useUI } from '@/lib/store/ui';
@@ -120,93 +125,99 @@ export function Nav() {
   return (
     <>
       <header
-        className={`fixed inset-x-0 top-0 z-50 text-bone transition-colors duration-300 ${
-          homeOverlay
-            ? 'bg-transparent'
-            : 'bg-ink/95 shadow-sm backdrop-blur-md'
+        className={`fixed inset-x-0 top-0 z-50 text-bone transition-shadow duration-300 ${
+          homeOverlay ? '' : 'shadow-lg'
         }`}
       >
+        <CommerceNotice />
         <nav
           aria-label="Primary navigation"
-          className="mx-auto flex min-h-20 max-w-7xl items-center justify-between gap-5 px-5 sm:px-8"
+          className={`transition-colors duration-300 ${
+            homeOverlay
+              ? 'bg-gradient-to-b from-ink/80 to-ink/45 backdrop-blur-sm'
+              : 'bg-ink/95 backdrop-blur-md'
+          }`}
         >
-          <Link
-            href="/"
-            aria-label="Driftline home"
-            className="font-serif text-xl tracking-[0.16em] sm:text-2xl"
-          >
-            DRIFTLINE
-          </Link>
-
-          <div className="hidden items-center gap-7 lg:flex">
-            {primaryNavigation.map((item) => (
-              <Link
-                key={`${item.label}-${item.href}`}
-                href={item.href}
-                className="text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:text-amber"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-
-          <div className="flex items-center gap-1 sm:gap-2">
+          <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-5 px-5 sm:px-8">
             <Link
-              href="/shop"
-              aria-label="Search"
-              className={iconLinkClasses}
+              href="/"
+              aria-label="Driftline home"
+              className="font-serif text-xl tracking-[0.16em] sm:text-2xl"
             >
-              <Search
-                aria-hidden="true"
-                className="h-5 w-5"
-                strokeWidth={1.6}
-              />
+              DRIFTLINE
             </Link>
-            <Link
-              href="/account"
-              aria-label={accountLabel}
-              className={`${iconLinkClasses} hidden sm:inline-flex`}
-            >
-              <UserRound
-                aria-hidden="true"
-                className="h-5 w-5"
-                strokeWidth={1.6}
-              />
-            </Link>
-            <IconButton
-              label={cartLabel}
-              onClick={() => setCart(true)}
-              className="relative border-current/20"
-            >
-              <ShoppingBag
-                aria-hidden="true"
-                className="h-5 w-5"
-                strokeWidth={1.6}
-              />
-              {count > 0 && (
-                <span
-                  aria-hidden="true"
-                  className="absolute -right-1 -top-1 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-ember px-1 text-[10px] font-bold text-white"
+
+            <div className="hidden items-center gap-7 lg:flex">
+              {primaryNavigation.map((item) => (
+                <Link
+                  key={`${item.label}-${item.href}`}
+                  href={item.href}
+                  className="text-xs font-semibold uppercase tracking-[0.14em] transition-colors hover:text-amber"
                 >
-                  {count}
-                </span>
-              )}
-            </IconButton>
-            <IconButton
-              ref={menuTriggerRef}
-              label="Open menu"
-              onClick={() => {
-                setCart(false);
-                setMenuOpen(true);
-              }}
-              aria-haspopup="dialog"
-              aria-expanded={menuOpen && !cartOpen}
-              className="lg:hidden"
-            >
-              <Menu aria-hidden="true" className="h-5 w-5" strokeWidth={1.6} />
-            </IconButton>
+                  {item.label}
+                </Link>
+              ))}
+            </div>
+
+            <div className="flex items-center gap-1 sm:gap-2">
+              <Link
+                href="/shop"
+                aria-label="Search products"
+                className={iconLinkClasses}
+              >
+                <Search
+                  aria-hidden="true"
+                  className="h-5 w-5"
+                  strokeWidth={1.6}
+                />
+              </Link>
+              <Link
+                href="/account"
+                aria-label={accountLabel}
+                className={`${iconLinkClasses} hidden sm:inline-flex`}
+              >
+                <UserRound
+                  aria-hidden="true"
+                  className="h-5 w-5"
+                  strokeWidth={1.6}
+                />
+              </Link>
+              <IconButton
+                label={cartLabel}
+                onClick={() => setCart(true)}
+                className="relative border-current/20"
+              >
+                <ShoppingBag
+                  aria-hidden="true"
+                  className="h-5 w-5"
+                  strokeWidth={1.6}
+                />
+                {count > 0 && (
+                  <span
+                    aria-hidden="true"
+                    className="absolute -right-1 -top-1 flex min-h-5 min-w-5 items-center justify-center rounded-full bg-ember px-1 text-[10px] font-bold text-white"
+                  >
+                    {count}
+                  </span>
+                )}
+              </IconButton>
+              <IconButton
+                ref={menuTriggerRef}
+                label="Open menu"
+                onClick={() => {
+                  setCart(false);
+                  setMenuOpen(true);
+                }}
+                aria-haspopup="dialog"
+                aria-expanded={menuOpen && !cartOpen}
+                className="lg:hidden"
+              >
+                <Menu aria-hidden="true" className="h-5 w-5" strokeWidth={1.6} />
+              </IconButton>
+            </div>
           </div>
         </nav>
+        <CategoryNav />
 
         {menuOpen && !cartOpen && (
           <div
@@ -214,7 +225,7 @@ export function Nav() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="navigation-menu-title"
-            className="fixed inset-0 z-[80] flex min-h-dvh flex-col bg-ink px-5 pb-10 text-bone sm:px-8 lg:hidden"
+            className="fixed inset-0 z-[80] flex min-h-dvh flex-col overflow-y-auto bg-ink px-5 pb-10 text-bone sm:px-8 lg:hidden"
           >
             <div className="flex min-h-20 items-center justify-between border-b border-white/15">
               <p
@@ -248,6 +259,21 @@ export function Nav() {
                   {item.label}
                 </Link>
               ))}
+              <p className="mt-8 text-xs font-semibold uppercase tracking-[0.16em] text-amber">
+                Shop by category
+              </p>
+              <div className="grid grid-cols-2 gap-x-5">
+                {categoryNavigation.map((item) => (
+                  <Link
+                    key={item.slug}
+                    href={item.href}
+                    onClick={() => setMenuOpen(false)}
+                    className="border-b border-white/15 py-3 text-sm font-semibold transition-colors hover:text-amber"
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+              </div>
               <Link
                 href="/account"
                 onClick={() => setMenuOpen(false)}
@@ -266,7 +292,7 @@ export function Nav() {
         )}
       </header>
       {pathname !== '/' && (
-        <div data-testid="nav-spacer" aria-hidden="true" className="h-20" />
+        <div data-testid="nav-spacer" aria-hidden="true" className="h-[138px]" />
       )}
     </>
   );
