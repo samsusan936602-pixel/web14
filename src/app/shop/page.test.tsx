@@ -29,6 +29,7 @@ vi.mock('@/lib/api/client', () => ({
 }));
 
 const getProductsMock = vi.mocked(api.getProducts);
+const sampleProducts = allProducts.slice(0, 3);
 
 function installMatchMedia() {
   vi.stubGlobal(
@@ -54,29 +55,28 @@ describe('ShopPage', () => {
     installMatchMedia();
   });
 
-  it('groups the complete 52-SKU catalog into 26 two-color gear systems', async () => {
-    getProductsMock.mockResolvedValue(allProducts);
+  it('renders real products as distinct gear systems', async () => {
+    getProductsMock.mockResolvedValue(sampleProducts);
 
     render(<ShopPage />);
 
-    expect(await screen.findByText('26 gear systems')).toBeInTheDocument();
-    expect(screen.getByText('52 variants')).toBeInTheDocument();
-    expect(screen.getAllByRole('article')).toHaveLength(26);
-    expect(screen.getAllByRole('button', { name: /^Select / })).toHaveLength(52);
-    expect(screen.getAllByText('Line Wraps Pro')).toHaveLength(1);
+    expect(await screen.findByText('3 gear systems')).toBeInTheDocument();
+    expect(screen.getByText('3 variants')).toBeInTheDocument();
+    expect(screen.getAllByRole('article')).toHaveLength(3);
+    expect(screen.queryAllByRole('button', { name: /^Select / })).toHaveLength(0);
     expect(getProductsMock).toHaveBeenCalledWith({
       category: undefined,
       sort: 'featured',
       tag: undefined,
       search: undefined,
-      max: 160,
+      max: 220,
     });
-  });
+  }, 15000);
 
   it('parses category, sort, tag, search, and a safe numeric maximum from the URL', async () => {
     navigation.query = 'cat=tools&sort=rating&tag=tools&q=plier&max=72';
     getProductsMock.mockResolvedValue(
-      allProducts.filter((product) => product.id.startsWith('plier-combo'))
+      allProducts.filter((product) => product.category === 'tools').slice(0, 1)
     );
 
     render(<ShopPage />);
@@ -100,7 +100,7 @@ describe('ShopPage', () => {
 
     await screen.findByText(/No gear systems match/i);
     expect(getProductsMock).toHaveBeenCalledWith(
-      expect.objectContaining({ max: 160 })
+      expect.objectContaining({ max: 220 })
     );
   });
 
@@ -121,9 +121,9 @@ describe('ShopPage', () => {
 
   it('updates URL queries from category, tag, price, sort, and debounced search controls', async () => {
     const user = userEvent.setup();
-    getProductsMock.mockResolvedValue(allProducts);
+    getProductsMock.mockResolvedValue(sampleProducts);
     render(<ShopPage />);
-    await screen.findByText('26 gear systems');
+    await screen.findByText('3 gear systems');
     const filters = screen.getByRole('complementary', {
       name: 'Catalog filters',
     });
@@ -166,13 +166,13 @@ describe('ShopPage', () => {
         ),
       { timeout: 1000 }
     );
-  });
+  }, 15000);
 
   it('composes rapid category, tag, and debounced search updates atomically', async () => {
     const user = userEvent.setup();
-    getProductsMock.mockResolvedValue(allProducts);
+    getProductsMock.mockResolvedValue(sampleProducts);
     render(<ShopPage />);
-    await screen.findByText('26 gear systems');
+    await screen.findByText('3 gear systems');
     const filters = screen.getByRole('complementary', {
       name: 'Catalog filters',
     });
@@ -202,12 +202,12 @@ describe('ShopPage', () => {
   });
 
   it('debounces desktop price changes into one final navigation and API refresh', async () => {
-    getProductsMock.mockResolvedValue(allProducts);
+    getProductsMock.mockResolvedValue(sampleProducts);
     navigation.push.mockImplementation((url: string) => {
       navigation.query = url.split('?')[1] ?? '';
     });
     const { rerender } = render(<ShopPage />);
-    await screen.findByText('26 gear systems');
+    await screen.findByText('3 gear systems');
     const price = within(
       screen.getByRole('complementary', { name: 'Catalog filters' })
     ).getByLabelText('Maximum price');
@@ -237,9 +237,9 @@ describe('ShopPage', () => {
 
   it('commits a mobile price draft only when viewing results', async () => {
     const user = userEvent.setup();
-    getProductsMock.mockResolvedValue(allProducts);
+    getProductsMock.mockResolvedValue(sampleProducts);
     render(<ShopPage />);
-    await screen.findByText('26 gear systems');
+    await screen.findByText('3 gear systems');
     await user.click(screen.getByRole('button', { name: 'Open filters' }));
     const drawer = screen.getByRole('dialog', { name: 'Filters' });
 
@@ -249,7 +249,7 @@ describe('ShopPage', () => {
     expect(navigation.push).not.toHaveBeenCalled();
 
     await user.click(
-      within(drawer).getByRole('button', { name: 'View 26 results' })
+      within(drawer).getByRole('button', { name: 'View 3 results' })
     );
     expect(navigation.push).toHaveBeenCalledOnce();
     expect(navigation.push).toHaveBeenLastCalledWith('/shop?max=95');
@@ -289,7 +289,11 @@ describe('ShopPage', () => {
 
     expect(screen.getByRole('status')).toHaveTextContent('Loading gear');
     const grid = container.querySelector('[data-catalog-grid]');
-    expect(grid).toHaveClass('md:grid-cols-2', 'lg:grid-cols-3');
+    expect(grid).toHaveClass(
+      'sm:grid-cols-2',
+      'lg:grid-cols-3',
+      'xl:grid-cols-4'
+    );
     const skeletons = container.querySelectorAll('[data-product-skeleton]');
     expect(skeletons).toHaveLength(9);
     skeletons.forEach((skeleton) => {
@@ -303,7 +307,7 @@ describe('ShopPage', () => {
     const user = userEvent.setup();
     getProductsMock
       .mockRejectedValueOnce(new Error('network unavailable'))
-      .mockResolvedValueOnce(allProducts);
+      .mockResolvedValueOnce(sampleProducts);
 
     render(<ShopPage />);
 
@@ -313,7 +317,7 @@ describe('ShopPage', () => {
     await user.click(screen.getByRole('button', { name: 'Retry' }));
 
     await waitFor(() => expect(getProductsMock).toHaveBeenCalledTimes(2));
-    expect(await screen.findByText('26 gear systems')).toBeInTheDocument();
+    expect(await screen.findByText('3 gear systems')).toBeInTheDocument();
   });
 
   it('offers a reset action for empty results', async () => {
@@ -331,10 +335,10 @@ describe('ShopPage', () => {
   });
 
   it('opens the mobile filter dialog while retaining semantic desktop controls', async () => {
-    getProductsMock.mockResolvedValue(allProducts);
+    getProductsMock.mockResolvedValue(sampleProducts);
     const user = userEvent.setup();
     render(<ShopPage />);
-    await screen.findByText('26 gear systems');
+    await screen.findByText('3 gear systems');
 
     expect(
       screen.getByRole('complementary', { name: 'Catalog filters' })

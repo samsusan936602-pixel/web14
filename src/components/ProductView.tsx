@@ -4,7 +4,6 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import { Check, Package, RotateCcw, ShieldCheck, Star } from 'lucide-react';
 import type { Product } from '@/lib/api/types';
-import { brandImages, catalogImages } from '@/lib/data/brand';
 import { allProducts } from '@/lib/data/products';
 import { groupCatalogProducts } from '@/lib/data/catalog';
 import { useCart } from '@/lib/store/cart';
@@ -51,11 +50,7 @@ export function ProductView({
       ),
     [product.id, related]
   );
-  const gallery = [
-    catalogImages[selected.category],
-    brandImages.featured,
-    brandImages.journal,
-  ];
+  const gallery = selected.images;
   const selectedImage = gallery[activeImg] ?? gallery[0];
   const color = selected.attributes.Color;
 
@@ -100,8 +95,8 @@ export function ProductView({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={selectedImage}
-              alt={`${selected.title} in ${color}, view ${activeImg + 1}`}
-              className="aspect-[4/5] w-full object-cover sm:aspect-[5/4] md:aspect-[4/5]"
+              alt={`${selected.title}, view ${activeImg + 1}`}
+              className="aspect-square w-full bg-bone object-contain p-5 sm:p-8"
             />
           </div>
 
@@ -114,18 +109,24 @@ export function ProductView({
               {selected.title}
             </h1>
             <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
-              <span className="inline-flex items-center gap-1 text-ink">
-                <Star aria-hidden="true" className="h-4 w-4 fill-amber text-amber" />
-                {selected.rating}
-              </span>
-              <span>{selected.reviews} field reviews</span>
+              {selected.reviews > 0 ? (
+                <>
+                  <span className="inline-flex items-center gap-1 text-ink">
+                    <Star aria-hidden="true" className="h-4 w-4 fill-amber text-amber" />
+                    {selected.rating}
+                  </span>
+                  <span>{selected.reviews} field reviews</span>
+                </>
+              ) : (
+                <span className="font-semibold text-ink">New procurement candidate</span>
+              )}
               <span aria-hidden="true">·</span>
               <span>SKU {selected.sku}</span>
             </div>
             <p className="mt-6 text-2xl font-semibold text-ember">{formatUSD(selected.price)}</p>
             <p className="mt-5 max-w-lg text-base leading-7 text-muted">{selected.description}</p>
 
-            <fieldset className="mt-7">
+            {variants.length > 1 && color && <fieldset className="mt-7">
               <legend className="text-sm font-semibold">
                 Color <span aria-live="polite" className="ml-2 font-normal text-muted">{color}</span>
               </legend>
@@ -149,7 +150,7 @@ export function ProductView({
                   );
                 })}
               </div>
-            </fieldset>
+            </fieldset>}
 
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <QuantityControl value={qty} onChange={setQty} />
@@ -183,7 +184,11 @@ export function ProductView({
                 }`}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={image} alt="" className="h-24 w-20 object-cover sm:h-28 sm:w-24" />
+                <img
+                  src={image}
+                  alt=""
+                  className="h-24 w-24 bg-bone object-contain p-2 sm:h-28 sm:w-28"
+                />
               </button>
             ))}
           </div>
@@ -207,10 +212,12 @@ export function ProductView({
                 <dd className="font-semibold">{spec.value}</dd>
               </div>
             ))}
-            <div className="grid grid-cols-2 gap-4 border-b border-line py-4 text-sm">
-              <dt className="text-muted">Color</dt>
-              <dd className="font-semibold">{color}</dd>
-            </div>
+            {color && (
+              <div className="grid grid-cols-2 gap-4 border-b border-line py-4 text-sm">
+                <dt className="text-muted">Color</dt>
+                <dd className="font-semibold">{color}</dd>
+              </div>
+            )}
           </dl>
         </div>
       </section>

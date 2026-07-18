@@ -13,7 +13,9 @@
     "catalog:validate": "node scripts/catalog/validate-manifest.mjs",
     "catalog:quarantine": "node scripts/catalog/quarantine-legacy.mjs",
     "catalog:download": "node scripts/catalog/download-media.mjs",
-    "catalog:images": "python scripts/catalog/process_media.py"
+    "catalog:images": "python scripts/catalog/process_media.py",
+    "catalog:import": "node scripts/catalog/import-official-catalog.mjs",
+    "catalog:build": "node scripts/catalog/build-storefront.mjs"
   },
   "dependencies": {
     "framer-motion": "^11.5.4",

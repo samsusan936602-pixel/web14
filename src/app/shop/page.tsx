@@ -31,9 +31,9 @@ const tags = [
   'bag',
   'electronics',
 ] as const;
-const defaultMax = 160;
+const defaultMax = 220;
 const catalogGridClasses =
-  'grid grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3';
+  'grid grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4';
 
 type SortOption = NonNullable<ProductQuery['sort']>;
 const sortOptions: readonly SortOption[] = [

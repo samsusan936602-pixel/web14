@@ -1,5 +1,6 @@
 import argparse
 import json
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from PIL import Image, ImageOps
@@ -72,7 +73,13 @@ def process_item(item: dict, output_root: Path) -> dict:
 
 def process_report(report_path: Path, output_root: Path) -> dict:
     report = json.loads(report_path.read_text(encoding="utf-8"))
-    processed = [process_item(item, output_root) for item in report["items"]]
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        processed = list(
+            executor.map(
+                lambda item: process_item(item, output_root),
+                report["items"],
+            )
+        )
     return {"items": processed}
 
 
