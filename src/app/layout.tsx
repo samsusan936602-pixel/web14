@@ -3,9 +3,10 @@ import type { Metadata } from 'next';
 import { Nav } from '@/components/Nav';
 import { Footer } from '@/components/Footer';
 import { CartDrawer } from '@/components/CartDrawer';
+import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = {
-  title: 'Driftline | Fishing Storage, Tools & Waterproof Gear',
+  title: `${siteConfig.company.dbaName} | Fishing Storage, Tools & Waterproof Gear`,
   description:
     'Shop fishing storage, hook and lure boxes, tools, tackle bags, waterproof gear, and compact electronics.',
 };

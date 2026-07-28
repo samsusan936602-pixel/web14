@@ -80,7 +80,7 @@ describe('Nav', () => {
     render(<Nav />);
 
     expect(
-      screen.getByRole('link', { name: 'Driftline home' })
+      screen.getByRole('link', { name: 'GERANO PRIME home' })
     ).toBeVisible();
     expect(screen.getByRole('link', { name: 'Search products' })).toHaveAttribute(
       'href',

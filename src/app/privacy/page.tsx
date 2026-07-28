@@ -3,9 +3,11 @@ import { LegalPage } from '@/components/LegalPage';
 import { PolicyContact } from '@/components/PolicyContact';
 import { siteConfig } from '@/lib/site-config';
 
+const brandName = siteConfig.company.dbaName;
+
 export const metadata = {
-  title: 'Privacy Policy | Driftline',
-  description: 'How Driftline handles personal data and privacy requests.',
+  title: `Privacy Policy | ${brandName}`,
+  description: `How ${brandName} handles personal data and privacy requests.`,
 };
 
 export default function PrivacyPage() {
@@ -14,7 +16,7 @@ export default function PrivacyPage() {
       <section>
         <h2 className="font-serif text-2xl text-ink">Scope</h2>
         <p className="mt-2">
-          This policy describes information handled through Driftline&apos;s
+          This policy describes information handled through {brandName}&apos;s
           storefront, customer support, and order services. Cart and device-saved
           account data are stored in your browser until you clear them.
         </p>
@@ -27,7 +29,7 @@ export default function PrivacyPage() {
           support history; communications; browser and device information;
           approximate location derived from IP address; and cookie or local
           storage identifiers. A live payment processor may receive payment
-          credentials directly; Driftline should not store full card numbers.
+          credentials directly; {brandName} should not store full card numbers.
         </p>
       </section>
       <section>

@@ -2,9 +2,11 @@ import { LegalPage } from '@/components/LegalPage';
 import { PolicyContact } from '@/components/PolicyContact';
 import { siteConfig } from '@/lib/site-config';
 
+const brandName = siteConfig.company.dbaName;
+
 export const metadata = {
-  title: 'Shipping Policy | Driftline',
-  description: 'Driftline order processing, delivery, and shipping terms.',
+  title: `Shipping Policy | ${brandName}`,
+  description: `${brandName} order processing, delivery, and shipping terms.`,
 };
 
 export default function ShippingPage() {
@@ -13,7 +15,7 @@ export default function ShippingPage() {
       <section>
         <h2 className="font-serif text-2xl text-ink">Where we ship</h2>
         <p className="mt-2">
-          Driftline ships within the contiguous
+          {brandName} ships within the contiguous
           United States. Alaska, Hawaii, territories, PO boxes, military
           addresses, and international destinations may have restrictions or
           require a separate quote before an order is accepted.

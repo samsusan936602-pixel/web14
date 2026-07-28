@@ -16,6 +16,7 @@ import {
   categoryNavigation,
   primaryNavigation,
 } from '@/lib/data/navigation';
+import { siteConfig } from '@/lib/site-config';
 import { useAuth } from '@/lib/store/auth';
 import { cartCount, useCart } from '@/lib/store/cart';
 import { useUI } from '@/lib/store/ui';
@@ -124,10 +125,10 @@ export function Nav() {
           <div className="mx-auto flex min-h-16 max-w-7xl items-center justify-between gap-5 px-5 sm:px-8">
             <Link
               href="/"
-              aria-label="Driftline home"
+              aria-label={`${siteConfig.company.dbaName} home`}
               className="font-serif text-xl tracking-[0.16em] sm:text-2xl"
             >
-              DRIFTLINE
+              {siteConfig.company.dbaName}
             </Link>
 
             <div className="hidden items-center gap-7 lg:flex">

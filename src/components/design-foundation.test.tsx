@@ -55,7 +55,7 @@ describe('TrustStrip', () => {
       render(<TrustStrip variant={variant} />);
 
       const group = screen.getByRole('group', {
-        name: 'Why shop Driftline',
+        name: 'Why shop GERANO PRIME',
       });
       expect(group).toHaveClass(backgroundClass, textClass);
       approvedLabels.forEach((label) => {

@@ -2,10 +2,13 @@ import Link from 'next/link';
 import { ArrowUpRight } from 'lucide-react';
 import { Reveal } from '@/components/Reveal';
 import { brandImages } from '@/lib/data/brand';
+import { siteConfig } from '@/lib/site-config';
+
+const brandName = siteConfig.company.dbaName;
 
 export const metadata = {
-  title: 'Our Approach | Driftline',
-  description: 'Why Driftline focuses on fishing organization and field systems.',
+  title: `Our Approach | ${brandName}`,
+  description: `Why ${brandName} focuses on fishing organization and field systems.`,
 };
 
 const values = [
@@ -37,7 +40,7 @@ export default function AboutPage() {
               Less searching. A more deliberate kit.
             </h1>
             <p className="mt-7 max-w-2xl text-base leading-7 text-bone/65 sm:text-lg">
-              Driftline is a focused storefront for the systems around fishing:
+              {brandName} is a focused storefront for the systems around fishing:
               the boxes, bags, tools, waterproof layers, and small electronics
               that keep preparation organized.
             </p>
@@ -57,14 +60,14 @@ export default function AboutPage() {
           </Reveal>
           <div className="flex flex-col justify-center">
             <Reveal>
-              <p className="eyebrow text-ember">What Driftline does</p>
+              <p className="eyebrow text-ember">What {brandName} does</p>
               <h2 className="mt-4 font-serif text-4xl leading-tight sm:text-5xl">
                 A clear path through the supporting gear.
               </h2>
               <p className="mt-5 max-w-xl leading-7 text-muted">
                 We organize authentic third-party products into seven practical
                 categories and preserve the details needed to compare them.
-                Driftline does not claim to manufacture the products it curates.
+                {brandName} does not claim to manufacture the products it curates.
               </p>
             </Reveal>
             <div className="mt-10 border-t border-line">

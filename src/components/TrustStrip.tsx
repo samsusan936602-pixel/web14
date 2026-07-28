@@ -6,6 +6,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { trustPoints } from '@/lib/data/brand';
+import { siteConfig } from '@/lib/site-config';
 
 type TrustIconName = (typeof trustPoints)[number]['icon'];
 
@@ -27,7 +28,7 @@ export function TrustStrip({
   return (
     <section
       role="group"
-      aria-label="Why shop Driftline"
+      aria-label={`Why shop ${siteConfig.company.dbaName}`}
       className={`grid gap-px sm:grid-cols-2 lg:grid-cols-4 ${variantClasses}`}
     >
       {trustPoints.map((point) => {

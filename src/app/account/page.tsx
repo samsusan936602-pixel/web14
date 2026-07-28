@@ -2,8 +2,11 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import { siteConfig } from '@/lib/site-config';
 import { useAuth } from '@/lib/store/auth';
 import { useCart } from '@/lib/store/cart';
+
+const brandName = siteConfig.company.dbaName;
 
 export default function AccountPage() {
   const { user, login, register, logout } = useAuth();
@@ -77,7 +80,7 @@ export default function AccountPage() {
       </h1>
       <p className="mt-3 text-bone/55">
         {mode === 'login'
-          ? 'Welcome back to Driftline.'
+          ? `Welcome back to ${brandName}.`
           : 'Create a profile for this browser and keep your details close at hand.'}
       </p>
 

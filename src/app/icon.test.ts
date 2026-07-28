@@ -7,6 +7,6 @@ describe('site icon', () => {
     const icon = await readFile(resolve(process.cwd(), 'src/app/icon.svg'), 'utf8');
 
     expect(icon).toContain('<svg');
-    expect(icon).toContain('aria-label="Driftline"');
+    expect(icon).toContain('aria-label="GERANO PRIME"');
   });
 });

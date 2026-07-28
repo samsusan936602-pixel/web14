@@ -1,9 +1,12 @@
 import { LegalPage } from '@/components/LegalPage';
 import { PolicyContact } from '@/components/PolicyContact';
+import { siteConfig } from '@/lib/site-config';
+
+const brandName = siteConfig.company.dbaName;
 
 export const metadata = {
-  title: 'Accessibility | Driftline',
-  description: 'Driftline accessibility goals and support channel.',
+  title: `Accessibility | ${brandName}`,
+  description: `${brandName} accessibility goals and support channel.`,
 };
 
 export default function AccessibilityPage() {
@@ -12,7 +15,7 @@ export default function AccessibilityPage() {
       <section>
         <h2 className="font-serif text-2xl text-ink">Our goal</h2>
         <p className="mt-2">
-          Driftline aims to provide a storefront that people with disabilities
+          {brandName} aims to provide a storefront that people with disabilities
           can perceive, operate, understand, and use. Our working target is WCAG
           2.2 Level AA. This is a continuing goal, not a claim that every page or
           third-party service has been independently certified.
@@ -31,7 +34,7 @@ export default function AccessibilityPage() {
         <h2 className="font-serif text-2xl text-ink">Third-party content</h2>
         <p className="mt-2">
           Product media, payment services, and other third-party content may not
-          be fully controlled by Driftline. We still want to help you complete
+          be fully controlled by {brandName}. We still want to help you complete
           the same task through an accessible alternative where reasonably
           possible.
         </p>

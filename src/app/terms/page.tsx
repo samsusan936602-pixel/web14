@@ -1,9 +1,12 @@
 import { LegalPage } from '@/components/LegalPage';
 import { PolicyContact } from '@/components/PolicyContact';
+import { siteConfig } from '@/lib/site-config';
+
+const brandName = siteConfig.company.dbaName;
 
 export const metadata = {
-  title: 'Terms of Service | Driftline',
-  description: 'Terms governing use of the Driftline storefront and purchases.',
+  title: `Terms of Service | ${brandName}`,
+  description: `Terms governing use of the ${brandName} storefront and purchases.`,
 };
 
 export default function TermsPage() {
@@ -20,10 +23,10 @@ export default function TermsPage() {
       <section>
         <h2 className="font-serif text-2xl text-ink">Products and third-party brands</h2>
         <p className="mt-2">
-          Driftline curates products made by third parties. Product names,
+          {brandName} curates products made by third parties. Product names,
           photographs, specifications, and manufacturer marks identify their
-          respective owners and do not imply that Driftline manufactured the
-          item or that a brand endorses Driftline. Colors, packaging, and minor
+          respective owners and do not imply that {brandName} manufactured the
+          item or that a brand endorses {brandName}. Colors, packaging, and minor
           details may vary; material errors will be corrected when discovered.
         </p>
       </section>
@@ -60,8 +63,8 @@ export default function TermsPage() {
       <section>
         <h2 className="font-serif text-2xl text-ink">Intellectual property</h2>
         <p className="mt-2">
-          Driftline owns or licenses its site design, editorial content, code,
-          and Driftline branding. Third-party product content and marks remain
+          {brandName} owns or licenses its site design, editorial content, code,
+          and {brandName} branding. Third-party product content and marks remain
           with their respective owners. No ownership transfers through site use.
         </p>
       </section>
@@ -79,11 +82,11 @@ export default function TermsPage() {
       <section>
         <h2 className="font-serif text-2xl text-ink">Governing law and changes</h2>
         <p className="mt-2">
-          These terms are intended to be governed by Colorado law, without
-          overriding mandatory protections that apply where you live. Venue and
-          dispute language will be finalized through Colorado counsel before
-          production. Updated terms apply prospectively from their posted date
-          unless law requires otherwise.
+          These terms are governed by applicable law without overriding
+          mandatory protections that apply where you live. Governing-law,
+          venue, and dispute language will be finalized through qualified
+          counsel before live transactions. Updated terms apply prospectively
+          from their posted date unless law requires otherwise.
         </p>
       </section>
       <section>

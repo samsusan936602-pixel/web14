@@ -1,9 +1,11 @@
 import { LegalPage } from '@/components/LegalPage';
 import { siteConfig } from '@/lib/site-config';
 
+const brandName = siteConfig.company.dbaName;
+
 export const metadata = {
-  title: 'Cookie Notice | Driftline',
-  description: 'Browser storage and cookie categories used by Driftline.',
+  title: `Cookie Notice | ${brandName}`,
+  description: `Browser storage and cookie categories used by ${brandName}.`,
 };
 
 export default function CookiesPage() {

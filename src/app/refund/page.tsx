@@ -2,9 +2,11 @@ import { LegalPage } from '@/components/LegalPage';
 import { PolicyContact } from '@/components/PolicyContact';
 import { siteConfig } from '@/lib/site-config';
 
+const brandName = siteConfig.company.dbaName;
+
 export const metadata = {
-  title: 'Returns & Refunds | Driftline',
-  description: 'Driftline return eligibility, damaged-order, and refund terms.',
+  title: `Returns & Refunds | ${brandName}`,
+  description: `${brandName} return eligibility, damaged-order, and refund terms.`,
 };
 
 export default function RefundPage() {
@@ -46,7 +48,7 @@ export default function RefundPage() {
         <p className="mt-2">
           For approved voluntary returns, the customer pays tracked return
           shipping unless we state otherwise. For a verified fulfillment error
-          or covered defect, Driftline supplies instructions and bears reasonable
+          or covered defect, {brandName} supplies instructions and bears reasonable
           return shipping. Unauthorized or postage-due parcels may be rejected.
         </p>
       </section>

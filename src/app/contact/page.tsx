@@ -2,9 +2,11 @@ import Link from 'next/link';
 import { Accessibility, Mail, PackageSearch, RotateCcw, Shield } from 'lucide-react';
 import { siteConfig } from '@/lib/site-config';
 
+const brandName = siteConfig.company.dbaName;
+
 export const metadata = {
-  title: 'Contact & Support | Driftline',
-  description: 'Get order, return, privacy, and accessibility help from Driftline.',
+  title: `Contact & Support | ${brandName}`,
+  description: `Get order, return, privacy, and accessibility help from ${brandName}.`,
 };
 
 const topics = [
