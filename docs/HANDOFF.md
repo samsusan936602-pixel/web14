@@ -206,3 +206,105 @@ web14/
 npm run build && ls out/            # 应看到 404/ about/ account/ cart/ checkout/
                                     # privacy/ product/(52页) refund/ shop/ terms/ index.html
 ```
+
+---
+
+## 10. Cinematic Expedition 重设计交接（2026-07-17）
+
+Driftline 已从原有通用电商视觉升级为 **Cinematic Expedition**：以 Obsidian、Bone、Moss 与 Ember 构成低饱和户外编辑风格，保留 Fraunces + Inter 字体组合，并通过大幅实景影像、克制的排版层级和高对比行动按钮建立高端钓鱼生活方式品牌感。
+
+### 已实施
+
+- 首页、全局导航、页脚、购物车抽屉、商店发现体验及共享组件已按新方向重构。
+- 商品目录仍保留 **52 个可购买 SKU**，但列表展示按款式归并为 **26 个产品系统**；颜色切换会准确指向并加入对应 SKU。
+- 商品卡和主要编辑区使用仓库内的本地 WebP 图片，不再依赖运行时远程图片或离线 SVG 占位图。资产来源与使用说明记录在 `public/images/driftline/PROVENANCE.md`。
+- 图片政策：仅使用已获授权、royalty-free 或为本项目生成并保存到仓库的资产；不抓取竞品图片，不在生产界面使用伪造占位图、CSS 绘图或内联 SVG 商品图。
+- 响应式覆盖手机、平板和桌面：移动端采用单列/双列与筛选抽屉，桌面端采用更宽的编辑式网格和常驻筛选控制。
+- 导航菜单、购物车和筛选抽屉使用可访问 dialog 语义，支持初始焦点、焦点陷阱、Escape 关闭、焦点恢复、背景滚动锁定及断点清理。
+- 共享交互遵守 `prefers-reduced-motion`；主要图标使用 Lucide，交互目标按至少 44px 设计。
+- 已加入 Vitest + Testing Library 测试基础设施。
+
+### 架构边界未改变
+
+- 仍为 Next.js 14 App Router，`output: 'export'`，构建结果输出到 `out/`。
+- UI 仍只依赖 `ApiClient`；当前入口仍为 `MockApi`。`docs/api-contract.md` 中的 REST 契约和切换方式未变。
+- Zustand 的 cart/auth/ui 与 localStorage 持久化结构仍为现有实现。
+
+### 验证命令
+
+```bash
+npm test
+npm run build
+```
+
+提交前还应至少手动检查 `/`、`/shop`、任一 `/product/[id]`、购物车和结账流程在 390px、768px、1440px 宽度下的布局、键盘操作与横向溢出。
+
+### 明确未完成
+
+- **真实 API**：尚未实现 `HttpApi`，注册、登录、商品与结账仍由 `MockApi` 提供。
+- **真实支付**：Stripe / PayPal 尚未接入；当前支付与订单确认仍为 mock 流程。
+- **Newsletter**：订阅界面尚未接入邮件服务或营销平台。
+- **法律定稿**：隐私、退款与条款仍是科罗拉多州合规模板，发布前必须由 CO 执业律师审阅并确认。
+- **部署级运营配置**：真实域名、分析、邮件、支付密钥与生产 API 环境变量不在本次视觉重设计范围内。
+
+## 11. 多来源采购候选导入（2026-07-18）
+
+- 在原有 52 个 Driftline 概念 SKU 之外追加了 8 个真实品牌采购候选，当前目录共 60 个可展示记录、34 个产品系统。
+- 来源不再仅限 Open Icecat：工具分类已改用 New Zealand Strike Indicator 公开经销商资源中的钓鱼专用 Tool Kit，替换适配性较弱的通用检查灯。
+- 候选覆盖全部 7 个站内分类；其中 Leitz 两款为跨场景收纳适配，文案明确说明其原始用途和限制，不宣称为原厂钓鱼产品。
+- 商品身份、GTIN、厂商型号、来源 URL 和适用的目录标识保存在 `attributes`；售价是计划零售价，库存是建议首批采购量，均不是供应商报价或现货承诺。
+- 商品图已下载到 `public/images/driftline/products/icecat/` 和 `public/images/driftline/products/dealer/`，没有远程热链；来源与使用边界记录在 `public/images/driftline/ASSET-SOURCES.md`。
+- 采购前必须逐项核对供应商授权、到岸成本、MOQ、区域保修、实际库存和产品适配性。
+
+---
+
+## 12. Production commerce gate (2026-07-19)
+
+Run these checks before every production build:
+
+```bash
+npm run commerce:test
+npm run commerce:validate
+```
+
+Preview mode may pass with warnings. Production mode fails until all required
+operational values are real and complete.
+
+Required production environment variables:
+
+```text
+NEXT_PUBLIC_SITE_MODE=production
+NEXT_PUBLIC_COMPANY_LEGAL_NAME
+NEXT_PUBLIC_COMPANY_ADDRESS
+NEXT_PUBLIC_SUPPORT_EMAIL
+NEXT_PUBLIC_PRIVACY_EMAIL
+NEXT_PUBLIC_ACCESSIBILITY_EMAIL
+NEXT_PUBLIC_SUPPORT_PHONE
+NEXT_PUBLIC_LEGAL_REVIEWED=true
+NEXT_PUBLIC_LIVE_PAYMENTS_ENABLED=true
+NEXT_PUBLIC_DESTINATION_TAX_ENABLED=true
+```
+
+Optional-service disclosure flags default to `false`:
+
+```text
+NEXT_PUBLIC_ANALYTICS_ENABLED
+NEXT_PUBLIC_MARKETING_EMAIL_ENABLED
+NEXT_PUBLIC_TARGETED_ADVERTISING_ENABLED
+```
+
+Final launch checklist:
+
+- Have a Colorado-licensed attorney approve the final legal entity, venue,
+  privacy, returns, shipping, and contact language, then set
+  `NEXT_PUBLIC_LEGAL_REVIEWED=true`.
+- Connect a real payment provider, complete test and live transactions, confirm
+  the methods actually available, then enable the live-payment flag.
+- Use destination-aware sales-tax calculation; never restore a flat Colorado
+  tax percentage.
+- Replace planning inventory with a supplier or warehouse source of truth.
+- Confirm manufacturer/dealer media authorization for public commercial use.
+- Verify the legal name, mailing address, support, privacy, accessibility, and
+  phone details in the rendered production export.
+- Re-run catalog validation, commerce validation, the full test suite, and the
+  static export.

@@ -22,6 +22,15 @@ const config: Config = {
         lg: '12px',
         xl: '16px',
       },
+      boxShadow: {
+        ember: '0 24px 80px rgba(200, 116, 58, 0.16)',
+      },
+      letterSpacing: {
+        label: '0.16em',
+      },
+      transitionTimingFunction: {
+        cinematic: 'cubic-bezier(0.22, 1, 0.36, 1)',
+      },
       keyframes: {
         'fade-up': {
           '0%': { opacity: '0', transform: 'translateY(16px)' },

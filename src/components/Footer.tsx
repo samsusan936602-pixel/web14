@@ -1,80 +1,162 @@
-import Link from 'next/link';
+'use client';
 
-const shopLinks = [
-  ['Line Storage', '/shop?cat=line-storage'],
-  ['Hook Boxes', '/shop?cat=hook-boxes'],
-  ['Lure Storage', '/shop?cat=lure-storage'],
-  ['Tools', '/shop?cat=tools'],
-  ['Tackle Bags', '/shop?cat=tackle-bags'],
-  ['Waterproof Gear', '/shop?cat=waterproof'],
-  ['Electronics', '/shop?cat=electronics'],
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { PaymentMarks } from '@/components/PaymentMarks';
+import { categoryNavigation } from '@/lib/data/navigation';
+
+const helpLinks = [
+  { label: 'Shipping policy', href: '/shipping' },
+  { label: 'Returns & refunds', href: '/refund' },
+  { label: 'Order support', href: '/contact?topic=order' },
+  { label: 'Contact us', href: '/contact' },
+] as const;
+
+const companyLinks = [
+  { label: 'Our story', href: '/about' },
+  { label: 'Account', href: '/account' },
+  { label: 'Cart', href: '/cart' },
+] as const;
+
+const legalLinks = [
+  { label: 'Privacy policy', href: '/privacy' },
+  { label: 'Terms of service', href: '/terms' },
+  { label: 'Cookie notice', href: '/cookies' },
+  { label: 'Accessibility', href: '/accessibility' },
+] as const;
+
+const compactRoutes = [
+  '/checkout',
+  '/privacy',
+  '/refund',
+  '/terms',
+  '/shipping',
+  '/cookies',
+  '/accessibility',
+  '/contact',
 ];
 
-export function Footer() {
+function FooterLinkList({
+  heading,
+  label,
+  links,
+}: {
+  heading: string;
+  label: string;
+  links: readonly { label: string; href: string }[];
+}) {
   return (
-    <footer className="bg-ink text-bone">
-      <div className="mx-auto grid max-w-6xl gap-8 px-4 py-12 md:grid-cols-4">
-        <div>
-          <div className="font-serif text-xl">DRIFTLINE</div>
-          <p className="mt-2 text-sm text-muted">
-            Premium fishing lifestyle gear. Est. Colorado.
-          </p>
-        </div>
-        <div>
-          <div className="mb-2 text-sm font-semibold">Shop</div>
-          <ul className="space-y-1 text-sm text-muted">
-            {shopLinks.map(([label, href]) => (
-              <li key={href}>
-                <Link href={href} className="transition-colors hover:text-ember">
-                  {label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <div className="mb-2 text-sm font-semibold">Company</div>
-          <ul className="space-y-1 text-sm text-muted">
-            <li>
-              <Link href="/about" className="transition-colors hover:text-ember">
-                Our Story
-              </Link>
-            </li>
-            <li>
-              <Link href="/account" className="transition-colors hover:text-ember">
-                Account
-              </Link>
-            </li>
-            <li>
-              <Link href="/cart" className="transition-colors hover:text-ember">
-                Cart
-              </Link>
-            </li>
-          </ul>
-        </div>
-        <div>
-          <div className="mb-2 text-sm font-semibold">Legal</div>
-          <ul className="space-y-1 text-sm text-muted">
-            <li>
-              <Link href="/privacy" className="transition-colors hover:text-ember">
-                Privacy Policy
-              </Link>
-            </li>
-            <li>
-              <Link href="/refund" className="transition-colors hover:text-ember">
-                Refund Policy
-              </Link>
-            </li>
-            <li>
-              <Link href="/terms" className="transition-colors hover:text-ember">
-                Terms of Service
-              </Link>
-            </li>
-          </ul>
+    <nav aria-label={label}>
+      <h2 className="eyebrow text-amber">{heading}</h2>
+      <ul className="mt-5 space-y-3 text-sm text-white/65">
+        {links.map((link) => (
+          <li key={link.href}>
+            <Link
+              href={link.href}
+              className="transition-colors hover:text-ivory"
+            >
+              {link.label}
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+export function Footer() {
+  const pathname = usePathname();
+  const compact = compactRoutes.includes(pathname);
+
+  return (
+    <footer className="border-t border-white/10 bg-ink text-ivory">
+      <div
+        className={`mx-auto max-w-7xl px-5 sm:px-8 ${
+          compact ? 'py-10' : 'py-14 lg:py-20'
+        }`}
+      >
+        <div
+          className={`grid gap-12 ${
+            compact
+              ? 'md:grid-cols-[1fr_1.4fr]'
+              : 'md:grid-cols-2 lg:grid-cols-[1.5fr_1.2fr_1fr_1fr]'
+          }`}
+        >
+          <div className="max-w-md">
+            <Link
+              href="/"
+              aria-label="Driftline home"
+              className="font-serif text-2xl tracking-[0.16em]"
+            >
+              DRIFTLINE
+            </Link>
+            <p className="mt-5 max-w-sm font-serif text-xl leading-relaxed text-white/75">
+              A focused selection of fishing storage, tools, waterproof gear,
+              and compact electronics.
+            </p>
+            <Link
+              href="/contact"
+              className="mt-6 inline-flex border-b border-ember pb-1 text-xs font-semibold uppercase tracking-[0.14em] text-amber transition-colors hover:text-white"
+            >
+              Get order help
+            </Link>
+          </div>
+
+          {compact ? (
+            <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+              <FooterLinkList
+                heading="Help"
+                label="Footer help links"
+                links={helpLinks}
+              />
+              <FooterLinkList
+                heading="Company"
+                label="Footer company links"
+                links={companyLinks}
+              />
+              <FooterLinkList
+                heading="Legal"
+                label="Footer legal links"
+                links={legalLinks}
+              />
+            </div>
+          ) : (
+            <>
+              <FooterLinkList
+                heading="Shop"
+                label="Footer shop links"
+                links={[
+                  { label: 'All gear', href: '/shop' },
+                  ...categoryNavigation,
+                ]}
+              />
+              <FooterLinkList
+                heading="Help"
+                label="Footer help links"
+                links={helpLinks}
+              />
+              <div className="grid grid-cols-2 gap-8 lg:grid-cols-1">
+                <FooterLinkList
+                  heading="Company"
+                  label="Footer company links"
+                  links={companyLinks}
+                />
+                <FooterLinkList
+                  heading="Legal"
+                  label="Footer legal links"
+                  links={legalLinks}
+                />
+              </div>
+            </>
+          )}
         </div>
       </div>
-      <div className="border-t border-white/10 py-4 text-center text-xs text-muted">
-        © 2026 Driftline. Privacy · Refund · Terms · Built for the water.
+
+      <PaymentMarks />
+
+      <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+        <p>© 2026 Driftline. All rights reserved.</p>
+        <p>Product names and marks belong to their respective owners.</p>
       </div>
     </footer>
   );

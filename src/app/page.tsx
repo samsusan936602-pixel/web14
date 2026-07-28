@@ -1,201 +1,378 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
-import { api } from '@/lib/api/client';
-import { categories } from '@/lib/data/products';
-import { Product } from '@/lib/api/types';
-import { ProductCard } from '@/components/ProductCard';
+import {
+  ArrowRight,
+  Camera,
+  RotateCcw,
+  Tags,
+  type LucideIcon,
+} from 'lucide-react';
+import { MediaFrame } from '@/components/MediaFrame';
 import { Reveal } from '@/components/Reveal';
-import { productImage } from '@/lib/data/placeholder';
+import { api } from '@/lib/api/client';
+import type { Product } from '@/lib/api/types';
+import {
+  brandImages,
+  featuredProductSlugs,
+} from '@/lib/data/brand';
+import { pickProductsBySlug } from '@/lib/data/catalog';
+import { formatUSD } from '@/lib/format';
 
-const testimonials = [
-  { name: 'Jordan M.', text: 'The Line Wraps Pro ended 20 years of bird’s nests. Beautifully made.' },
-  { name: 'Sasha K.', text: 'Tackle Tote swallows my whole kit and still looks sharp at the lodge.' },
-  { name: 'Eli R.', text: 'Finally gear that matches how serious I take the water.' },
-];
+type CatalogState =
+  | { status: 'loading'; products: Product[] }
+  | { status: 'success'; products: Product[] }
+  | { status: 'error'; products: Product[] };
+
+const hero = {
+  eyebrow: '140 products · 7 focused categories',
+  title: 'Put every piece in its place.',
+  body: 'Fishing storage, tools, waterproof gear, and compact electronics selected for a more deliberate kit.',
+  primary: { label: 'Shop all gear', href: '/shop' },
+  secondary: { label: 'Our story', href: '/about' },
+} as const;
+
+const heroProof = [
+  { label: 'Authentic photography', icon: Camera },
+  { label: 'Manufacturer details', icon: Tags },
+  { label: '7-day return requests', icon: RotateCcw },
+] as const satisfies readonly { label: string; icon: LucideIcon }[];
+
+const productGridClass =
+  'grid gap-x-5 gap-y-8 pt-5 sm:grid-cols-3';
+const productMediaClass = 'aspect-square bg-ink';
+const productTextRowClasses = [
+  'mt-3 min-h-6',
+  'mt-1 min-h-4',
+  'mt-3 min-h-5',
+] as const;
+
+function selectFeaturedVariants(products: readonly Product[]): Product[] {
+  return pickProductsBySlug(products, featuredProductSlugs);
+}
 
 export default function HomePage() {
-  const [featured, setFeatured] = useState<Product[]>([]);
-  const [loading, setLoading] = useState(true);
-  const heroImg = productImage('Life on the Water', '#1A1D1A');
+  const [catalog, setCatalog] = useState<CatalogState>({
+    status: 'loading',
+    products: [],
+  });
+  const mountedRef = useRef(false);
+  const requestIdRef = useRef(0);
 
-  useEffect(() => {
-    api
-      .getProducts({ sort: 'rating' })
-      .then((list) => {
-        setFeatured(list.slice(0, 6));
-        setLoading(false);
+  const loadBestsellers = useCallback(async () => {
+    const requestId = ++requestIdRef.current;
+
+    if (mountedRef.current) {
+      setCatalog({ status: 'loading', products: [] });
+    }
+
+    try {
+      const products = await api.getProducts({ sort: 'rating' });
+
+      if (
+        !mountedRef.current ||
+        requestId !== requestIdRef.current
+      ) {
+        return;
+      }
+
+      setCatalog({
+        status: 'success',
+        products: selectFeaturedVariants(products),
       });
+    } catch {
+      if (
+        mountedRef.current &&
+        requestId === requestIdRef.current
+      ) {
+        setCatalog({ status: 'error', products: [] });
+      }
+    }
   }, []);
 
+  useEffect(() => {
+    mountedRef.current = true;
+    void loadBestsellers();
+
+    return () => {
+      mountedRef.current = false;
+      requestIdRef.current += 1;
+    };
+  }, [loadBestsellers]);
+
   return (
-    <div>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-bone">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 md:grid-cols-2 md:py-24">
-          <motion.div
-            initial={{ opacity: 0, y: 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-          >
-            <h1 className="font-serif text-5xl leading-tight md:text-6xl">
-              Gear for the <span className="text-ember">Serious Angler</span>
+    <div className="overflow-hidden bg-ivory">
+      <section
+        aria-labelledby="home-hero-title"
+        className="relative isolate flex min-h-[82svh] items-end overflow-hidden bg-ink text-ivory sm:min-h-[660px] lg:min-h-[600px]"
+      >
+        <MediaFrame
+          desktopSrc={brandImages.heroDesktop}
+          mobileSrc={brandImages.heroMobile}
+          alt="Angler organizing fishing gear beside a river at dawn"
+          sizes="100vw"
+          className="absolute inset-0 -z-20"
+          imageClassName="object-[54%_center] sm:object-center"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-black/35 sm:bg-black/20"
+        />
+
+        <div className="mx-auto flex w-full max-w-7xl flex-col justify-end px-5 pb-10 pt-44 sm:px-8 sm:pb-14 lg:min-h-[600px] lg:px-12 lg:pb-12">
+          <div className="max-w-2xl">
+            <p className="eyebrow text-white/75">{hero.eyebrow}</p>
+            <h1
+              id="home-hero-title"
+              className="mt-4 max-w-[13ch] font-serif text-[clamp(2.8rem,6vw,5.75rem)] leading-[0.98] tracking-[-0.035em] text-white"
+            >
+              {hero.title}
             </h1>
-            <p className="mt-5 max-w-md text-muted">
-              Premium storage, organization & tools built for life on the water.
-              Designed in Colorado, made to last a lifetime of seasons.
+            <p className="mt-6 max-w-xl text-[15px] leading-7 text-white/85 sm:text-base">
+              {hero.body}
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-8 flex flex-col items-start gap-5 xs:flex-row xs:items-center sm:mt-9 sm:flex-row sm:gap-8">
               <Link
-                href="/shop"
-                className="rounded-full bg-ember px-6 py-3 text-white transition-colors hover:bg-amber"
+                href={hero.primary.href}
+                className="inline-flex min-h-12 w-full items-center justify-center bg-ember px-6 py-3.5 text-sm font-semibold text-white transition-colors duration-300 hover:bg-amber focus-visible:outline-white sm:w-auto"
               >
-                Shop Collection
+                {hero.primary.label}
               </Link>
               <Link
-                href="/about"
-                className="rounded-full border border-ink px-6 py-3 transition-colors hover:bg-ink hover:text-bone"
+                href={hero.secondary.href}
+                className="border-b border-white/65 pb-1 text-sm font-medium text-white transition-colors hover:border-amber hover:text-amber"
               >
-                Our Story
+                {hero.secondary.label}
               </Link>
             </div>
-          </motion.div>
-          <motion.div
-            initial={{ opacity: 0, scale: 0.96 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-            className="relative"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={heroImg}
-              alt="Life on the water"
-              className="w-full rounded-2xl shadow-lg"
-            />
-            <div className="absolute -bottom-4 -left-4 h-24 w-24 rounded-full bg-ember/30 blur-xl" />
-          </motion.div>
+            <ul className="mt-9 grid max-w-xl grid-cols-3 gap-3 border-t border-white/25 pt-5">
+              {heroProof.map(({ label, icon: Icon }) => (
+                <li
+                  key={label}
+                  data-hero-proof-item
+                  className="flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.1em] text-white/75 sm:text-xs"
+                >
+                  <Icon
+                    aria-hidden="true"
+                    className="h-4 w-4 shrink-0 text-white/80"
+                    strokeWidth={1.5}
+                  />
+                  <span>{label}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      {/* Categories */}
-      <section className="mx-auto max-w-6xl px-4 py-14">
-        <Reveal>
-          <h2 className="font-serif text-3xl">Shop by category</h2>
-          <p className="mt-2 text-muted">Seven systems for a tighter kit.</p>
-        </Reveal>
-        <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-4">
-          {categories.map((c, i) => (
-            <Reveal key={c.slug} delay={i * 0.05}>
-              <Link
-                href={`/shop?cat=${c.slug}`}
-                className="group relative block overflow-hidden rounded-xl border border-line"
+      <section
+        aria-labelledby="featured-collection-title"
+        className="bg-bone px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24"
+      >
+        <div className="mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 xl:gap-20">
+          <Reveal>
+            <MediaFrame
+              desktopSrc={brandImages.featured}
+          alt="Water-beaded tackle organizer, fly boxes, and line storage laid out on river rock"
+              sizes="(min-width: 1024px) 52vw, 100vw"
+              className="aspect-[4/5] min-h-full bg-ink sm:aspect-[5/4] lg:aspect-auto"
+              imageClassName="object-center"
+            />
+          </Reveal>
+
+          <div className="flex min-w-0 flex-col justify-between gap-14 lg:py-8">
+            <Reveal>
+              <p className="eyebrow text-ember">Featured collection</p>
+              <h2
+                id="featured-collection-title"
+                className="mt-4 max-w-[12ch] font-serif text-4xl leading-[1.06] tracking-[-0.025em] sm:text-5xl"
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={productImage(c.name, i % 2 ? '#4A5D4E' : '#1A1D1A')}
-                  alt={c.name}
-                  className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                />
-                <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-ink/80 to-transparent p-4">
-                  <div className="font-serif text-lg text-bone">{c.name}</div>
-                  <div className="text-xs text-bone/70">{c.tagline}</div>
-                </div>
+                Organized for the moments that{' '}
+                <span className="text-ember">stay with you.</span>
+              </h2>
+              <div className="mt-7 h-px w-12 bg-ember" aria-hidden="true" />
+              <p className="mt-7 max-w-md text-[15px] leading-7 text-ink/65">
+                We bring together purpose-built storage, compact tools, and
+                weather-ready accessories from identifiable manufacturers.
+                Compare the details, choose what fits, and keep the kit focused.
+              </p>
+              <Link
+                href="/shop"
+                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-ember transition-colors hover:text-ink"
+              >
+                Shop the collection
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </Link>
             </Reveal>
-          ))}
-        </div>
-      </section>
 
-      {/* Featured */}
-      <section className="mx-auto max-w-6xl px-4 py-14">
-        <Reveal>
-          <h2 className="font-serif text-3xl">Featured gear</h2>
-        </Reveal>
-        <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3">
-          {loading
-            ? Array.from({ length: 6 }).map((_, i) => (
-                <div
-                  key={i}
-                  className="h-72 animate-pulse rounded-xl border border-line bg-white"
-                />
-              ))
-            : featured.map((p) => <ProductCard key={p.id} product={p} />)}
-        </div>
-      </section>
-
-      {/* Story band */}
-      <section className="bg-ink text-bone">
-        <div className="mx-auto grid max-w-6xl items-center gap-8 px-4 py-16 md:grid-cols-2">
-          <Reveal>
-            <h2 className="font-serif text-4xl">Built for the water.</h2>
-            <p className="mt-4 max-w-md text-bone/70">
-              Driftline started on a cold Colorado tailwater with a simple
-              frustration: gear that wasn’t worthy of the passion. We make the
-              storage, organization, and tools we always wanted — and nothing
-              else.
-            </p>
-            <Link
-              href="/about"
-              className="mt-6 inline-block rounded-full border border-bone px-6 py-3 transition-colors hover:bg-bone hover:text-ink"
+            <div
+              role="region"
+              aria-labelledby="bestsellers-heading"
+              className="min-w-0"
             >
-              Read our story
-            </Link>
-          </Reveal>
-          <Reveal delay={0.1}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={productImage('Crafted in Colorado', '#4A5D4E')}
-              alt="Crafted in Colorado"
-              className="w-full rounded-2xl"
-            />
-          </Reveal>
-        </div>
-      </section>
-
-      {/* Testimonials */}
-      <section className="mx-auto max-w-6xl px-4 py-14">
-        <Reveal>
-          <h2 className="font-serif text-3xl">From the water</h2>
-        </Reveal>
-        <div className="mt-8 grid gap-4 md:grid-cols-3">
-          {testimonials.map((t, i) => (
-            <Reveal key={t.name} delay={i * 0.05}>
-              <div className="h-full rounded-xl border border-line bg-white p-6">
-                <div className="text-ember">“</div>
-                <p className="text-sm text-ink/80">{t.text}</p>
-                <div className="mt-4 text-sm font-semibold">— {t.name}</div>
+              <div className="flex items-end justify-between gap-4 border-b border-line pb-3">
+                <h3
+                  id="bestsellers-heading"
+                  className="eyebrow text-ink"
+                >
+                  Bestsellers
+                </h3>
+                <Link
+                  href="/shop"
+                  className="text-xs font-medium text-ember transition-colors hover:text-ink"
+                >
+                  View all
+                </Link>
               </div>
-            </Reveal>
-          ))}
+
+              {catalog.status === 'loading' ? (
+                <div className={productGridClass}>
+                  <p role="status" className="sr-only">
+                    Loading bestsellers
+                  </p>
+                  {Array.from({ length: 3 }, (_, index) => (
+                    <div
+                      key={index}
+                      data-product-skeleton
+                      aria-hidden="true"
+                      className="min-w-0 animate-pulse"
+                    >
+                      <div
+                        data-product-media
+                        className={`${productMediaClass} bg-line/70`}
+                      />
+                      {productTextRowClasses.map((className, rowIndex) => (
+                        <div
+                          key={className}
+                          data-product-text-row
+                          className={`${className} bg-line/70 ${
+                            rowIndex === 0
+                              ? 'w-4/5'
+                              : rowIndex === 1
+                                ? 'w-2/5'
+                                : 'w-1/3'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+
+              {catalog.status === 'error' ? (
+                <div className="border-b border-line py-8">
+                  <p className="text-sm text-ink/70">
+                    We could not load the top-rated products.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => void loadBestsellers()}
+                    className="mt-4 border-b border-ember pb-1 text-sm font-semibold text-ember transition-colors hover:border-ink hover:text-ink"
+                  >
+                    Retry
+                  </button>
+                </div>
+              ) : null}
+
+              {catalog.status === 'success' &&
+              catalog.products.length === 0 ? (
+                <div className="border-b border-line py-8">
+                  <p className="text-sm text-ink/70">
+                    The featured selection is temporarily unavailable.
+                  </p>
+                  <Link
+                    href="/shop"
+                    className="mt-4 inline-block border-b border-ember pb-1 text-sm font-semibold text-ember transition-colors hover:border-ink hover:text-ink"
+                  >
+                    Shop the collection
+                  </Link>
+                </div>
+              ) : null}
+
+              {catalog.status === 'success' &&
+              catalog.products.length > 0 ? (
+                <div className={productGridClass}>
+                  {catalog.products.map((product) => (
+                    <Link
+                      key={product.id}
+                      href={`/product/${product.id}`}
+                      className="group block min-w-0"
+                    >
+                      <div
+                        data-product-media
+                        className={productMediaClass}
+                      >
+                        <MediaFrame
+                          desktopSrc={product.images[0]}
+                          alt={`${product.title} product view`}
+                          sizes="(min-width: 1024px) 14vw, (min-width: 640px) 30vw, 100vw"
+                          className="h-full"
+                          imageClassName="transition-transform duration-500 ease-cinematic group-hover:scale-[1.025]"
+                        />
+                      </div>
+                      <h4
+                        data-product-text-row
+                        className={`${productTextRowClasses[0]} font-serif text-lg leading-tight`}
+                      >
+                        {product.title}
+                      </h4>
+                      <p
+                        data-product-text-row
+                        className={`${productTextRowClasses[1]} text-xs text-ink/55`}
+                      >
+                        {product.attributes.Brand}
+                      </p>
+                      <p
+                        data-product-text-row
+                        className={`${productTextRowClasses[2]} text-sm font-semibold text-ember`}
+                      >
+                        {formatUSD(product.price)}
+                      </p>
+                    </Link>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          </div>
         </div>
       </section>
 
-      {/* Newsletter */}
-      <section className="mx-auto max-w-6xl px-4 pb-20">
-        <Reveal>
-          <div className="rounded-2xl border border-line bg-bone p-8 text-center">
-            <h2 className="font-serif text-3xl">Join the drift</h2>
-            <p className="mx-auto mt-2 max-w-md text-muted">
-              Early drops, field notes, and 10% off your first order.
-            </p>
-            <form
-              className="mx-auto mt-5 flex max-w-md gap-2"
-              onSubmit={(e) => e.preventDefault()}
-            >
-              <input
-                type="email"
-                required
-                placeholder="you@email.com"
-                className="flex-1 rounded-full border border-line bg-white px-4 py-3 text-sm outline-none focus:border-ember"
-              />
-              <button className="rounded-full bg-ember px-6 py-3 text-white transition-colors hover:bg-amber">
-                Subscribe
-              </button>
-            </form>
-          </div>
-        </Reveal>
+      <section
+        aria-labelledby="journal-title"
+        className="grid border-t border-line bg-ivory lg:grid-cols-[0.84fr_1.16fr]"
+      >
+        <div className="flex items-center px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+          <Reveal>
+            <div className="mx-auto max-w-lg lg:mx-0 lg:ml-auto lg:pr-16">
+              <p className="eyebrow text-ember">Field journal</p>
+              <h2
+                id="journal-title"
+                className="mt-4 font-serif text-4xl tracking-[-0.025em] sm:text-5xl"
+              >
+                Notes from the water.
+              </h2>
+              <p className="mt-5 max-w-sm text-[15px] leading-7 text-ink/60">
+                Practical notes on considered gear, changing water, and the
+                systems that make preparation simpler.
+              </p>
+              <Link
+                href="/about"
+                className="mt-7 inline-flex items-center gap-2 text-sm font-semibold text-ember transition-colors hover:text-ink"
+              >
+                Read the journal
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+        <MediaFrame
+          desktopSrc={brandImages.journal}
+          alt="Angler walking a sunlit river beneath a mountain canyon"
+          sizes="(min-width: 1024px) 58vw, 100vw"
+          className="aspect-[4/3] min-h-full bg-ink sm:aspect-[16/9] lg:aspect-auto lg:min-h-[440px]"
+          imageClassName="object-center"
+        />
       </section>
     </div>
   );

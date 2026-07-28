@@ -1,69 +1,70 @@
 import { LegalPage } from '@/components/LegalPage';
+import { PolicyContact } from '@/components/PolicyContact';
+import { siteConfig } from '@/lib/site-config';
 
 export const metadata = {
-  title: 'Refund Policy — Driftline',
+  title: 'Returns & Refunds | Driftline',
+  description: 'Driftline return eligibility, damaged-order, and refund terms.',
 };
 
 export default function RefundPage() {
   return (
-    <LegalPage title="Refund & Return Policy" updated="2026-07-17">
+    <LegalPage title="Returns & Refunds" updated="July 19, 2026">
       <section>
-        <h2 className="font-serif text-xl text-ink">1. 30-Day Returns</h2>
+        <h2 className="font-serif text-2xl text-ink">Seven-day return requests</h2>
         <p className="mt-2">
-          Unused products in original condition may be returned within 30 days of
-          delivery for a full refund of the item price.
+          You may request a voluntary return within{' '}
+          <strong>{siteConfig.returnWindowDays} calendar days</strong> after
+          carrier-recorded delivery. Contact us before sending anything. A
+          request made within the window does not guarantee acceptance until we
+          verify eligibility.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">2. Eligibility</h2>
+        <h2 className="font-serif text-2xl text-ink">Eligibility</h2>
         <p className="mt-2">
-          Items must be unused, with tags and original packaging. We cannot
-          accept returns on personalized, opened consumables, or items damaged
-          through misuse.
+          The item must be unused, complete, and in its original packaging with
+          manuals, tags, accessories, and seals intact. We may decline items
+          showing installation, water exposure, wear, alteration, misuse, or
+          missing parts. Opened consumables and clearance items marked final sale
+          are not voluntarily returnable where permitted by law.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">3. Refund Process</h2>
+        <h2 className="font-serif text-2xl text-ink">Damaged, defective, missing, or incorrect orders</h2>
         <p className="mt-2">
-          Once we receive and inspect your return, refunds are issued to the
-          original payment method within 5–10 business days. You will receive
-          email confirmation.
+          These issues are handled separately from change-of-mind returns.
+          Notify us promptly with the order number, packaging photos, and clear
+          photos or video of the issue. Keep all packaging while we investigate.
+          We will provide the appropriate replacement, refund, parts, or
+          manufacturer-warranty path based on the verified issue and applicable
+          law.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">4. Shipping Costs</h2>
+        <h2 className="font-serif text-2xl text-ink">Shipping and inspection</h2>
         <p className="mt-2">
-          Return shipping is paid by the customer unless the item arrived
-          defective or incorrect, in which case we cover it. Original
-          outbound shipping is non-refundable except where required by law.
+          For approved voluntary returns, the customer pays tracked return
+          shipping unless we state otherwise. For a verified fulfillment error
+          or covered defect, Driftline supplies instructions and bears reasonable
+          return shipping. Unauthorized or postage-due parcels may be rejected.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">5. Exchanges</h2>
+        <h2 className="font-serif text-2xl text-ink">Refund timing</h2>
         <p className="mt-2">
-          For a different color or size, return the original and place a new
-          order, or contact support to arrange an exchange.
+          After receipt and inspection, we aim to approve or explain the result
+          within five business days. Approved refunds are sent to the original
+          payment method. Your financial institution may require additional time
+          to post the credit. Original expedited shipping is not refundable
+          unless required by law or caused by our error.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">6. Colorado Notice</h2>
+        <h2 className="font-serif text-2xl text-ink">Start a request</h2>
         <p className="mt-2">
-          This policy is provided consistent with the Colorado Consumer
-          Protection Act. Nothing here limits rights you may have under
-          Colorado or federal law. This document is a template and must be
-          reviewed by a Colorado-licensed attorney before use.
-        </p>
-      </section>
-
-      <section>
-        <h2 className="font-serif text-xl text-ink">7. Contact</h2>
-        <p className="mt-2">
-          Returns & refunds: support@driftline.example.
+          Include your order number, delivery date, item, reason, and supporting
+          images when relevant. Reach us through <PolicyContact />.
         </p>
       </section>
     </LegalPage>

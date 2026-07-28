@@ -68,3 +68,59 @@
 - 使用 Pexels / Unsplash 等 royalty-free 生活场景图
 - 商品图占位结构预留 `images[]` 字段，后续替换为真实供应商图
 - 不抓取竞品站点
+
+---
+
+## 8. Cinematic Expedition 视觉升级（2026-07-17）
+
+本节覆盖上方旧版组件与页面描述；未明确覆盖的色彩、字体及可访问性原则继续有效。
+
+### 8.1 品牌表达
+
+- 视觉关键词：**cinematic、expedition、editorial、field-tested、quiet premium**。
+- 使用大幅真实场景图、低饱和自然色、留白和清晰的编辑式层级，避免通用 SaaS 卡片墙与过度装饰。
+- Ember 仅承担主要行动、选中状态和少量高价值提示；Obsidian 用于深色叙事区，Bone/Ivory 用于阅读与商品区域。
+- 所有可见图片必须是本地、可追溯且有授权依据的资产。不得使用运行时远程热链、竞品抓图、假占位图、CSS art 或内联 SVG 充当产品/场景图。
+
+### 8.2 商品目录模型
+
+- 数据层继续保留 26 个基础款 × 2 色的 **52 SKU**。
+- 商品列表按共享款式归并为 **26 个产品系统**，避免把颜色兄弟 SKU 当作重复产品。
+- 商品卡必须提供可访问颜色切换；当前颜色决定标题旁颜色信息、详情链接和快速加购目标。
+- 快速加购必须写入准确的 SKU、颜色、价格、本地图片与数量，并打开真实购物车抽屉。
+
+### 8.3 关键组件
+
+- **Global Nav**：首页可叠加在 Hero 上；滚动或内页状态确保文字对比度。移动菜单与购物车互斥。
+- **ProductCard**：本地产品静物图、标题、颜色、价格、评分、颜色 swatch 和紧凑快速加购；不使用占满卡宽的通用 “Add to cart” 按钮。
+- **FilterDrawer**：移动端 `role="dialog"`、`aria-modal="true"`，显示活动筛选数，并提供 Clear / View results。
+- **CartDrawer / Menu / FilterDrawer**：统一支持初始焦点、焦点陷阱、Escape、焦点恢复、body scroll lock，以及跨断点清理。
+- **TrustStrip / SectionIntro / MediaFrame / IconButton**：作为首页、商店和后续页面的共享视觉基础。
+
+### 8.4 响应式规则
+
+- **Mobile（约 390px）**：单列叙事、紧凑商品网格、筛选抽屉；所有关键操作触控目标至少 44px。
+- **Tablet（约 768px）**：两列或混合编辑网格；移动 dialog 在进入桌面断点时自动关闭并恢复页面滚动。
+- **Desktop（约 1440px）**：宽幅场景图、更强的不对称编辑构图、常驻筛选/排序控制；内容仍受最大宽度约束。
+- 所有断点必须避免横向滚动、遮挡 CTA、错误图片裁切和不可达焦点。
+
+### 8.5 动效与可访问性
+
+- 首屏内容默认可见；动效仅增强进入体验，不能成为内容出现的前提。
+- 尊重 `prefers-reduced-motion`，避免连续漂浮、滚动绑定位移或妨碍浏览的动画。
+- 图标使用 Lucide，并为纯图标按钮提供可访问名称。
+- 使用可见 focus ring、语义标题结构、准确 alt 文本、键盘可操作 swatch 和 dialog。
+
+### 8.6 验证
+
+```bash
+npm test
+npm run build
+```
+
+设计 QA 至少覆盖 `/`、`/shop`、商品详情、购物车和结账，在 390px、768px、1440px 下检查版式、图片裁切、对比度、键盘路径、dialog 生命周期与横向溢出。
+
+### 8.7 非本次设计范围
+
+- `ApiClient` 与 `docs/api-contract.md` 的 REST 契约不变；当前仍使用 `MockApi`。
+- Stripe / PayPal 真实支付、Newsletter 服务、生产 API 和 CO 律师法律审阅均未完成。

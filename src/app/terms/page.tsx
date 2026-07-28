@@ -1,79 +1,94 @@
 import { LegalPage } from '@/components/LegalPage';
+import { PolicyContact } from '@/components/PolicyContact';
 
 export const metadata = {
-  title: 'Terms of Service — Driftline',
+  title: 'Terms of Service | Driftline',
+  description: 'Terms governing use of the Driftline storefront and purchases.',
 };
 
 export default function TermsPage() {
   return (
-    <LegalPage title="Terms of Service" updated="2026-07-17">
+    <LegalPage title="Terms of Service" updated="July 19, 2026">
       <section>
-        <h2 className="font-serif text-xl text-ink">1. Acceptance</h2>
+        <h2 className="font-serif text-2xl text-ink">Agreement and eligibility</h2>
         <p className="mt-2">
-          By accessing or using this site, you agree to these Terms. If you do
-          not agree, do not use the site.
+          By using the site you agree to these terms and linked policies. You
+          must be able to enter a binding contract and provide accurate,
+          authorized account and order information.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">2. Accounts</h2>
+        <h2 className="font-serif text-2xl text-ink">Products and third-party brands</h2>
         <p className="mt-2">
-          You are responsible for your account credentials and for activity under
-          your account. Provide accurate information and keep it current.
+          Driftline curates products made by third parties. Product names,
+          photographs, specifications, and manufacturer marks identify their
+          respective owners and do not imply that Driftline manufactured the
+          item or that a brand endorses Driftline. Colors, packaging, and minor
+          details may vary; material errors will be corrected when discovered.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">3. Orders & Pricing</h2>
+        <h2 className="font-serif text-2xl text-ink">Prices, availability, and orders</h2>
         <p className="mt-2">
-          We reserve the right to refuse or cancel any order. Prices are shown in
-          USD and may change without notice. Tax and shipping are calculated at
-          checkout.
+          Prices are in US dollars unless stated otherwise. Tax and shipping are
+          determined using the destination and information shown at live
+          checkout. Displayed availability is not a guarantee of supplier stock.
+          An order is an offer to buy and is accepted only when we send an
+          express acceptance or shipment confirmation. We may reject or cancel
+          an order for errors, unavailability, fraud concerns, or legal reasons
+          and will release or refund applicable authorization.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">4. Intellectual Property</h2>
+        <h2 className="font-serif text-2xl text-ink">Payment and fulfillment</h2>
         <p className="mt-2">
-          All site content, trademarks, and product designs are owned by
-          Driftline or its licensors. You may not use them without written
-          permission.
+          A live checkout may request payment authorization from the selected
+          provider. Displayed payment logos are informational and availability is
+          confirmed at checkout. Shipping, delay, return, and refund terms are
+          governed by the linked policies. Risk and title transfer only as
+          provided by applicable law and the confirmed shipping terms.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">5. Disclaimer of Warranties</h2>
+        <h2 className="font-serif text-2xl text-ink">Acceptable use</h2>
         <p className="mt-2">
-          The site and products are provided “as is” without warranties of any
-          kind, to the maximum extent permitted by law.
+          Do not misuse the site, interfere with security, scrape in a way that
+          harms service, submit malicious code, impersonate others, violate law,
+          or use content beyond personal shopping without permission.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">6. Limitation of Liability</h2>
+        <h2 className="font-serif text-2xl text-ink">Intellectual property</h2>
         <p className="mt-2">
-          To the fullest extent permitted by law, Driftline is not liable for
-          indirect, incidental, or consequential damages arising from use of the
-          site or products.
+          Driftline owns or licenses its site design, editorial content, code,
+          and Driftline branding. Third-party product content and marks remain
+          with their respective owners. No ownership transfers through site use.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">7. Governing Law</h2>
+        <h2 className="font-serif text-2xl text-ink">Warranties and liability</h2>
         <p className="mt-2">
-          These Terms are governed by the laws of the State of Colorado, without
-          regard to conflict-of-laws principles. The parties consent to the
-          exclusive jurisdiction of the state and federal courts located in
-          Colorado. This document is a template and must be reviewed by a
-          Colorado-licensed attorney before use.
+          Manufacturer warranties, if any, are identified with the product or
+          manufacturer. To the maximum extent permitted by law, the site is
+          provided without implied guarantees beyond non-waivable consumer
+          rights. Any exclusion or limitation of damages applies only to the
+          extent lawful and does not limit liability that cannot legally be
+          excluded.
         </p>
       </section>
-
       <section>
-        <h2 className="font-serif text-xl text-ink">8. Contact</h2>
+        <h2 className="font-serif text-2xl text-ink">Governing law and changes</h2>
         <p className="mt-2">
-          Driftline LLC, Colorado, USA. Questions: legal@driftline.example.
+          These terms are intended to be governed by Colorado law, without
+          overriding mandatory protections that apply where you live. Venue and
+          dispute language will be finalized through Colorado counsel before
+          production. Updated terms apply prospectively from their posted date
+          unless law requires otherwise.
         </p>
+      </section>
+      <section>
+        <h2 className="font-serif text-2xl text-ink">Contact</h2>
+        <p className="mt-2">Questions may be submitted through <PolicyContact />.</p>
       </section>
     </LegalPage>
   );

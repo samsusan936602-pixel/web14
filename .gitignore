@@ -18,8 +18,10 @@ output/
 
 # Local worktrees
 .worktrees/
+tsconfig.tsbuildinfo
 
 # System and editor files
 .DS_Store
 Thumbs.db
 *.log
+__pycache__/

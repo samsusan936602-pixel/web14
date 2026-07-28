@@ -6,7 +6,6 @@ import { ReactNode } from 'react';
 export function Reveal({
   children,
   delay = 0,
-  y = 18,
 }: {
   children: ReactNode;
   delay?: number;
@@ -14,10 +13,11 @@ export function Reveal({
 }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y }}
+      initial={false}
+      style={{ opacity: 1, transform: 'translateY(0)' }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-60px' }}
-      transition={{ duration: 0.55, delay, ease: [0.22, 1, 0.36, 1] }}
+      viewport={{ once: true, margin: '-40px' }}
+      transition={{ duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] }}
     >
       {children}
     </motion.div>
