@@ -30,6 +30,9 @@ vi.mock('@/lib/api/client', () => ({
 
 const getProductsMock = vi.mocked(api.getProducts);
 const sampleProducts = allProducts.slice(0, 3);
+const catalogMax = Math.ceil(
+  Math.max(...allProducts.map((product) => product.price)) / 10
+) * 10;
 
 function installMatchMedia() {
   vi.stubGlobal(
@@ -69,7 +72,7 @@ describe('ShopPage', () => {
       sort: 'featured',
       tag: undefined,
       search: undefined,
-      max: 220,
+      max: catalogMax,
     });
   }, 15000);
 
@@ -100,7 +103,7 @@ describe('ShopPage', () => {
 
     await screen.findByText(/No gear systems match/i);
     expect(getProductsMock).toHaveBeenCalledWith(
-      expect.objectContaining({ max: 220 })
+      expect.objectContaining({ max: catalogMax })
     );
   });
 

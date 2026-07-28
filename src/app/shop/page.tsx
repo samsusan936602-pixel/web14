@@ -19,7 +19,7 @@ import { ProductCard } from '@/components/ProductCard';
 import { api } from '@/lib/api/client';
 import type { Product, ProductQuery } from '@/lib/api/types';
 import { groupCatalogProducts } from '@/lib/data/catalog';
-import { categories } from '@/lib/data/products';
+import { allProducts, categories } from '@/lib/data/products';
 import { formatUSD } from '@/lib/format';
 
 const tags = [
@@ -31,7 +31,8 @@ const tags = [
   'bag',
   'electronics',
 ] as const;
-const defaultMax = 220;
+const defaultMax =
+  Math.ceil(Math.max(...allProducts.map((product) => product.price)) / 10) * 10;
 const catalogGridClasses =
   'grid grid-cols-1 gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4';
 
