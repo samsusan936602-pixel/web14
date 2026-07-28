@@ -2,7 +2,7 @@
 set -euo pipefail
 
 release_id="$1"
-expected_sha256="$2"
+expected_sha256="${2^^}"
 archive_path="/tmp/geranoprime-static.tar.gz"
 nginx_config_source="/tmp/geranoprime.com.conf"
 release_root="/var/www/geranoprime.com/releases"

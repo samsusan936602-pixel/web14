@@ -17,6 +17,7 @@ describe('production Nginx configuration', () => {
     expect(config).toContain('/etc/letsencrypt/live/geranoprime.com/fullchain.pem');
     expect(config).toContain('return 301 https://$host$request_uri');
     expect(installer).toContain('--resolve geranoprime.com:443:127.0.0.1');
+    expect(installer).toContain('expected_sha256="${2^^}"');
     expect(installer).toContain(
       '<title>GERANO PRIME | Fishing Storage, Tools &amp; Waterproof Gear</title>',
     );

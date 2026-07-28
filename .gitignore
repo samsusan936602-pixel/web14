@@ -15,7 +15,7 @@ out/
 .superpowers/
 .workbuddy/
 output/
-/geranoprime-static.tar.gz
+/geranoprime-static*.tar.gz
 
 # Local worktrees
 .worktrees/
