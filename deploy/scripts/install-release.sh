@@ -41,7 +41,7 @@ sudo systemctl is-active nginx
 homepage="$(curl --fail --silent --show-error \
   --resolve geranoprime.com:443:127.0.0.1 \
   https://geranoprime.com/)"
-grep -Fq '<title>Driftline | Fishing Storage, Tools &amp; Waterproof Gear</title>' \
+grep -Fq '<title>GERANO PRIME | Fishing Storage, Tools &amp; Waterproof Gear</title>' \
   <<<"${homepage}"
 
 printf 'release=%s\nsha256=%s\n' "${release_id}" "${actual_sha256}"
