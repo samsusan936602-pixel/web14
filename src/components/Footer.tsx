@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { PaymentMarks } from '@/components/PaymentMarks';
 import { categoryNavigation } from '@/lib/data/navigation';
+import { siteConfig } from '@/lib/site-config';
 
 const helpLinks = [
   { label: 'Shipping policy', href: '/shipping' },
@@ -85,10 +86,10 @@ export function Footer() {
           <div className="max-w-md">
             <Link
               href="/"
-              aria-label="Driftline home"
+              aria-label={`${siteConfig.company.dbaName} home`}
               className="font-serif text-2xl tracking-[0.16em]"
             >
-              DRIFTLINE
+              {siteConfig.company.dbaName}
             </Link>
             <p className="mt-5 max-w-sm font-serif text-xl leading-relaxed text-white/75">
               A focused selection of fishing storage, tools, waterproof gear,
@@ -154,8 +155,57 @@ export function Footer() {
 
       <PaymentMarks />
 
+      <section
+        aria-labelledby="business-information-heading"
+        className="border-b border-white/10 bg-white/[0.025]"
+      >
+        <div className="mx-auto grid max-w-7xl gap-8 px-5 py-7 sm:px-8 md:grid-cols-3">
+          <div>
+            <h2
+              id="business-information-heading"
+              className="eyebrow text-amber"
+            >
+              Business information
+            </h2>
+            <p className="mt-3 text-sm text-white/70">
+              {siteConfig.company.legalName}
+            </p>
+            <p className="mt-1 text-sm text-white/55">
+              Doing business as {siteConfig.company.dbaName}
+            </p>
+          </div>
+          <div>
+            <h2 className="eyebrow text-amber">Legal business address</h2>
+            <address className="mt-3 max-w-xs text-sm not-italic leading-6 text-white/70">
+              {siteConfig.company.mailingAddress}
+            </address>
+          </div>
+          <div>
+            <h2 className="eyebrow text-amber">Customer support</h2>
+            <div className="mt-3 space-y-2 text-sm text-white/70">
+              <p>
+                <a
+                  href={`mailto:${siteConfig.company.supportEmail}`}
+                  className="transition-colors hover:text-white"
+                >
+                  {siteConfig.company.supportEmail}
+                </a>
+              </p>
+              <p>
+                <a
+                  href="tel:+13322658883"
+                  className="transition-colors hover:text-white"
+                >
+                  +1 (332) 265-8883
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-5 py-5 text-xs text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <p>© 2026 Driftline. All rights reserved.</p>
+        <p>© 2026 {siteConfig.company.dbaName}. All rights reserved.</p>
         <p>Product names and marks belong to their respective owners.</p>
       </div>
     </footer>

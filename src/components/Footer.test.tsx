@@ -51,11 +51,35 @@ describe('Footer', () => {
     ).toHaveClass('sr-only');
   });
 
+  it('discloses the DBA, legal entity, address, and support channels', () => {
+    render(<Footer />);
+
+    expect(
+      screen.getByRole('link', { name: 'GERANO PRIME home' })
+    ).toBeVisible();
+    expect(screen.getByText('GERANO VELTIS LLC')).toBeVisible();
+    expect(
+      screen.getByText('Doing business as GERANO PRIME')
+    ).toBeVisible();
+    expect(
+      screen.getByText(
+        '102 S 200 E, Suite 136, Salt Lake City, UT 84111'
+      )
+    ).toBeVisible();
+    expect(
+      screen.getByRole('link', { name: 'support@geranoprime.com' })
+    ).toHaveAttribute('href', 'mailto:support@geranoprime.com');
+    expect(
+      screen.getByRole('link', { name: '+1 (332) 265-8883' })
+    ).toHaveAttribute('href', 'tel:+13322658883');
+    expect(screen.getByText(/© 2026 GERANO PRIME/i)).toBeVisible();
+  });
+
   it('uses the compact policy footer without unsupported claims', () => {
     route.pathname = '/privacy';
     render(<Footer />);
 
     expect(screen.queryByText(/designed and tested/i)).not.toBeInTheDocument();
-    expect(screen.getByText(/© 2026 Driftline/i)).toBeVisible();
+    expect(screen.getByText(/© 2026 GERANO PRIME/i)).toBeVisible();
   });
 });
