@@ -9,13 +9,25 @@ export const siteConfig = {
   freeShippingThresholdUsd: 75,
   shippingRegion: 'United States',
   company: {
-    legalName: process.env.NEXT_PUBLIC_COMPANY_LEGAL_NAME ?? '',
-    mailingAddress: process.env.NEXT_PUBLIC_COMPANY_ADDRESS ?? '',
-    supportEmail: process.env.NEXT_PUBLIC_SUPPORT_EMAIL ?? '',
-    privacyEmail: process.env.NEXT_PUBLIC_PRIVACY_EMAIL ?? '',
+    dbaName:
+      process.env.NEXT_PUBLIC_COMPANY_DBA_NAME?.trim() || 'GERANO PRIME',
+    legalName:
+      process.env.NEXT_PUBLIC_COMPANY_LEGAL_NAME?.trim() ||
+      'GERANO VELTIS LLC',
+    mailingAddress:
+      process.env.NEXT_PUBLIC_COMPANY_ADDRESS?.trim() ||
+      '102 S 200 E, Suite 136, Salt Lake City, UT 84111',
+    supportEmail:
+      process.env.NEXT_PUBLIC_SUPPORT_EMAIL?.trim() ||
+      'support@geranoprime.com',
+    privacyEmail:
+      process.env.NEXT_PUBLIC_PRIVACY_EMAIL?.trim() ||
+      'support@geranoprime.com',
     accessibilityEmail:
-      process.env.NEXT_PUBLIC_ACCESSIBILITY_EMAIL ?? '',
-    phone: process.env.NEXT_PUBLIC_SUPPORT_PHONE ?? '',
+      process.env.NEXT_PUBLIC_ACCESSIBILITY_EMAIL?.trim() ||
+      'support@geranoprime.com',
+    phone:
+      process.env.NEXT_PUBLIC_SUPPORT_PHONE?.trim() || '332-265-8883',
   },
   displayedPayments: [
     'visa',

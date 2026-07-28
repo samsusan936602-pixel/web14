@@ -16,6 +16,7 @@ export const requiredRoutes = [
 ];
 
 export const requiredProductionEnv = [
+  'NEXT_PUBLIC_COMPANY_DBA_NAME',
   'NEXT_PUBLIC_COMPANY_LEGAL_NAME',
   'NEXT_PUBLIC_COMPANY_ADDRESS',
   'NEXT_PUBLIC_SUPPORT_EMAIL',
