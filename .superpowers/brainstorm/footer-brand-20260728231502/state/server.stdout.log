@@ -1,0 +1,4 @@
+{"type":"server-started","port":51308,"host":"127.0.0.1","url_host":"localhost","url":"http://localhost:51308","screen_dir":"D:\\codex-project\\web14\\.worktrees\\deploy-geranoprime\\.superpowers\\brainstorm\\footer-brand-20260728231502\\content","state_dir":"D:\\codex-project\\web14\\.worktrees\\deploy-geranoprime\\.superpowers\\brainstorm\\footer-brand-20260728231502\\state"}
+{"type":"screen-added","file":"D:\\codex-project\\web14\\.worktrees\\deploy-geranoprime\\.superpowers\\brainstorm\\footer-brand-20260728231502\\content\\footer-business-layout-options.html"}
+{"type":"screen-added","file":"D:\\codex-project\\web14\\.worktrees\\deploy-geranoprime\\.superpowers\\brainstorm\\footer-brand-20260728231502\\content\\waiting-for-spec-review.html"}
+{"type":"server-stopped","reason":"idle timeout"}

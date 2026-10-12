@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="GERANO PRIME">
+  <rect width="64" height="64" rx="14" fill="#152724"/>
+  <path d="M15 34c9-13 22-17 35-8l7-7v26l-7-7c-13 9-26 5-35-8l-8 4 8 4z" fill="#f4efe5"/>
+  <circle cx="43" cy="29" r="2.5" fill="#d66a48"/>
+  <path d="M17 34h21" fill="none" stroke="#d66a48" stroke-linecap="round" stroke-width="3"/>
+</svg>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GERANO PRIME 页脚公司信息布局</title>
+  <style>
+    :root {
+      --ink: #18221f;
+      --ink-2: #202c28;
+      --bone: #f4efe6;
+      --muted: #b8b8ad;
+      --line: rgba(255,255,255,.14);
+      --ember: #cf7138;
+      --amber: #e1ad6b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #eee9e0;
+      color: #1b2421;
+      font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    }
+    main { max-width: 1440px; margin: 0 auto; padding: 44px 28px 64px; }
+    h1 { margin: 0; font-family: Georgia, serif; font-size: clamp(30px, 4vw, 50px); font-weight: 500; }
+    .intro { max-width: 760px; margin: 12px 0 28px; color: #5f625c; line-height: 1.7; }
+    .options { display: grid; gap: 24px; }
+    .option {
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: white;
+      box-shadow: 0 12px 35px rgba(34, 41, 37, .08);
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease;
+    }
+    .option:hover { transform: translateY(-2px); border-color: var(--ember); }
+    .option.selected { border-color: var(--ember); }
+    .option-head { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; padding:18px 20px; }
+    .option-head h2 { margin:0; font-family: Georgia, serif; font-size: 24px; font-weight:500; }
+    .option-head p { margin:6px 0 0; color:#6b6c67; font-size:14px; }
+    .badge { flex:none; padding:7px 10px; background:var(--ember); color:white; font-size:11px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; }
+    .footer { background:var(--ink); color:var(--bone); }
+    .footer-main { display:grid; grid-template-columns:1.45fr 1fr 1fr 1fr; gap:32px; padding:30px 34px; }
+    .wordmark { font-family:Georgia, serif; font-size:22px; letter-spacing:.16em; }
+    .tagline { max-width:310px; color:rgba(255,255,255,.68); font-family:Georgia,serif; line-height:1.55; }
+    .label { color:var(--amber); font-size:10px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    .links { margin-top:12px; color:rgba(255,255,255,.55); font-size:12px; line-height:1.9; }
+    .payments { padding:14px 34px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); color:rgba(255,255,255,.55); font-size:11px; }
+    .business-row {
+      display:grid;
+      grid-template-columns:1.15fr 1.35fr 1fr;
+      gap:24px;
+      padding:20px 34px;
+      border-bottom:1px solid var(--line);
+      background:var(--ink-2);
+    }
+    .business-row p, .brand-company p { margin:5px 0 0; color:rgba(255,255,255,.72); font-size:12px; line-height:1.55; }
+    .legal-bar { display:flex; flex-wrap:wrap; justify-content:space-between; gap:10px 22px; padding:16px 34px; color:rgba(255,255,255,.42); font-size:10px; }
+    .brand-company { margin-top:22px; padding-top:18px; border-top:1px solid var(--line); }
+    .single-line { padding:15px 34px; border-top:1px solid var(--line); color:rgba(255,255,255,.55); font-size:10px; line-height:1.6; }
+    .tradeoff { padding:15px 20px 18px; background:#faf7f1; color:#565a55; font-size:13px; line-height:1.6; }
+    @media (max-width: 780px) {
+      main { padding:28px 14px 44px; }
+      .footer-main { grid-template-columns:1fr 1fr; padding:24px 20px; }
+      .business-row { grid-template-columns:1fr; padding:18px 20px; }
+      .legal-bar, .single-line, .payments { padding-left:20px; padding-right:20px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>页脚公司信息放在哪里最合适？</h1>
+    <p class="intro">三个方案都将顾客可见品牌改为 <strong>GERANO PRIME</strong>，同时明确披露法定实体 <strong>GERANO VELTIS LLC</strong>。点击一个方案进行选择。</p>
+
+    <div class="options">
+      <article class="option" data-choice="a" onclick="toggleSelect(this)">
+        <div class="option-head">
+          <div>
+            <h2>A · 独立 Business Information 信息带</h2>
+            <p>在支付方式与版权栏之间增加一条清晰、克制的公司披露区域。</p>
+          </div>
+          <span class="badge">推荐</span>
+        </div>
+        <div class="footer">
+          <div class="footer-main">
+            <div><div class="wordmark">GERANO PRIME</div><p class="tagline">A focused selection of fishing storage, tools, waterproof gear, and compact electronics.</p></div>
+            <div><div class="label">Shop</div><div class="links">All gear<br>Line Storage<br>Tackle Bags</div></div>
+            <div><div class="label">Help</div><div class="links">Shipping policy<br>Returns & refunds<br>Contact us</div></div>
+            <div><div class="label">Company</div><div class="links">Our story<br>Privacy policy<br>Terms of service</div></div>
+          </div>
+          <div class="payments">PAYMENT OPTIONS · Available methods are confirmed during checkout.</div>
+          <div class="business-row">
+            <div><div class="label">Business information</div><p>GERANO VELTIS LLC<br>Doing business as GERANO PRIME</p></div>
+            <div><div class="label">Legal business address</div><p>102 S 200 E, Suite 136<br>Salt Lake City, UT 84111</p></div>
+            <div><div class="label">Customer support</div><p>support@geranoprime.com<br>+1 (332) 265-8883</p></div>
+          </div>
+          <div class="legal-bar"><span>© 2026 GERANO PRIME. All rights reserved.</span><span>Product names and marks belong to their respective owners.</span></div>
+        </div>
+        <div class="tradeoff"><strong>优点：</strong>信息完整、易扫描、手机端自然堆叠；不会挤压导航。<strong>代价：</strong>页脚高度略增。</div>
+      </article>
+
+      <article class="option" data-choice="b" onclick="toggleSelect(this)">
+        <div class="option-head">
+          <div>
+            <h2>B · 合并到品牌介绍栏</h2>
+            <p>把公司地址与联系方式放在左侧品牌文案下方。</p>
+          </div>
+        </div>
+        <div class="footer">
+          <div class="footer-main">
+            <div>
+              <div class="wordmark">GERANO PRIME</div>
+              <p class="tagline">A focused selection of fishing storage, tools, waterproof gear, and compact electronics.</p>
+              <div class="brand-company"><div class="label">Business information</div><p>GERANO VELTIS LLC · DBA GERANO PRIME<br>102 S 200 E, Suite 136<br>Salt Lake City, UT 84111<br>support@geranoprime.com · +1 (332) 265-8883</p></div>
+            </div>
+            <div><div class="label">Shop</div><div class="links">All gear<br>Line Storage<br>Tackle Bags</div></div>
+            <div><div class="label">Help</div><div class="links">Shipping policy<br>Returns & refunds<br>Contact us</div></div>
+            <div><div class="label">Legal</div><div class="links">Privacy policy<br>Terms of service<br>Accessibility</div></div>
+          </div>
+          <div class="legal-bar"><span>© 2026 GERANO PRIME. All rights reserved.</span><span>Product names and marks belong to their respective owners.</span></div>
+        </div>
+        <div class="tradeoff"><strong>优点：</strong>不增加额外横向区块。<strong>代价：</strong>左列明显变重，导航列视觉失衡，紧凑页脚尤其拥挤。</div>
+      </article>
+
+      <article class="option" data-choice="c" onclick="toggleSelect(this)">
+        <div class="option-head">
+          <div>
+            <h2>C · 最底部单行法律披露</h2>
+            <p>将全部公司信息压缩到最底部版权区域。</p>
+          </div>
+        </div>
+        <div class="footer">
+          <div class="footer-main">
+            <div><div class="wordmark">GERANO PRIME</div><p class="tagline">A focused selection of fishing storage, tools, waterproof gear, and compact electronics.</p></div>
+            <div><div class="label">Shop</div><div class="links">All gear<br>Line Storage<br>Tackle Bags</div></div>
+            <div><div class="label">Help</div><div class="links">Shipping policy<br>Returns & refunds<br>Contact us</div></div>
+            <div><div class="label">Legal</div><div class="links">Privacy policy<br>Terms of service<br>Accessibility</div></div>
+          </div>
+          <div class="single-line">© 2026 GERANO PRIME · GERANO VELTIS LLC d/b/a GERANO PRIME · 102 S 200 E, Suite 136, Salt Lake City, UT 84111 · support@geranoprime.com · +1 (332) 265-8883</div>
+        </div>
+        <div class="tradeoff"><strong>优点：</strong>占用空间最少。<strong>代价：</strong>字号更小、手机端阅读差、地址与联系方式不容易被找到。</div>
+      </article>
+    </div>
+  </main>
+</body>
+</html>
