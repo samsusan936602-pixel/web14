@@ -1,6 +1,24 @@
 # Driftline Image Sources
 
-All listed images are original generated assets with no external hotlinks.
+All images are stored locally with no runtime hotlinks. Sources and usage limits
+are recorded below.
+
+## `products/icecat/*.webp`
+
+- Source: Product media retrieved from the Open Icecat JSON product feed on 2026-07-18 and stored locally as WebP, as required by the Icecat integration manual.
+- Products: 139 exact catalog records from Leitz, Thule, Philips, Nilox, Area, Acer, Trust, Sandberg, mophie, Samsung, PLOOS, and NGS. Every record preserves its Icecat ID, manufacturer code, GTIN when supplied, original category, and source endpoint in `src/lib/data/real-products.generated.json`.
+- Rights note: These are brand-supplied syndicated product assets available to the Open Icecat account used for catalog research. They are not competitor-site captures. Reconfirm brand/reseller authorization and current distribution rights before launch or paid promotion.
+- Processing: Original JPEG assets were downloaded to a temporary working directory, orientation-normalized, converted to RGB WebP at quality 86, and saved in this repository. No runtime hotlinks or access tokens are present.
+- Consumer: Exact imported SKU cards and product-detail galleries only. General-purpose organizers are transparently merchandised for a fishing use case; their original category and limitations remain in the catalog data.
+
+## `products/dealer/nz-strike-indicator-tool-kit-*.webp`
+
+- Source: [New Zealand Strike Indicator dealer resources](https://www.strikeindicator.com/Articles.asp?ID=260), downloaded 2026-07-18 from the page's supplied 800px product-image archives.
+- Product: New Zealand Strike Indicator Tool Kit, product code `TOOL`, GTIN `852753004008`.
+- Permission note: The manufacturer states that the downloadable resources may be used when covering the company or its products and explicitly invites retailers to copy the supplied descriptions into shopping-cart product fields. The same page offers dealer ordering and pricing contact details.
+- Rights limit: Files remain The Strike Indicator Company LLC copyrighted material and must follow its limited trademark/copyright usage guidelines. Use them only to accurately promote this product; do not remove proprietary notices or reuse them as generic Driftline artwork. Confirm dealer status before launch.
+- Processing: Supplied front and back JPEG files were converted to RGB WebP at quality 88. No crop, retouching, third-party capture, runtime hotlink, or access token is present.
+- Consumer: Exact imported Tool Kit card and product-detail gallery only.
 
 ## `hero-desktop.webp`
 
