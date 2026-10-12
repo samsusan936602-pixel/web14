@@ -1,0 +1,272 @@
+- generic [active] [ref=e1]:
+  - generic [ref=e2]:
+    - generic [ref=e3]:
+      - generic [ref=e5]:
+        - generic [ref=e6]:
+          - generic [ref=e7]:
+            - list [ref=e9]:
+              - listitem [ref=e10]:
+                - link "Channel partners" [ref=e12] [cursor=pointer]:
+                  - /url: /en/menu/channelpartners
+              - listitem [ref=e13]:
+                - link "Brand partners" [ref=e15] [cursor=pointer]:
+                  - /url: /en/menu/manufacturers
+              - listitem [ref=e16]:
+                - link "Partners" [ref=e18] [cursor=pointer]:
+                  - /url: https://www.iceclog.com/category/partners/
+            - generic [ref=e20]:
+              - link [ref=e21] [cursor=pointer]:
+                - /url: https://icecat.de/de/prefere/de
+                - img "Germany" [ref=e22]
+              - link [ref=e23] [cursor=pointer]:
+                - /url: https://icecat.nl/nl/prefere/nl
+                - img "Netherlands" [ref=e24]
+              - link [ref=e25] [cursor=pointer]:
+                - /url: https://icecat.es/es/prefere/es
+                - img "Spain" [ref=e26]
+              - link [ref=e27] [cursor=pointer]:
+                - /url: https://icecat.co.uk/en/prefere/gb
+                - img "United Kingdom" [ref=e28]
+              - link [ref=e29] [cursor=pointer]:
+                - /url: https://icecat.us/us/prefere/us
+                - img "United States" [ref=e30]
+              - link [ref=e31] [cursor=pointer]:
+                - /url: https://pricecat.be/en/prefere/be
+                - img "Belgium" [ref=e32]
+              - link [ref=e33] [cursor=pointer]:
+                - /url: https://icecat.com.ua/uk/prefere/ua
+                - img "Ukraine" [ref=e34]
+              - link [ref=e35] [cursor=pointer]:
+                - /url: https://icecat.se/sv/prefere/se
+                - img "Sweden" [ref=e36]
+              - link [ref=e37] [cursor=pointer]:
+                - /url: https://icecat.at/de-at/prefere/at
+                - img "Austria" [ref=e38]
+              - link [ref=e39] [cursor=pointer]:
+                - /url: https://icecat.ch/de-ch/prefere/ch
+                - img "Switzerland" [ref=e40]
+              - link [ref=e41] [cursor=pointer]:
+                - /url: https://icecat.it/it/prefere/it
+                - img "Italy" [ref=e42]
+              - link "More" [ref=e43] [cursor=pointer]:
+                - /url: /en/menu/country
+            - generic [ref=e45]:
+              - generic [ref=e46]:
+                - link "Country:" [ref=e47] [cursor=pointer]:
+                  - /url: /en/menu/country
+                - img "International" [ref=e49]
+              - button "open language picker" [ref=e52] [cursor=pointer]:
+                - button "Language:" [ref=e53]
+                - text: English
+          - generic [ref=e61]:
+            - link "Home page" [ref=e63] [cursor=pointer]:
+              - /url: /en
+              - img "Icecat logo" [ref=e64]
+            - generic [ref=e65]:
+              - generic [ref=e66]:
+                - combobox "Search" [ref=e69]
+                - button "Icecat search" [ref=e72] [cursor=pointer]
+              - generic [ref=e75]:
+                - text: "Icecat: syndicator of product information via global"
+                - link "open catalog" [ref=e76] [cursor=pointer]:
+                  - /url: /en/menu/manufacturers
+                - text: with more than 29565390 data-sheets &
+                - link "29477 brands" [ref=e77] [cursor=pointer]:
+                  - /url: /en/brands
+                - link "– register (free)" [ref=e78] [cursor=pointer]:
+                  - /url: /en/registration
+        - generic [ref=e81]:
+          - complementary [ref=e82]:
+            - link "Unlock the power of Icecat PIM today! Streamline your product data management. START FREE TRIAL → Trial ends automatically" [ref=e83] [cursor=pointer]:
+              - /url: https://icecat.com/pim-free-trial-registration/
+              - generic [ref=e84]:
+                - paragraph [ref=e85]: Unlock the power of Icecat PIM today!
+                - paragraph [ref=e86]: Streamline your product data management.
+                - generic [ref=e87]: START FREE TRIAL →
+                - paragraph [ref=e88]: Trial ends automatically
+            - generic [ref=e89]:
+              - heading "Review product content by categories" [level=2] [ref=e92]
+              - generic [ref=e93]:
+                - link [ref=e94] [cursor=pointer]:
+                  - /url: /en/search/computers-peripherals
+                  - img "/static/images/computers-electronics.png" [ref=e95]
+                  - text: Computers & Peripherals
+                - link [ref=e96] [cursor=pointer]:
+                  - /url: /en/search/entertainment-hobby
+                  - img "/static/images/entertainment-Hobby.png" [ref=e97]
+                  - text: Entertainment & Hobby
+                - link [ref=e98] [cursor=pointer]:
+                  - /url: /en/search/telecom-navigation
+                  - img "/static/images/Telecom-Navigation.png" [ref=e99]
+                  - text: Telecom & Navigation
+                - link [ref=e100] [cursor=pointer]:
+                  - /url: /en/search/building-construction
+                  - img "/static/images/Building-Construction.png" [ref=e101]
+                  - text: Building & Construction
+                - link [ref=e102] [cursor=pointer]:
+                  - /url: /en/search/proconsumer-av-photo
+                  - img "/static/images/AV-photo.png" [ref=e103]
+                  - text: Pro/Consumer AV & Photo
+                - link [ref=e104] [cursor=pointer]:
+                  - /url: /en/search/fashion-lifestyle
+                  - img "/static/images/Fashion-Lifestyle.png" [ref=e105]
+                  - text: Fashion & Lifestyle
+                - link [ref=e106] [cursor=pointer]:
+                  - /url: /en/search/home
+                  - img "/static/images/home_new.png" [ref=e107]
+                  - text: Home
+                - link [ref=e108] [cursor=pointer]:
+                  - /url: /en/search/domestic-appliances
+                  - img "/static/images/HouseholdAppliances.png" [ref=e109]
+                  - text: Domestic Appliances
+                - link [ref=e110] [cursor=pointer]:
+                  - /url: /en/search/office
+                  - img "/static/images/Office_new.png" [ref=e111]
+                  - text: Office
+                - link [ref=e112] [cursor=pointer]:
+                  - /url: /en/search/lighting
+                  - img "/static/images/Lighting.png" [ref=e113]
+                  - text: Lighting
+                - link [ref=e114] [cursor=pointer]:
+                  - /url: /en/search/toys
+                  - img "/static/images/Toys_new.png" [ref=e115]
+                  - text: Toys
+                - link [ref=e116] [cursor=pointer]:
+                  - /url: /en/search/health-beauty-personal-care
+                  - img "/static/images/health-beauty.png" [ref=e117]
+                  - text: Health, Beauty & Personal Care
+                - link [ref=e118] [cursor=pointer]:
+                  - /url: /en/search/sports-recreation
+                  - img "/static/images/sports-recreation.png" [ref=e119]
+                  - text: Sports & Recreation
+                - link [ref=e120] [cursor=pointer]:
+                  - /url: /en/search/industrial-lab-equipment
+                  - img "/static/images/Industrial-Lab-Equipment.png" [ref=e121]
+                  - text: Industrial & Lab Equipment
+                - link [ref=e122] [cursor=pointer]:
+                  - /url: /en/search/vehicles
+                  - img "/static/images/Vehicles.png" [ref=e123]
+                  - text: Vehicles
+                - link [ref=e124] [cursor=pointer]:
+                  - /url: /en/search/baby-children
+                  - img "/static/images/baby-children.png" [ref=e125]
+                  - text: Baby & Children
+                - link [ref=e126] [cursor=pointer]:
+                  - /url: /en/search/defense-police-safety
+                  - img "/static/images/Defense-Police-Safety.png" [ref=e127]
+                  - text: Defense, Police & Safety
+                - link [ref=e128] [cursor=pointer]:
+                  - /url: /en/search/food-beverages-tobacco
+                  - img "/static/images/Food-Beverages-Tobacco.png" [ref=e129]
+                  - text: Food, Beverages & Tobacco
+                - link [ref=e130] [cursor=pointer]:
+                  - /url: /en/search/pet-care
+                  - img "/static/images/petscare.png" [ref=e131]
+                  - text: Pet Care
+                - link [ref=e132] [cursor=pointer]:
+                  - /url: /en/search/drugs-pharmaceutics
+                  - img "/static/images/Drugs-Pharmaceutics.png" [ref=e133]
+                  - text: Drugs & Pharmaceutics
+                - link [ref=e134] [cursor=pointer]:
+                  - /url: /en/search/medical-equipment
+                  - img "/static/images/Medical-Equipment.png" [ref=e135]
+                  - text: Medical Equipment
+                - link [ref=e136] [cursor=pointer]:
+                  - /url: /en/search/hospitality
+                  - img "/static/images/Hospitality.png" [ref=e137]
+                  - text: Hospitality
+                - link "Propose category Your category" [ref=e138] [cursor=pointer]:
+                  - /url: /en/menu/contacts
+                  - img "Propose category" [ref=e139]
+                  - generic [ref=e140]: Your category
+          - generic [ref=e142]:
+            - heading "New product data-sheets" [level=1] [ref=e144]
+            - list
+      - contentinfo [ref=e145]:
+        - generic [ref=e146]:
+          - generic [ref=e147]:
+            - generic [ref=e148]:
+              - link "Home page" [ref=e149] [cursor=pointer]:
+                - /url: /en
+                - img "Icecat logo" [ref=e150]
+              - paragraph [ref=e151]: Icecat NV offers an AI-powered global platform for the management and syndication of product content for Ecommerce.
+              - link "Contact us" [ref=e152] [cursor=pointer]:
+                - /url: /en/menu/contacts
+            - generic [ref=e153]:
+              - heading "Company" [level=3] [ref=e154]
+              - list [ref=e155]:
+                - listitem [ref=e156]:
+                  - link "About Us" [ref=e157] [cursor=pointer]:
+                    - /url: https://icecat.com/about-us/
+                - listitem [ref=e158]:
+                  - link "Sponsors" [ref=e159] [cursor=pointer]:
+                    - /url: /en/menu/partners
+                - listitem [ref=e160]:
+                  - link "Blog" [ref=e161] [cursor=pointer]:
+                    - /url: https://iceclog.com
+            - generic [ref=e162]:
+              - heading "Brand Partners" [level=3] [ref=e163]
+              - list [ref=e164]:
+                - listitem [ref=e165]:
+                  - link "Open Icecat" [ref=e166] [cursor=pointer]:
+                    - /url: /en/menu/manufacturers
+                - listitem [ref=e167]:
+                  - link "Icecat Studio" [ref=e168] [cursor=pointer]:
+                    - /url: https://icecat.com/rich-content-brands/
+                - listitem [ref=e169]:
+                  - link "Free Brand Cloud" [ref=e170] [cursor=pointer]:
+                    - /url: https://bo.icecat.biz/
+                - listitem [ref=e171]:
+                  - link "Pricing" [ref=e172] [cursor=pointer]:
+                    - /url: https://icecat.com/pricing-brands/
+            - generic [ref=e173]:
+              - heading "Channel Partners" [level=3] [ref=e174]
+              - list [ref=e175]:
+                - listitem [ref=e176]:
+                  - link "Open Icecat" [ref=e177] [cursor=pointer]:
+                    - /url: /en/menu/channelpartners
+                - listitem [ref=e178]:
+                  - link "Full Icecat" [ref=e179] [cursor=pointer]:
+                    - /url: /en/menu/channelmarketing
+                - listitem [ref=e180]:
+                  - link "Product Stories" [ref=e181] [cursor=pointer]:
+                    - /url: https://icecat.com/rich-content-users/
+                - listitem [ref=e182]:
+                  - link "Icecat Reviews" [ref=e183] [cursor=pointer]:
+                    - /url: https://icecat.com/reviews-content-users/
+                - listitem [ref=e184]:
+                  - link "Pricing" [ref=e185] [cursor=pointer]:
+                    - /url: https://icecat.com/pricing-content-users/
+            - generic [ref=e186]:
+              - generic [ref=e187]:
+                - heading "Popular Links" [level=3] [ref=e188]
+                - list [ref=e189]:
+                  - listitem [ref=e190]:
+                    - link "Brand Analytics" [ref=e191] [cursor=pointer]:
+                      - /url: /en/brands
+                  - listitem [ref=e192]:
+                    - link "Category Analytics" [ref=e193] [cursor=pointer]:
+                      - /url: /en/categories
+                  - listitem [ref=e194]:
+                    - link "User Manuals" [ref=e195] [cursor=pointer]:
+                      - /url: https://iceclog.com/manual-overview-for-brands-and-retailers/
+              - generic [ref=e197]:
+                - link "Share on LinkedIn" [ref=e198] [cursor=pointer]:
+                  - /url: https://www.linkedin.com/company/officialicecat/
+                - link "Share on YouTube" [ref=e202] [cursor=pointer]:
+                  - /url: https://www.youtube.com/channel/UCRUJeX0Gxdn4gRmeQeaC2Bg
+          - generic [ref=e206]:
+            - generic [ref=e207]: © 2026 Icecat N.V. All rights reserved.
+            - generic [ref=e208]:
+              - link "Privacy policy" [ref=e209] [cursor=pointer]:
+                - /url: /en/menu/privacy
+              - link "Terms of Use" [ref=e210] [cursor=pointer]:
+                - /url: /en/menu/disclaimer
+              - link "Fair Use Policy" [ref=e211] [cursor=pointer]:
+                - /url: https://iceclog.com/open-icecat-fair-use-policy/
+    - generic [ref=e213]:
+      - generic [ref=e214]: We use cookies to ensure that we give you the best experience on our website. If you continue to use this site we will assume that you are happy with it.
+      - generic [ref=e215]:
+        - button "Ok" [ref=e216] [cursor=pointer]
+        - button "READ MORE" [ref=e217] [cursor=pointer]
+  - alert [ref=e218]

@@ -1,0 +1,171 @@
+- generic [active] [ref=f4e1]:
+  - link "Skip to main content" [ref=f4e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f4e3]:
+    - navigation "Primary navigation" [ref=f4e4]:
+      - link "Driftline home" [ref=f4e5] [cursor=pointer]:
+        - /url: /
+        - text: DRIFTLINE
+      - generic [ref=f4e6]:
+        - link "Search" [ref=f4e7] [cursor=pointer]:
+          - /url: /shop/
+        - button "Cart, 0 items" [ref=f4e11] [cursor=pointer]
+        - button "Open menu" [ref=f4e15] [cursor=pointer]
+  - main [ref=f4e18]:
+    - main [ref=f4e19]:
+      - generic [ref=f4e20]:
+        - navigation "Breadcrumb" [ref=f4e21]:
+          - list [ref=f4e22]:
+            - listitem [ref=f4e23]:
+              - link "Home" [ref=f4e24] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f4e25]: /
+            - listitem [ref=f4e26]:
+              - link "Shop" [ref=f4e27] [cursor=pointer]:
+                - /url: /shop/?category=line-storage
+            - listitem [ref=f4e28]: /
+            - listitem [ref=f4e29]: Line Wraps Pro
+        - generic [ref=f4e30]:
+          - img "Line Wraps Pro in Moss, view 1" [ref=f4e32]
+          - region [ref=f4e33]:
+            - paragraph [ref=f4e34]: Field system / line storage
+            - heading "Line Wraps Pro" [level=1] [ref=f4e35]
+            - generic [ref=f4e36]:
+              - generic [ref=f4e37]: "4.8"
+              - generic [ref=f4e40]: 212 field reviews
+              - generic [ref=f4e41]: ·
+              - generic [ref=f4e42]: SKU DL-LIN-02-M
+            - paragraph [ref=f4e43]: $38.00
+            - paragraph [ref=f4e44]: Magnetic-closure wraps hold up to 8 spools tangle-free.
+            - group "Color Moss" [ref=f4e45]:
+              - generic [ref=f4e47]:
+                - button "Ink" [ref=f4e48] [cursor=pointer]
+                - button "Moss" [pressed] [ref=f4e50] [cursor=pointer]
+            - generic [ref=f4e52]:
+              - group "Quantity" [ref=f4e53]:
+                - button "Decrease quantity" [disabled] [ref=f4e54]
+                - generic [ref=f4e56]:
+                  - generic [ref=f4e57]: "Quantity:"
+                  - text: "1"
+                - button "Increase quantity" [ref=f4e58] [cursor=pointer]
+              - button "Add to cart" [ref=f4e60] [cursor=pointer]
+            - list [ref=f4e61]:
+              - listitem [ref=f4e62]:
+                - generic [ref=f4e67]: In stock. Free shipping over $75.
+              - listitem [ref=f4e68]:
+                - generic [ref=f4e72]: Lifetime repair support.
+              - listitem [ref=f4e73]:
+                - generic [ref=f4e77]: 30-day field returns.
+          - generic "Product gallery" [ref=f4e78]:
+            - button "Show product view 1" [pressed] [ref=f4e79] [cursor=pointer]
+            - button "Show product view 2" [ref=f4e80] [cursor=pointer]
+            - button "Show product view 3" [ref=f4e81] [cursor=pointer]
+      - generic [ref=f4e82]:
+        - generic [ref=f4e83]:
+          - paragraph [ref=f4e84]: Field notes
+          - heading "Made for the miles before first light." [level=2] [ref=f4e85]
+          - paragraph [ref=f4e86]: Magnetic-closure wraps hold up to 8 spools tangle-free. Every detail is selected to keep the system dependable, packable, and ready for repeated use on the water.
+        - generic [ref=f4e87]:
+          - heading "Specifications" [level=2] [ref=f4e88]
+          - generic [ref=f4e89]:
+            - generic [ref=f4e90]:
+              - term [ref=f4e91]: Material
+              - definition [ref=f4e92]: Anodized aluminum
+            - generic [ref=f4e93]:
+              - term [ref=f4e94]: Capacity
+              - definition [ref=f4e95]: 8 spools
+            - generic [ref=f4e96]:
+              - term [ref=f4e97]: Weight
+              - definition [ref=f4e98]: 180g
+            - generic [ref=f4e99]:
+              - term [ref=f4e100]: Color
+              - definition [ref=f4e101]: Moss
+      - generic [ref=f4e102]:
+        - generic [ref=f4e103]:
+          - paragraph [ref=f4e104]: Complete the system
+          - heading "Built to travel together." [level=2] [ref=f4e105]
+        - article [ref=f4e107]:
+          - link "Spool Wallet in Ink" [ref=f4e108] [cursor=pointer]:
+            - /url: /product/spool-wallet-ink/
+            - img "Spool Wallet in Ink" [ref=f4e109]
+          - generic [ref=f4e110]:
+            - generic [ref=f4e111]:
+              - generic [ref=f4e112]:
+                - link "Spool Wallet" [ref=f4e113] [cursor=pointer]:
+                  - /url: /product/spool-wallet-ink/
+                - paragraph [ref=f4e114]: Ink
+              - button "Quick add Spool Wallet in Ink to cart" [ref=f4e115] [cursor=pointer]
+            - generic [ref=f4e120]:
+              - paragraph [ref=f4e121]: $29.00
+              - paragraph [ref=f4e122]:
+                - generic [ref=f4e125]: "4.6"
+                - generic [ref=f4e126]: out of 5 stars
+            - group "Colors for Spool Wallet" [ref=f4e127]:
+              - button "Select Ink" [pressed] [ref=f4e128] [cursor=pointer]:
+                - generic [ref=f4e130]: Ink
+                - generic [ref=f4e131]: ", selected"
+              - button "Select Moss" [ref=f4e132] [cursor=pointer]:
+                - generic [ref=f4e134]: Moss
+  - contentinfo [ref=f4e135]:
+    - group "Why shop Driftline" [ref=f4e137]:
+      - generic [ref=f4e141]:
+        - paragraph [ref=f4e142]: Built in Colorado
+        - paragraph [ref=f4e143]: Designed and tested on our home waters.
+      - generic [ref=f4e148]:
+        - paragraph [ref=f4e149]: Lifetime repair
+        - paragraph [ref=f4e150]: We stand behind every piece.
+      - generic [ref=f4e155]:
+        - paragraph [ref=f4e156]: Premium materials
+        - paragraph [ref=f4e157]: Rugged, refined, and built to last.
+      - generic [ref=f4e164]:
+        - paragraph [ref=f4e165]: Free shipping
+        - paragraph [ref=f4e166]: On orders over $75 within the U.S.
+    - generic [ref=f4e167]:
+      - generic [ref=f4e168]:
+        - generic [ref=f4e169]:
+          - link "Driftline home" [ref=f4e170] [cursor=pointer]:
+            - /url: /
+            - text: DRIFTLINE
+          - paragraph [ref=f4e171]: Considered fishing gear for a life shaped by moving water.
+        - generic [ref=f4e172]:
+          - heading "Shop" [level=2] [ref=f4e173]
+          - list [ref=f4e174]:
+            - listitem [ref=f4e175]:
+              - link "All gear" [ref=f4e176] [cursor=pointer]:
+                - /url: /shop/
+            - listitem [ref=f4e177]:
+              - link "Line storage" [ref=f4e178] [cursor=pointer]:
+                - /url: /shop/?cat=line-storage
+            - listitem [ref=f4e179]:
+              - link "Tackle bags" [ref=f4e180] [cursor=pointer]:
+                - /url: /shop/?cat=tackle-bags
+            - listitem [ref=f4e181]:
+              - link "Waterproof gear" [ref=f4e182] [cursor=pointer]:
+                - /url: /shop/?cat=waterproof
+        - generic [ref=f4e183]:
+          - heading "Company" [level=2] [ref=f4e184]
+          - list [ref=f4e185]:
+            - listitem [ref=f4e186]:
+              - link "Our story" [ref=f4e187] [cursor=pointer]:
+                - /url: /about/
+            - listitem [ref=f4e188]:
+              - link "Account" [ref=f4e189] [cursor=pointer]:
+                - /url: /account/
+            - listitem [ref=f4e190]:
+              - link "Cart" [ref=f4e191] [cursor=pointer]:
+                - /url: /cart/
+        - generic [ref=f4e192]:
+          - heading "Legal" [level=2] [ref=f4e193]
+          - list [ref=f4e194]:
+            - listitem [ref=f4e195]:
+              - link "Privacy policy" [ref=f4e196] [cursor=pointer]:
+                - /url: /privacy/
+            - listitem [ref=f4e197]:
+              - link "Refund policy" [ref=f4e198] [cursor=pointer]:
+                - /url: /refund/
+            - listitem [ref=f4e199]:
+              - link "Terms of service" [ref=f4e200] [cursor=pointer]:
+                - /url: /terms/
+      - generic [ref=f4e201]:
+        - paragraph [ref=f4e202]: © 2026 Driftline. Built for the water.
+        - paragraph [ref=f4e203]: Designed and tested in Colorado.

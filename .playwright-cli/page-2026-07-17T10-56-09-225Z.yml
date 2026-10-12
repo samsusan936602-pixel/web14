@@ -1,0 +1,139 @@
+- generic [active] [ref=f2e1]:
+  - link "Skip to main content" [ref=f2e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f2e3]:
+    - navigation "Primary navigation" [ref=f2e4]:
+      - link "Driftline home" [ref=f2e5] [cursor=pointer]:
+        - /url: /
+        - text: DRIFTLINE
+      - generic [ref=f2e6]:
+        - link "Shop" [ref=f2e7] [cursor=pointer]:
+          - /url: /shop/
+        - link "Collections" [ref=f2e8] [cursor=pointer]:
+          - /url: /shop/
+        - link "Journal" [ref=f2e9] [cursor=pointer]:
+          - /url: /about/
+        - link "Our Story" [ref=f2e10] [cursor=pointer]:
+          - /url: /about/
+      - generic [ref=f2e11]:
+        - link "Search" [ref=f2e12] [cursor=pointer]:
+          - /url: /shop/
+        - link "Login" [ref=f2e16] [cursor=pointer]:
+          - /url: /account/
+        - button "Cart, 0 items" [ref=f2e20] [cursor=pointer]
+  - main [ref=f2e25]:
+    - main [ref=f2e26]:
+      - generic [ref=f2e27]:
+        - generic [ref=f2e28]:
+          - paragraph [ref=f2e29]: Field catalog
+          - generic [ref=f2e31]:
+            - heading "Shop all gear" [level=1] [ref=f2e32]
+            - paragraph [ref=f2e33]: Purpose-built storage and tools for ordered days on the water.
+        - generic [ref=f2e34]:
+          - generic [ref=f2e35]:
+            - generic [ref=f2e36]: Search gear
+            - searchbox "Search gear" [ref=f2e37]: fly
+          - generic [ref=f2e39]:
+            - generic [ref=f2e40]: Sort
+            - combobox "Sort products" [ref=f2e41]:
+              - option "Featured" [selected]
+              - 'option "Price: Low to High"'
+              - 'option "Price: High to Low"'
+              - option "Top Rated"
+        - region "Active filters" [ref=f2e42]:
+          - paragraph [ref=f2e43]: 1 active filter
+          - button "Remove search fly" [ref=f2e44] [cursor=pointer]: “fly”
+          - button "Clear all filters" [ref=f2e48] [cursor=pointer]: Clear all
+        - generic [ref=f2e49]:
+          - complementary "Catalog filters" [ref=f2e50]:
+            - generic [ref=f2e51]:
+              - group "Category" [ref=f2e52]:
+                - generic [ref=f2e54]:
+                  - button "All gear" [pressed] [ref=f2e55] [cursor=pointer]
+                  - button "Line Storage" [ref=f2e56] [cursor=pointer]
+                  - button "Hook Boxes" [ref=f2e57] [cursor=pointer]
+                  - button "Lure Storage" [ref=f2e58] [cursor=pointer]
+                  - button "Tools" [ref=f2e59] [cursor=pointer]
+                  - button "Tackle Bags" [ref=f2e60] [cursor=pointer]
+                  - button "Waterproof Gear" [ref=f2e61] [cursor=pointer]
+                  - button "Electronics" [ref=f2e62] [cursor=pointer]
+              - group "Attributes" [ref=f2e63]:
+                - generic [ref=f2e65]:
+                  - button "Filter by waterproof" [ref=f2e66] [cursor=pointer]: waterproof
+                  - button "Filter by storage" [ref=f2e67] [cursor=pointer]: storage
+                  - button "Filter by tools" [ref=f2e68] [cursor=pointer]: tools
+                  - button "Filter by lures" [ref=f2e69] [cursor=pointer]: lures
+                  - button "Filter by hooks" [ref=f2e70] [cursor=pointer]: hooks
+                  - button "Filter by bag" [ref=f2e71] [cursor=pointer]: bag
+                  - button "Filter by electronics" [ref=f2e72] [cursor=pointer]: electronics
+              - generic [ref=f2e73]:
+                - generic [ref=f2e74]:
+                  - text: Price
+                  - generic [ref=f2e75]: Up to $160.00
+                - slider "Maximum price" [ref=f2e76]: "160"
+          - region "Catalog results" [ref=f2e77]:
+            - status "Loading gear" [ref=f2e78]
+  - contentinfo [ref=f2e126]:
+    - group "Why shop Driftline" [ref=f2e128]:
+      - generic [ref=f2e132]:
+        - paragraph [ref=f2e133]: Built in Colorado
+        - paragraph [ref=f2e134]: Designed and tested on our home waters.
+      - generic [ref=f2e139]:
+        - paragraph [ref=f2e140]: Lifetime repair
+        - paragraph [ref=f2e141]: We stand behind every piece.
+      - generic [ref=f2e146]:
+        - paragraph [ref=f2e147]: Premium materials
+        - paragraph [ref=f2e148]: Rugged, refined, and built to last.
+      - generic [ref=f2e155]:
+        - paragraph [ref=f2e156]: Free shipping
+        - paragraph [ref=f2e157]: On orders over $75 within the U.S.
+    - generic [ref=f2e158]:
+      - generic [ref=f2e159]:
+        - generic [ref=f2e160]:
+          - link "Driftline home" [ref=f2e161] [cursor=pointer]:
+            - /url: /
+            - text: DRIFTLINE
+          - paragraph [ref=f2e162]: Considered fishing gear for a life shaped by moving water.
+        - generic [ref=f2e163]:
+          - heading "Shop" [level=2] [ref=f2e164]
+          - list [ref=f2e165]:
+            - listitem [ref=f2e166]:
+              - link "All gear" [ref=f2e167] [cursor=pointer]:
+                - /url: /shop/
+            - listitem [ref=f2e168]:
+              - link "Line storage" [ref=f2e169] [cursor=pointer]:
+                - /url: /shop/?cat=line-storage
+            - listitem [ref=f2e170]:
+              - link "Tackle bags" [ref=f2e171] [cursor=pointer]:
+                - /url: /shop/?cat=tackle-bags
+            - listitem [ref=f2e172]:
+              - link "Waterproof gear" [ref=f2e173] [cursor=pointer]:
+                - /url: /shop/?cat=waterproof
+        - generic [ref=f2e174]:
+          - heading "Company" [level=2] [ref=f2e175]
+          - list [ref=f2e176]:
+            - listitem [ref=f2e177]:
+              - link "Our story" [ref=f2e178] [cursor=pointer]:
+                - /url: /about/
+            - listitem [ref=f2e179]:
+              - link "Account" [ref=f2e180] [cursor=pointer]:
+                - /url: /account/
+            - listitem [ref=f2e181]:
+              - link "Cart" [ref=f2e182] [cursor=pointer]:
+                - /url: /cart/
+        - generic [ref=f2e183]:
+          - heading "Legal" [level=2] [ref=f2e184]
+          - list [ref=f2e185]:
+            - listitem [ref=f2e186]:
+              - link "Privacy policy" [ref=f2e187] [cursor=pointer]:
+                - /url: /privacy/
+            - listitem [ref=f2e188]:
+              - link "Refund policy" [ref=f2e189] [cursor=pointer]:
+                - /url: /refund/
+            - listitem [ref=f2e190]:
+              - link "Terms of service" [ref=f2e191] [cursor=pointer]:
+                - /url: /terms/
+      - generic [ref=f2e192]:
+        - paragraph [ref=f2e193]: © 2026 Driftline. Built for the water.
+        - paragraph [ref=f2e194]: Designed and tested in Colorado.
+  - alert [ref=f2e195]

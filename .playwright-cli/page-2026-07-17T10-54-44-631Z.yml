@@ -1,0 +1,712 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - navigation "Primary navigation" [ref=e4]:
+      - link "Driftline home" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - text: DRIFTLINE
+      - generic [ref=e6]:
+        - link "Shop" [ref=e7] [cursor=pointer]:
+          - /url: /shop/
+        - link "Collections" [ref=e8] [cursor=pointer]:
+          - /url: /shop/
+        - link "Journal" [ref=e9] [cursor=pointer]:
+          - /url: /about/
+        - link "Our Story" [ref=e10] [cursor=pointer]:
+          - /url: /about/
+      - generic [ref=e11]:
+        - link "Search" [ref=e12] [cursor=pointer]:
+          - /url: /shop/
+        - link "Login" [ref=e16] [cursor=pointer]:
+          - /url: /account/
+        - button "Cart, 0 items" [ref=e20] [cursor=pointer]
+  - main [ref=e25]:
+    - main [ref=e26]:
+      - generic [ref=e27]:
+        - generic [ref=e28]:
+          - paragraph [ref=e29]: Field catalog
+          - generic [ref=e30]:
+            - generic [ref=e31]:
+              - heading "Shop all gear" [level=1] [ref=e32]
+              - paragraph [ref=e33]: Purpose-built storage and tools for ordered days on the water.
+            - paragraph [ref=e34]:
+              - generic [ref=e35]: 26 gear systems
+              - generic [ref=e36]: ·
+              - generic [ref=e37]: 52 variants
+        - generic [ref=e38]:
+          - generic [ref=e39]:
+            - generic [ref=e40]: Search gear
+            - searchbox "Search gear" [ref=e41]
+          - generic [ref=e43]:
+            - generic [ref=e44]: Sort
+            - combobox "Sort products" [ref=e45]:
+              - option "Featured" [selected]
+              - 'option "Price: Low to High"'
+              - 'option "Price: High to Low"'
+              - option "Top Rated"
+        - generic [ref=e46]:
+          - complementary "Catalog filters" [ref=e47]:
+            - generic [ref=e48]:
+              - group "Category" [ref=e49]:
+                - generic [ref=e51]:
+                  - button "All gear" [pressed] [ref=e52] [cursor=pointer]
+                  - button "Line Storage" [ref=e53] [cursor=pointer]
+                  - button "Hook Boxes" [ref=e54] [cursor=pointer]
+                  - button "Lure Storage" [ref=e55] [cursor=pointer]
+                  - button "Tools" [ref=e56] [cursor=pointer]
+                  - button "Tackle Bags" [ref=e57] [cursor=pointer]
+                  - button "Waterproof Gear" [ref=e58] [cursor=pointer]
+                  - button "Electronics" [ref=e59] [cursor=pointer]
+              - group "Attributes" [ref=e60]:
+                - generic [ref=e62]:
+                  - button "Filter by waterproof" [ref=e63] [cursor=pointer]: waterproof
+                  - button "Filter by storage" [ref=e64] [cursor=pointer]: storage
+                  - button "Filter by tools" [ref=e65] [cursor=pointer]: tools
+                  - button "Filter by lures" [ref=e66] [cursor=pointer]: lures
+                  - button "Filter by hooks" [ref=e67] [cursor=pointer]: hooks
+                  - button "Filter by bag" [ref=e68] [cursor=pointer]: bag
+                  - button "Filter by electronics" [ref=e69] [cursor=pointer]: electronics
+              - generic [ref=e70]:
+                - generic [ref=e71]:
+                  - text: Price
+                  - generic [ref=e72]: Up to $160.00
+                - slider "Maximum price" [ref=e73]: "160"
+          - region "Catalog results" [ref=e74]:
+            - generic [ref=e75]:
+              - article [ref=e76]:
+                - link "Line Wraps Pro in Ink" [ref=e77] [cursor=pointer]:
+                  - /url: /product/line-wraps-pro-ink/
+                  - img "Line Wraps Pro in Ink" [ref=e78]
+                - generic [ref=e79]:
+                  - generic [ref=e80]:
+                    - generic [ref=e81]:
+                      - link "Line Wraps Pro" [ref=e82] [cursor=pointer]:
+                        - /url: /product/line-wraps-pro-ink/
+                      - paragraph [ref=e83]: Ink
+                    - button "Quick add Line Wraps Pro in Ink to cart" [ref=e84] [cursor=pointer]
+                  - generic [ref=e89]:
+                    - paragraph [ref=e90]: $38.00
+                    - paragraph [ref=e91]:
+                      - generic [ref=e94]: "4.8"
+                      - generic [ref=e95]: out of 5 stars
+                  - group "Colors for Line Wraps Pro" [ref=e96]:
+                    - button "Select Ink" [pressed] [ref=e97] [cursor=pointer]:
+                      - generic [ref=e99]: Ink
+                      - generic [ref=e100]: ", selected"
+                    - button "Select Moss" [ref=e101] [cursor=pointer]:
+                      - generic [ref=e103]: Moss
+              - article [ref=e104]:
+                - link "Spool Wallet in Ink" [ref=e105] [cursor=pointer]:
+                  - /url: /product/spool-wallet-ink/
+                  - img "Spool Wallet in Ink" [ref=e106]
+                - generic [ref=e107]:
+                  - generic [ref=e108]:
+                    - generic [ref=e109]:
+                      - link "Spool Wallet" [ref=e110] [cursor=pointer]:
+                        - /url: /product/spool-wallet-ink/
+                      - paragraph [ref=e111]: Ink
+                    - button "Quick add Spool Wallet in Ink to cart" [ref=e112] [cursor=pointer]
+                  - generic [ref=e117]:
+                    - paragraph [ref=e118]: $29.00
+                    - paragraph [ref=e119]:
+                      - generic [ref=e122]: "4.6"
+                      - generic [ref=e123]: out of 5 stars
+                  - group "Colors for Spool Wallet" [ref=e124]:
+                    - button "Select Ink" [pressed] [ref=e125] [cursor=pointer]:
+                      - generic [ref=e127]: Ink
+                      - generic [ref=e128]: ", selected"
+                    - button "Select Moss" [ref=e129] [cursor=pointer]:
+                      - generic [ref=e131]: Moss
+              - article [ref=e132]:
+                - link "Braid Wraps in Ink" [ref=e133] [cursor=pointer]:
+                  - /url: /product/braid-wraps-ink/
+                  - img "Braid Wraps in Ink" [ref=e134]
+                - generic [ref=e135]:
+                  - generic [ref=e136]:
+                    - generic [ref=e137]:
+                      - link "Braid Wraps" [ref=e138] [cursor=pointer]:
+                        - /url: /product/braid-wraps-ink/
+                      - paragraph [ref=e139]: Ink
+                    - button "Quick add Braid Wraps in Ink to cart" [ref=e140] [cursor=pointer]
+                  - generic [ref=e145]:
+                    - paragraph [ref=e146]: $32.00
+                    - paragraph [ref=e147]:
+                      - generic [ref=e150]: "4.5"
+                      - generic [ref=e151]: out of 5 stars
+                  - group "Colors for Braid Wraps" [ref=e152]:
+                    - button "Select Ink" [pressed] [ref=e153] [cursor=pointer]:
+                      - generic [ref=e155]: Ink
+                      - generic [ref=e156]: ", selected"
+                    - button "Select Amber" [ref=e157] [cursor=pointer]:
+                      - generic [ref=e159]: Amber
+              - article [ref=e160]:
+                - link "Line Spool Box in Ink" [ref=e161] [cursor=pointer]:
+                  - /url: /product/line-spool-box-ink/
+                  - img "Line Spool Box in Ink" [ref=e162]
+                - generic [ref=e163]:
+                  - generic [ref=e164]:
+                    - generic [ref=e165]:
+                      - link "Line Spool Box" [ref=e166] [cursor=pointer]:
+                        - /url: /product/line-spool-box-ink/
+                      - paragraph [ref=e167]: Ink
+                    - button "Quick add Line Spool Box in Ink to cart" [ref=e168] [cursor=pointer]
+                  - generic [ref=e173]:
+                    - paragraph [ref=e174]: $45.00
+                    - paragraph [ref=e175]:
+                      - generic [ref=e178]: "4.7"
+                      - generic [ref=e179]: out of 5 stars
+                  - group "Colors for Line Spool Box" [ref=e180]:
+                    - button "Select Ink" [pressed] [ref=e181] [cursor=pointer]:
+                      - generic [ref=e183]: Ink
+                      - generic [ref=e184]: ", selected"
+                    - button "Select Moss" [ref=e185] [cursor=pointer]:
+                      - generic [ref=e187]: Moss
+              - article [ref=e188]:
+                - link "Hook Organizer in Ink" [ref=e189] [cursor=pointer]:
+                  - /url: /product/hook-organizer-ink/
+                  - img "Hook Organizer in Ink" [ref=e190]
+                - generic [ref=e191]:
+                  - generic [ref=e192]:
+                    - generic [ref=e193]:
+                      - link "Hook Organizer" [ref=e194] [cursor=pointer]:
+                        - /url: /product/hook-organizer-ink/
+                      - paragraph [ref=e195]: Ink
+                    - button "Quick add Hook Organizer in Ink to cart" [ref=e196] [cursor=pointer]
+                  - generic [ref=e201]:
+                    - paragraph [ref=e202]: $24.00
+                    - paragraph [ref=e203]:
+                      - generic [ref=e206]: "4.6"
+                      - generic [ref=e207]: out of 5 stars
+                  - group "Colors for Hook Organizer" [ref=e208]:
+                    - button "Select Ink" [pressed] [ref=e209] [cursor=pointer]:
+                      - generic [ref=e211]: Ink
+                      - generic [ref=e212]: ", selected"
+                    - button "Select Moss" [ref=e213] [cursor=pointer]:
+                      - generic [ref=e215]: Moss
+              - article [ref=e216]:
+                - link "Fly Box Classic in Ink" [ref=e217] [cursor=pointer]:
+                  - /url: /product/fly-box-classic-ink/
+                  - img "Fly Box Classic in Ink" [ref=e218]
+                - generic [ref=e219]:
+                  - generic [ref=e220]:
+                    - generic [ref=e221]:
+                      - link "Fly Box Classic" [ref=e222] [cursor=pointer]:
+                        - /url: /product/fly-box-classic-ink/
+                      - paragraph [ref=e223]: Ink
+                    - button "Quick add Fly Box Classic in Ink to cart" [ref=e224] [cursor=pointer]
+                  - generic [ref=e229]:
+                    - paragraph [ref=e230]: $34.00
+                    - paragraph [ref=e231]:
+                      - generic [ref=e234]: "4.9"
+                      - generic [ref=e235]: out of 5 stars
+                  - group "Colors for Fly Box Classic" [ref=e236]:
+                    - button "Select Ink" [pressed] [ref=e237] [cursor=pointer]:
+                      - generic [ref=e239]: Ink
+                      - generic [ref=e240]: ", selected"
+                    - button "Select Moss" [ref=e241] [cursor=pointer]:
+                      - generic [ref=e243]: Moss
+              - article [ref=e244]:
+                - link "Hook Case 24 in Ink" [ref=e245] [cursor=pointer]:
+                  - /url: /product/hook-case-24-ink/
+                  - img "Hook Case 24 in Ink" [ref=e246]
+                - generic [ref=e247]:
+                  - generic [ref=e248]:
+                    - generic [ref=e249]:
+                      - link "Hook Case 24" [ref=e250] [cursor=pointer]:
+                        - /url: /product/hook-case-24-ink/
+                      - paragraph [ref=e251]: Ink
+                    - button "Quick add Hook Case 24 in Ink to cart" [ref=e252] [cursor=pointer]
+                  - generic [ref=e257]:
+                    - paragraph [ref=e258]: $19.00
+                    - paragraph [ref=e259]:
+                      - generic [ref=e262]: "4.4"
+                      - generic [ref=e263]: out of 5 stars
+                  - group "Colors for Hook Case 24" [ref=e264]:
+                    - button "Select Ink" [pressed] [ref=e265] [cursor=pointer]:
+                      - generic [ref=e267]: Ink
+                      - generic [ref=e268]: ", selected"
+                    - button "Select Moss" [ref=e269] [cursor=pointer]:
+                      - generic [ref=e271]: Moss
+              - article [ref=e272]:
+                - link "Micro Hook Tin in Ink" [ref=e273] [cursor=pointer]:
+                  - /url: /product/micro-hook-tin-ink/
+                  - img "Micro Hook Tin in Ink" [ref=e274]
+                - generic [ref=e275]:
+                  - generic [ref=e276]:
+                    - generic [ref=e277]:
+                      - link "Micro Hook Tin" [ref=e278] [cursor=pointer]:
+                        - /url: /product/micro-hook-tin-ink/
+                      - paragraph [ref=e279]: Ink
+                    - button "Quick add Micro Hook Tin in Ink to cart" [ref=e280] [cursor=pointer]
+                  - generic [ref=e285]:
+                    - paragraph [ref=e286]: $15.00
+                    - paragraph [ref=e287]:
+                      - generic [ref=e290]: "4.3"
+                      - generic [ref=e291]: out of 5 stars
+                  - group "Colors for Micro Hook Tin" [ref=e292]:
+                    - button "Select Ink" [pressed] [ref=e293] [cursor=pointer]:
+                      - generic [ref=e295]: Ink
+                      - generic [ref=e296]: ", selected"
+                    - button "Select Amber" [ref=e297] [cursor=pointer]:
+                      - generic [ref=e299]: Amber
+              - article [ref=e300]:
+                - link "Lure Case 36 in Ink" [ref=e301] [cursor=pointer]:
+                  - /url: /product/lure-case-36-ink/
+                  - img "Lure Case 36 in Ink" [ref=e302]
+                - generic [ref=e303]:
+                  - generic [ref=e304]:
+                    - generic [ref=e305]:
+                      - link "Lure Case 36" [ref=e306] [cursor=pointer]:
+                        - /url: /product/lure-case-36-ink/
+                      - paragraph [ref=e307]: Ink
+                    - button "Quick add Lure Case 36 in Ink to cart" [ref=e308] [cursor=pointer]
+                  - generic [ref=e313]:
+                    - paragraph [ref=e314]: $42.00
+                    - paragraph [ref=e315]:
+                      - generic [ref=e318]: "4.7"
+                      - generic [ref=e319]: out of 5 stars
+                  - group "Colors for Lure Case 36" [ref=e320]:
+                    - button "Select Ink" [pressed] [ref=e321] [cursor=pointer]:
+                      - generic [ref=e323]: Ink
+                      - generic [ref=e324]: ", selected"
+                    - button "Select Moss" [ref=e325] [cursor=pointer]:
+                      - generic [ref=e327]: Moss
+              - article [ref=e328]:
+                - link "Lure Wrap in Ink" [ref=e329] [cursor=pointer]:
+                  - /url: /product/lure-wrap-ink/
+                  - img "Lure Wrap in Ink" [ref=e330]
+                - generic [ref=e331]:
+                  - generic [ref=e332]:
+                    - generic [ref=e333]:
+                      - link "Lure Wrap" [ref=e334] [cursor=pointer]:
+                        - /url: /product/lure-wrap-ink/
+                      - paragraph [ref=e335]: Ink
+                    - button "Quick add Lure Wrap in Ink to cart" [ref=e336] [cursor=pointer]
+                  - generic [ref=e341]:
+                    - paragraph [ref=e342]: $26.00
+                    - paragraph [ref=e343]:
+                      - generic [ref=e346]: "4.5"
+                      - generic [ref=e347]: out of 5 stars
+                  - group "Colors for Lure Wrap" [ref=e348]:
+                    - button "Select Ink" [pressed] [ref=e349] [cursor=pointer]:
+                      - generic [ref=e351]: Ink
+                      - generic [ref=e352]: ", selected"
+                    - button "Select Moss" [ref=e353] [cursor=pointer]:
+                      - generic [ref=e355]: Moss
+              - article [ref=e356]:
+                - link "Tackle Tray in Ink" [ref=e357] [cursor=pointer]:
+                  - /url: /product/tackle-tray-ink/
+                  - img "Tackle Tray in Ink" [ref=e358]
+                - generic [ref=e359]:
+                  - generic [ref=e360]:
+                    - generic [ref=e361]:
+                      - link "Tackle Tray" [ref=e362] [cursor=pointer]:
+                        - /url: /product/tackle-tray-ink/
+                      - paragraph [ref=e363]: Ink
+                    - button "Quick add Tackle Tray in Ink to cart" [ref=e364] [cursor=pointer]
+                  - generic [ref=e369]:
+                    - paragraph [ref=e370]: $22.00
+                    - paragraph [ref=e371]:
+                      - generic [ref=e374]: "4.4"
+                      - generic [ref=e375]: out of 5 stars
+                  - group "Colors for Tackle Tray" [ref=e376]:
+                    - button "Select Ink" [pressed] [ref=e377] [cursor=pointer]:
+                      - generic [ref=e379]: Ink
+                      - generic [ref=e380]: ", selected"
+                    - button "Select Moss" [ref=e381] [cursor=pointer]:
+                      - generic [ref=e383]: Moss
+              - article [ref=e384]:
+                - link "Crankbait Box in Ink" [ref=e385] [cursor=pointer]:
+                  - /url: /product/crankbait-box-ink/
+                  - img "Crankbait Box in Ink" [ref=e386]
+                - generic [ref=e387]:
+                  - generic [ref=e388]:
+                    - generic [ref=e389]:
+                      - link "Crankbait Box" [ref=e390] [cursor=pointer]:
+                        - /url: /product/crankbait-box-ink/
+                      - paragraph [ref=e391]: Ink
+                    - button "Quick add Crankbait Box in Ink to cart" [ref=e392] [cursor=pointer]
+                  - generic [ref=e397]:
+                    - paragraph [ref=e398]: $38.00
+                    - paragraph [ref=e399]:
+                      - generic [ref=e402]: "4.6"
+                      - generic [ref=e403]: out of 5 stars
+                  - group "Colors for Crankbait Box" [ref=e404]:
+                    - button "Select Ink" [pressed] [ref=e405] [cursor=pointer]:
+                      - generic [ref=e407]: Ink
+                      - generic [ref=e408]: ", selected"
+                    - button "Select Amber" [ref=e409] [cursor=pointer]:
+                      - generic [ref=e411]: Amber
+              - article [ref=e412]:
+                - link "Plier Combo in Ink" [ref=e413] [cursor=pointer]:
+                  - /url: /product/plier-combo-ink/
+                  - img "Plier Combo in Ink" [ref=e414]
+                - generic [ref=e415]:
+                  - generic [ref=e416]:
+                    - generic [ref=e417]:
+                      - link "Plier Combo" [ref=e418] [cursor=pointer]:
+                        - /url: /product/plier-combo-ink/
+                      - paragraph [ref=e419]: Ink
+                    - button "Quick add Plier Combo in Ink to cart" [ref=e420] [cursor=pointer]
+                  - generic [ref=e425]:
+                    - paragraph [ref=e426]: $56.00
+                    - paragraph [ref=e427]:
+                      - generic [ref=e430]: "4.8"
+                      - generic [ref=e431]: out of 5 stars
+                  - group "Colors for Plier Combo" [ref=e432]:
+                    - button "Select Ink" [pressed] [ref=e433] [cursor=pointer]:
+                      - generic [ref=e435]: Ink
+                      - generic [ref=e436]: ", selected"
+                    - button "Select Moss" [ref=e437] [cursor=pointer]:
+                      - generic [ref=e439]: Moss
+              - article [ref=e440]:
+                - link "Line Scissors in Ink" [ref=e441] [cursor=pointer]:
+                  - /url: /product/line-scissors-ink/
+                  - img "Line Scissors in Ink" [ref=e442]
+                - generic [ref=e443]:
+                  - generic [ref=e444]:
+                    - generic [ref=e445]:
+                      - link "Line Scissors" [ref=e446] [cursor=pointer]:
+                        - /url: /product/line-scissors-ink/
+                      - paragraph [ref=e447]: Ink
+                    - button "Quick add Line Scissors in Ink to cart" [ref=e448] [cursor=pointer]
+                  - generic [ref=e453]:
+                    - paragraph [ref=e454]: $18.00
+                    - paragraph [ref=e455]:
+                      - generic [ref=e458]: "4.5"
+                      - generic [ref=e459]: out of 5 stars
+                  - group "Colors for Line Scissors" [ref=e460]:
+                    - button "Select Ink" [pressed] [ref=e461] [cursor=pointer]:
+                      - generic [ref=e463]: Ink
+                      - generic [ref=e464]: ", selected"
+                    - button "Select Moss" [ref=e465] [cursor=pointer]:
+                      - generic [ref=e467]: Moss
+              - article [ref=e468]:
+                - link "Forceps Pro in Ink" [ref=e469] [cursor=pointer]:
+                  - /url: /product/forceps-pro-ink/
+                  - img "Forceps Pro in Ink" [ref=e470]
+                - generic [ref=e471]:
+                  - generic [ref=e472]:
+                    - generic [ref=e473]:
+                      - link "Forceps Pro" [ref=e474] [cursor=pointer]:
+                        - /url: /product/forceps-pro-ink/
+                      - paragraph [ref=e475]: Ink
+                    - button "Quick add Forceps Pro in Ink to cart" [ref=e476] [cursor=pointer]
+                  - generic [ref=e481]:
+                    - paragraph [ref=e482]: $21.00
+                    - paragraph [ref=e483]:
+                      - generic [ref=e486]: "4.6"
+                      - generic [ref=e487]: out of 5 stars
+                  - group "Colors for Forceps Pro" [ref=e488]:
+                    - button "Select Ink" [pressed] [ref=e489] [cursor=pointer]:
+                      - generic [ref=e491]: Ink
+                      - generic [ref=e492]: ", selected"
+                    - button "Select Moss" [ref=e493] [cursor=pointer]:
+                      - generic [ref=e495]: Moss
+              - article [ref=e496]:
+                - link "Hook Remover in Ink" [ref=e497] [cursor=pointer]:
+                  - /url: /product/hook-remover-ink/
+                  - img "Hook Remover in Ink" [ref=e498]
+                - generic [ref=e499]:
+                  - generic [ref=e500]:
+                    - generic [ref=e501]:
+                      - link "Hook Remover" [ref=e502] [cursor=pointer]:
+                        - /url: /product/hook-remover-ink/
+                      - paragraph [ref=e503]: Ink
+                    - button "Quick add Hook Remover in Ink to cart" [ref=e504] [cursor=pointer]
+                  - generic [ref=e509]:
+                    - paragraph [ref=e510]: $27.00
+                    - paragraph [ref=e511]:
+                      - generic [ref=e514]: "4.4"
+                      - generic [ref=e515]: out of 5 stars
+                  - group "Colors for Hook Remover" [ref=e516]:
+                    - button "Select Ink" [pressed] [ref=e517] [cursor=pointer]:
+                      - generic [ref=e519]: Ink
+                      - generic [ref=e520]: ", selected"
+                    - button "Select Amber" [ref=e521] [cursor=pointer]:
+                      - generic [ref=e523]: Amber
+              - article [ref=e524]:
+                - link "Tackle Tote in Ink" [ref=e525] [cursor=pointer]:
+                  - /url: /product/tackle-tote-ink/
+                  - img "Tackle Tote in Ink" [ref=e526]
+                - generic [ref=e527]:
+                  - generic [ref=e528]:
+                    - generic [ref=e529]:
+                      - link "Tackle Tote" [ref=e530] [cursor=pointer]:
+                        - /url: /product/tackle-tote-ink/
+                      - paragraph [ref=e531]: Ink
+                    - button "Quick add Tackle Tote in Ink to cart" [ref=e532] [cursor=pointer]
+                  - generic [ref=e537]:
+                    - paragraph [ref=e538]: $89.00
+                    - paragraph [ref=e539]:
+                      - generic [ref=e542]: "4.7"
+                      - generic [ref=e543]: out of 5 stars
+                  - group "Colors for Tackle Tote" [ref=e544]:
+                    - button "Select Ink" [pressed] [ref=e545] [cursor=pointer]:
+                      - generic [ref=e547]: Ink
+                      - generic [ref=e548]: ", selected"
+                    - button "Select Moss" [ref=e549] [cursor=pointer]:
+                      - generic [ref=e551]: Moss
+              - article [ref=e552]:
+                - link "Sling Pack in Ink" [ref=e553] [cursor=pointer]:
+                  - /url: /product/sling-pack-ink/
+                  - img "Sling Pack in Ink" [ref=e554]
+                - generic [ref=e555]:
+                  - generic [ref=e556]:
+                    - generic [ref=e557]:
+                      - link "Sling Pack" [ref=e558] [cursor=pointer]:
+                        - /url: /product/sling-pack-ink/
+                      - paragraph [ref=e559]: Ink
+                    - button "Quick add Sling Pack in Ink to cart" [ref=e560] [cursor=pointer]
+                  - generic [ref=e565]:
+                    - paragraph [ref=e566]: $110.00
+                    - paragraph [ref=e567]:
+                      - generic [ref=e570]: "4.8"
+                      - generic [ref=e571]: out of 5 stars
+                  - group "Colors for Sling Pack" [ref=e572]:
+                    - button "Select Ink" [pressed] [ref=e573] [cursor=pointer]:
+                      - generic [ref=e575]: Ink
+                      - generic [ref=e576]: ", selected"
+                    - button "Select Moss" [ref=e577] [cursor=pointer]:
+                      - generic [ref=e579]: Moss
+              - article [ref=e580]:
+                - link "Bank Bag in Ink" [ref=e581] [cursor=pointer]:
+                  - /url: /product/bank-bag-ink/
+                  - img "Bank Bag in Ink" [ref=e582]
+                - generic [ref=e583]:
+                  - generic [ref=e584]:
+                    - generic [ref=e585]:
+                      - link "Bank Bag" [ref=e586] [cursor=pointer]:
+                        - /url: /product/bank-bag-ink/
+                      - paragraph [ref=e587]: Ink
+                    - button "Quick add Bank Bag in Ink to cart" [ref=e588] [cursor=pointer]
+                  - generic [ref=e593]:
+                    - paragraph [ref=e594]: $75.00
+                    - paragraph [ref=e595]:
+                      - generic [ref=e598]: "4.5"
+                      - generic [ref=e599]: out of 5 stars
+                  - group "Colors for Bank Bag" [ref=e600]:
+                    - button "Select Ink" [pressed] [ref=e601] [cursor=pointer]:
+                      - generic [ref=e603]: Ink
+                      - generic [ref=e604]: ", selected"
+                    - button "Select Moss" [ref=e605] [cursor=pointer]:
+                      - generic [ref=e607]: Moss
+              - article [ref=e608]:
+                - link "Dry Bag 20L in Ink" [ref=e609] [cursor=pointer]:
+                  - /url: /product/dry-bag-20l-ink/
+                  - img "Dry Bag 20L in Ink" [ref=e610]
+                - generic [ref=e611]:
+                  - generic [ref=e612]:
+                    - generic [ref=e613]:
+                      - link "Dry Bag 20L" [ref=e614] [cursor=pointer]:
+                        - /url: /product/dry-bag-20l-ink/
+                      - paragraph [ref=e615]: Ink
+                    - button "Quick add Dry Bag 20L in Ink to cart" [ref=e616] [cursor=pointer]
+                  - generic [ref=e621]:
+                    - paragraph [ref=e622]: $64.00
+                    - paragraph [ref=e623]:
+                      - generic [ref=e626]: "4.7"
+                      - generic [ref=e627]: out of 5 stars
+                  - group "Colors for Dry Bag 20L" [ref=e628]:
+                    - button "Select Ink" [pressed] [ref=e629] [cursor=pointer]:
+                      - generic [ref=e631]: Ink
+                      - generic [ref=e632]: ", selected"
+                    - button "Select Moss" [ref=e633] [cursor=pointer]:
+                      - generic [ref=e635]: Moss
+              - article [ref=e636]:
+                - link "Phone Pouch in Ink" [ref=e637] [cursor=pointer]:
+                  - /url: /product/phone-pouch-ink/
+                  - img "Phone Pouch in Ink" [ref=e638]
+                - generic [ref=e639]:
+                  - generic [ref=e640]:
+                    - generic [ref=e641]:
+                      - link "Phone Pouch" [ref=e642] [cursor=pointer]:
+                        - /url: /product/phone-pouch-ink/
+                      - paragraph [ref=e643]: Ink
+                    - button "Quick add Phone Pouch in Ink to cart" [ref=e644] [cursor=pointer]
+                  - generic [ref=e649]:
+                    - paragraph [ref=e650]: $29.00
+                    - paragraph [ref=e651]:
+                      - generic [ref=e654]: "4.3"
+                      - generic [ref=e655]: out of 5 stars
+                  - group "Colors for Phone Pouch" [ref=e656]:
+                    - button "Select Ink" [pressed] [ref=e657] [cursor=pointer]:
+                      - generic [ref=e659]: Ink
+                      - generic [ref=e660]: ", selected"
+                    - button "Select Moss" [ref=e661] [cursor=pointer]:
+                      - generic [ref=e663]: Moss
+              - article [ref=e664]:
+                - link "Waterproof Case in Ink" [ref=e665] [cursor=pointer]:
+                  - /url: /product/waterproof-case-ink/
+                  - img "Waterproof Case in Ink" [ref=e666]
+                - generic [ref=e667]:
+                  - generic [ref=e668]:
+                    - generic [ref=e669]:
+                      - link "Waterproof Case" [ref=e670] [cursor=pointer]:
+                        - /url: /product/waterproof-case-ink/
+                      - paragraph [ref=e671]: Ink
+                    - button "Quick add Waterproof Case in Ink to cart" [ref=e672] [cursor=pointer]
+                  - generic [ref=e677]:
+                    - paragraph [ref=e678]: $39.00
+                    - paragraph [ref=e679]:
+                      - generic [ref=e682]: "4.6"
+                      - generic [ref=e683]: out of 5 stars
+                  - group "Colors for Waterproof Case" [ref=e684]:
+                    - button "Select Ink" [pressed] [ref=e685] [cursor=pointer]:
+                      - generic [ref=e687]: Ink
+                      - generic [ref=e688]: ", selected"
+                    - button "Select Moss" [ref=e689] [cursor=pointer]:
+                      - generic [ref=e691]: Moss
+              - article [ref=e692]:
+                - link "Deck Bag in Ink" [ref=e693] [cursor=pointer]:
+                  - /url: /product/deck-bag-ink/
+                  - img "Deck Bag in Ink" [ref=e694]
+                - generic [ref=e695]:
+                  - generic [ref=e696]:
+                    - generic [ref=e697]:
+                      - link "Deck Bag" [ref=e698] [cursor=pointer]:
+                        - /url: /product/deck-bag-ink/
+                      - paragraph [ref=e699]: Ink
+                    - button "Quick add Deck Bag in Ink to cart" [ref=e700] [cursor=pointer]
+                  - generic [ref=e705]:
+                    - paragraph [ref=e706]: $95.00
+                    - paragraph [ref=e707]:
+                      - generic [ref=e710]: "4.5"
+                      - generic [ref=e711]: out of 5 stars
+                  - group "Colors for Deck Bag" [ref=e712]:
+                    - button "Select Ink" [pressed] [ref=e713] [cursor=pointer]:
+                      - generic [ref=e715]: Ink
+                      - generic [ref=e716]: ", selected"
+                    - button "Select Amber" [ref=e717] [cursor=pointer]:
+                      - generic [ref=e719]: Amber
+              - article [ref=e720]:
+                - link "Fish Finder Mini in Ink" [ref=e721] [cursor=pointer]:
+                  - /url: /product/fish-finder-mini-ink/
+                  - img "Fish Finder Mini in Ink" [ref=e722]
+                - generic [ref=e723]:
+                  - generic [ref=e724]:
+                    - generic [ref=e725]:
+                      - link "Fish Finder Mini" [ref=e726] [cursor=pointer]:
+                        - /url: /product/fish-finder-mini-ink/
+                      - paragraph [ref=e727]: Ink
+                    - button "Quick add Fish Finder Mini in Ink to cart" [ref=e728] [cursor=pointer]
+                  - generic [ref=e733]:
+                    - paragraph [ref=e734]: $149.00
+                    - paragraph [ref=e735]:
+                      - generic [ref=e738]: "4.4"
+                      - generic [ref=e739]: out of 5 stars
+                  - group "Colors for Fish Finder Mini" [ref=e740]:
+                    - button "Select Ink" [pressed] [ref=e741] [cursor=pointer]:
+                      - generic [ref=e743]: Ink
+                      - generic [ref=e744]: ", selected"
+                    - button "Select Moss" [ref=e745] [cursor=pointer]:
+                      - generic [ref=e747]: Moss
+              - article [ref=e748]:
+                - link "Digital Scale in Ink" [ref=e749] [cursor=pointer]:
+                  - /url: /product/digital-scale-ink/
+                  - img "Digital Scale in Ink" [ref=e750]
+                - generic [ref=e751]:
+                  - generic [ref=e752]:
+                    - generic [ref=e753]:
+                      - link "Digital Scale" [ref=e754] [cursor=pointer]:
+                        - /url: /product/digital-scale-ink/
+                      - paragraph [ref=e755]: Ink
+                    - button "Quick add Digital Scale in Ink to cart" [ref=e756] [cursor=pointer]
+                  - generic [ref=e761]:
+                    - paragraph [ref=e762]: $35.00
+                    - paragraph [ref=e763]:
+                      - generic [ref=e766]: "4.6"
+                      - generic [ref=e767]: out of 5 stars
+                  - group "Colors for Digital Scale" [ref=e768]:
+                    - button "Select Ink" [pressed] [ref=e769] [cursor=pointer]:
+                      - generic [ref=e771]: Ink
+                      - generic [ref=e772]: ", selected"
+                    - button "Select Moss" [ref=e773] [cursor=pointer]:
+                      - generic [ref=e775]: Moss
+              - article [ref=e776]:
+                - link "Headlamp Pro in Ink" [ref=e777] [cursor=pointer]:
+                  - /url: /product/headlamp-pro-ink/
+                  - img "Headlamp Pro in Ink" [ref=e778]
+                - generic [ref=e779]:
+                  - generic [ref=e780]:
+                    - generic [ref=e781]:
+                      - link "Headlamp Pro" [ref=e782] [cursor=pointer]:
+                        - /url: /product/headlamp-pro-ink/
+                      - paragraph [ref=e783]: Ink
+                    - button "Quick add Headlamp Pro in Ink to cart" [ref=e784] [cursor=pointer]
+                  - generic [ref=e789]:
+                    - paragraph [ref=e790]: $33.00
+                    - paragraph [ref=e791]:
+                      - generic [ref=e794]: "4.7"
+                      - generic [ref=e795]: out of 5 stars
+                  - group "Colors for Headlamp Pro" [ref=e796]:
+                    - button "Select Ink" [pressed] [ref=e797] [cursor=pointer]:
+                      - generic [ref=e799]: Ink
+                      - generic [ref=e800]: ", selected"
+                    - button "Select Moss" [ref=e801] [cursor=pointer]:
+                      - generic [ref=e803]: Moss
+  - contentinfo [ref=e804]:
+    - group "Why shop Driftline" [ref=e806]:
+      - generic [ref=e810]:
+        - paragraph [ref=e811]: Built in Colorado
+        - paragraph [ref=e812]: Designed and tested on our home waters.
+      - generic [ref=e817]:
+        - paragraph [ref=e818]: Lifetime repair
+        - paragraph [ref=e819]: We stand behind every piece.
+      - generic [ref=e824]:
+        - paragraph [ref=e825]: Premium materials
+        - paragraph [ref=e826]: Rugged, refined, and built to last.
+      - generic [ref=e833]:
+        - paragraph [ref=e834]: Free shipping
+        - paragraph [ref=e835]: On orders over $75 within the U.S.
+    - generic [ref=e836]:
+      - generic [ref=e837]:
+        - generic [ref=e838]:
+          - link "Driftline home" [ref=e839] [cursor=pointer]:
+            - /url: /
+            - text: DRIFTLINE
+          - paragraph [ref=e840]: Considered fishing gear for a life shaped by moving water.
+        - generic [ref=e841]:
+          - heading "Shop" [level=2] [ref=e842]
+          - list [ref=e843]:
+            - listitem [ref=e844]:
+              - link "All gear" [ref=e845] [cursor=pointer]:
+                - /url: /shop/
+            - listitem [ref=e846]:
+              - link "Line storage" [ref=e847] [cursor=pointer]:
+                - /url: /shop/?cat=line-storage
+            - listitem [ref=e848]:
+              - link "Tackle bags" [ref=e849] [cursor=pointer]:
+                - /url: /shop/?cat=tackle-bags
+            - listitem [ref=e850]:
+              - link "Waterproof gear" [ref=e851] [cursor=pointer]:
+                - /url: /shop/?cat=waterproof
+        - generic [ref=e852]:
+          - heading "Company" [level=2] [ref=e853]
+          - list [ref=e854]:
+            - listitem [ref=e855]:
+              - link "Our story" [ref=e856] [cursor=pointer]:
+                - /url: /about/
+            - listitem [ref=e857]:
+              - link "Account" [ref=e858] [cursor=pointer]:
+                - /url: /account/
+            - listitem [ref=e859]:
+              - link "Cart" [ref=e860] [cursor=pointer]:
+                - /url: /cart/
+        - generic [ref=e861]:
+          - heading "Legal" [level=2] [ref=e862]
+          - list [ref=e863]:
+            - listitem [ref=e864]:
+              - link "Privacy policy" [ref=e865] [cursor=pointer]:
+                - /url: /privacy/
+            - listitem [ref=e866]:
+              - link "Refund policy" [ref=e867] [cursor=pointer]:
+                - /url: /refund/
+            - listitem [ref=e868]:
+              - link "Terms of service" [ref=e869] [cursor=pointer]:
+                - /url: /terms/
+      - generic [ref=e870]:
+        - paragraph [ref=e871]: © 2026 Driftline. Built for the water.
+        - paragraph [ref=e872]: Designed and tested in Colorado.
+  - alert [ref=e873]

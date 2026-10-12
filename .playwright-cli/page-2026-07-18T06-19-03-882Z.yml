@@ -1,0 +1,195 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - navigation "Primary navigation" [ref=e4]:
+      - link "Driftline home" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - text: DRIFTLINE
+      - generic [ref=e6]:
+        - link "Shop" [ref=e7] [cursor=pointer]:
+          - /url: /shop/
+        - link "Collections" [ref=e8] [cursor=pointer]:
+          - /url: /shop/
+        - link "Journal" [ref=e9] [cursor=pointer]:
+          - /url: /about/
+        - link "Our Story" [ref=e10] [cursor=pointer]:
+          - /url: /about/
+      - generic [ref=e11]:
+        - link "Search" [ref=e12] [cursor=pointer]:
+          - /url: /shop/
+        - link "Login" [ref=e16] [cursor=pointer]:
+          - /url: /account/
+        - button "Cart, 0 items" [ref=e20] [cursor=pointer]
+  - main [ref=e25]:
+    - main [ref=e26]:
+      - generic [ref=e27]:
+        - navigation "Breadcrumb" [ref=e28]:
+          - list [ref=e29]:
+            - listitem [ref=e30]:
+              - link "Home" [ref=e31] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=e32]: /
+            - listitem [ref=e33]:
+              - link "Shop" [ref=e34] [cursor=pointer]:
+                - /url: /shop/?category=tools
+            - listitem [ref=e35]: /
+            - listitem [ref=e36]: New Zealand Strike Indicator Tool Kit
+        - generic [ref=e37]:
+          - img "New Zealand Strike Indicator Tool Kit in Red / Silver, view 1" [ref=e39]
+          - region [ref=e40]:
+            - paragraph [ref=e41]: Field system / tools
+            - heading "New Zealand Strike Indicator Tool Kit" [level=1] [ref=e42]
+            - generic [ref=e43]:
+              - generic [ref=e44]: New procurement candidate
+              - generic [ref=e45]: ·
+              - generic [ref=e46]: SKU SRC-NZSI-TOOL
+            - paragraph [ref=e47]: $24.00
+            - paragraph [ref=e48]: A compact, guide-tested fly-fishing tool for building, adjusting, and removing knotless wool strike indicators without damaging the leader. The kit includes the tool, spare tubing, and white and fluorescent-green wool samples.
+            - group "Color Red / Silver" [ref=e49]:
+              - button "Red / Silver" [pressed] [ref=e52] [cursor=pointer]
+            - generic [ref=e54]:
+              - group "Quantity" [ref=e55]:
+                - button "Decrease quantity" [disabled] [ref=e56]
+                - generic [ref=e58]:
+                  - generic [ref=e59]: "Quantity:"
+                  - text: "1"
+                - button "Increase quantity" [ref=e60] [cursor=pointer]
+              - button "Add to cart" [ref=e62] [cursor=pointer]
+            - list [ref=e63]:
+              - listitem [ref=e64]:
+                - generic [ref=e69]: In stock. Free shipping over $75.
+              - listitem [ref=e70]:
+                - generic [ref=e74]: Lifetime repair support.
+              - listitem [ref=e75]:
+                - generic [ref=e79]: 30-day field returns.
+          - generic "Product gallery" [ref=e80]:
+            - button "Show product view 1" [pressed] [ref=e81] [cursor=pointer]
+            - button "Show product view 2" [ref=e82] [cursor=pointer]
+      - generic [ref=e83]:
+        - generic [ref=e84]:
+          - paragraph [ref=e85]: Field notes
+          - heading "Made for the miles before first light." [level=2] [ref=e86]
+          - paragraph [ref=e87]: A compact, guide-tested fly-fishing tool for building, adjusting, and removing knotless wool strike indicators without damaging the leader. The kit includes the tool, spare tubing, and white and fluorescent-green wool samples. Every detail is selected to keep the system dependable, packable, and ready for repeated use on the water.
+        - generic [ref=e88]:
+          - heading "Specifications" [level=2] [ref=e89]
+          - generic [ref=e90]:
+            - generic [ref=e91]:
+              - term [ref=e92]: Included tubing
+              - definition [ref=e93]: 12 in / 30 cm
+            - generic [ref=e94]:
+              - term [ref=e95]: Included wool
+              - definition [ref=e96]: White and fluorescent green samples
+            - generic [ref=e97]:
+              - term [ref=e98]: Attachment
+              - definition [ref=e99]: Integrated vest / zinger loop
+            - generic [ref=e100]:
+              - term [ref=e101]: Color
+              - definition [ref=e102]: Red / Silver
+      - generic [ref=e103]:
+        - generic [ref=e104]:
+          - paragraph [ref=e105]: Complete the system
+          - heading "Built to travel together." [level=2] [ref=e106]
+        - generic [ref=e107]:
+          - article [ref=e108]:
+            - link "Plier Combo in Ink" [ref=e109] [cursor=pointer]:
+              - /url: /product/plier-combo-ink/
+              - img "Plier Combo in Ink" [ref=e110]
+            - generic [ref=e111]:
+              - generic [ref=e112]:
+                - generic [ref=e113]:
+                  - link "Plier Combo" [ref=e114] [cursor=pointer]:
+                    - /url: /product/plier-combo-ink/
+                  - paragraph [ref=e115]: Ink
+                - button "Quick add Plier Combo in Ink to cart" [ref=e116] [cursor=pointer]
+              - generic [ref=e121]:
+                - paragraph [ref=e122]: $56.00
+                - paragraph [ref=e123]:
+                  - generic [ref=e126]: "4.8"
+                  - generic [ref=e127]: out of 5 stars
+              - group "Colors for Plier Combo" [ref=e128]:
+                - button "Select Ink" [pressed] [ref=e129] [cursor=pointer]:
+                  - generic [ref=e131]: Ink
+                  - generic [ref=e132]: ", selected"
+                - button "Select Moss" [ref=e133] [cursor=pointer]:
+                  - generic [ref=e135]: Moss
+          - article [ref=e136]:
+            - link "Line Scissors in Ink" [ref=e137] [cursor=pointer]:
+              - /url: /product/line-scissors-ink/
+              - img "Line Scissors in Ink" [ref=e138]
+            - generic [ref=e139]:
+              - generic [ref=e140]:
+                - generic [ref=e141]:
+                  - link "Line Scissors" [ref=e142] [cursor=pointer]:
+                    - /url: /product/line-scissors-ink/
+                  - paragraph [ref=e143]: Ink
+                - button "Quick add Line Scissors in Ink to cart" [ref=e144] [cursor=pointer]
+              - generic [ref=e149]:
+                - paragraph [ref=e150]: $18.00
+                - paragraph [ref=e151]:
+                  - generic [ref=e154]: "4.5"
+                  - generic [ref=e155]: out of 5 stars
+  - contentinfo [ref=e156]:
+    - group "Why shop Driftline" [ref=e158]:
+      - generic [ref=e162]:
+        - paragraph [ref=e163]: Built in Colorado
+        - paragraph [ref=e164]: Designed and tested on our home waters.
+      - generic [ref=e169]:
+        - paragraph [ref=e170]: Lifetime repair
+        - paragraph [ref=e171]: We stand behind every piece.
+      - generic [ref=e176]:
+        - paragraph [ref=e177]: Premium materials
+        - paragraph [ref=e178]: Rugged, refined, and built to last.
+      - generic [ref=e185]:
+        - paragraph [ref=e186]: Free shipping
+        - paragraph [ref=e187]: On orders over $75 within the U.S.
+    - generic [ref=e188]:
+      - generic [ref=e189]:
+        - generic [ref=e190]:
+          - link "Driftline home" [ref=e191] [cursor=pointer]:
+            - /url: /
+            - text: DRIFTLINE
+          - paragraph [ref=e192]: Considered fishing gear for a life shaped by moving water.
+        - generic [ref=e193]:
+          - heading "Shop" [level=2] [ref=e194]
+          - list [ref=e195]:
+            - listitem [ref=e196]:
+              - link "All gear" [ref=e197] [cursor=pointer]:
+                - /url: /shop/
+            - listitem [ref=e198]:
+              - link "Line storage" [ref=e199] [cursor=pointer]:
+                - /url: /shop/?cat=line-storage
+            - listitem [ref=e200]:
+              - link "Tackle bags" [ref=e201] [cursor=pointer]:
+                - /url: /shop/?cat=tackle-bags
+            - listitem [ref=e202]:
+              - link "Waterproof gear" [ref=e203] [cursor=pointer]:
+                - /url: /shop/?cat=waterproof
+        - generic [ref=e204]:
+          - heading "Company" [level=2] [ref=e205]
+          - list [ref=e206]:
+            - listitem [ref=e207]:
+              - link "Our story" [ref=e208] [cursor=pointer]:
+                - /url: /about/
+            - listitem [ref=e209]:
+              - link "Account" [ref=e210] [cursor=pointer]:
+                - /url: /account/
+            - listitem [ref=e211]:
+              - link "Cart" [ref=e212] [cursor=pointer]:
+                - /url: /cart/
+        - generic [ref=e213]:
+          - heading "Legal" [level=2] [ref=e214]
+          - list [ref=e215]:
+            - listitem [ref=e216]:
+              - link "Privacy policy" [ref=e217] [cursor=pointer]:
+                - /url: /privacy/
+            - listitem [ref=e218]:
+              - link "Refund policy" [ref=e219] [cursor=pointer]:
+                - /url: /refund/
+            - listitem [ref=e220]:
+              - link "Terms of service" [ref=e221] [cursor=pointer]:
+                - /url: /terms/
+      - generic [ref=e222]:
+        - paragraph [ref=e223]: © 2026 Driftline. Built for the water.
+        - paragraph [ref=e224]: Designed and tested in Colorado.
+  - alert [ref=e225]

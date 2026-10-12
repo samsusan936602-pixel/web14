@@ -1,0 +1,209 @@
+- generic [ref=f42e3]:
+  - generic [ref=f42e4]:
+    - banner [ref=f42e5]:
+      - list [ref=f42e6]:
+        - listitem [ref=f42e7]:
+          - link "Channel partners" [ref=f42e9] [cursor=pointer]:
+            - /url: /en/menu/channelpartners
+        - listitem [ref=f42e10]:
+          - link "Brand partners" [ref=f42e12] [cursor=pointer]:
+            - /url: /en/menu/manufacturers
+        - listitem [ref=f42e13]:
+          - link "Partners" [ref=f42e15] [cursor=pointer]:
+            - /url: https://www.iceclog.com/category/partners/
+      - generic [ref=f42e16]:
+        - link [ref=f42e17] [cursor=pointer]:
+          - /url: https://icecat.de/prefere/de/search?keyword=Leitz%20storage%20box
+          - img "/static/images/biz.jpg" [ref=f42e18]
+        - link [ref=f42e19] [cursor=pointer]:
+          - /url: https://icecat.nl/prefere/nl/search?keyword=Leitz%20storage%20box
+          - img "/static/images/biz.jpg" [ref=f42e20]
+        - link [ref=f42e21] [cursor=pointer]:
+          - /url: https://icecat.es/prefere/es/search?keyword=Leitz%20storage%20box
+          - img "/static/images/biz.jpg" [ref=f42e22]
+        - link [ref=f42e23] [cursor=pointer]:
+          - /url: https://icecat.co.uk/prefere/gb/search?keyword=Leitz%20storage%20box
+          - img "/static/images/biz.jpg" [ref=f42e24]
+        - link [ref=f42e25] [cursor=pointer]:
+          - /url: https://icecat.us/prefere/us/search?keyword=Leitz%20storage%20box
+          - img "/static/images/biz.jpg" [ref=f42e26]
+        - link [ref=f42e27] [cursor=pointer]:
+          - /url: https://pricecat.be/prefere/be/search?keyword=Leitz%20storage%20box
+          - img "/static/images/biz.jpg" [ref=f42e28]
+        - link [ref=f42e29] [cursor=pointer]:
+          - /url: https://icecat.com.ua/prefere/ua/search?keyword=Leitz%20storage%20box
+          - img "/static/images/biz.jpg" [ref=f42e30]
+        - link [ref=f42e31] [cursor=pointer]:
+          - /url: https://icecat.se/prefere/se/search?keyword=Leitz%20storage%20box
+          - img "/static/images/biz.jpg" [ref=f42e32]
+        - link [ref=f42e33] [cursor=pointer]:
+          - /url: https://icecat.at/prefere/at/search?keyword=Leitz%20storage%20box
+          - img "/static/images/biz.jpg" [ref=f42e34]
+        - link [ref=f42e35] [cursor=pointer]:
+          - /url: https://icecat.ch/prefere/ch/search?keyword=Leitz%20storage%20box
+          - img "/static/images/biz.jpg" [ref=f42e36]
+        - link [ref=f42e37] [cursor=pointer]:
+          - /url: https://icecat.it/prefere/it/search?keyword=Leitz%20storage%20box
+          - img "/static/images/biz.jpg" [ref=f42e38]
+        - link "More" [ref=f42e39] [cursor=pointer]:
+          - /url: /en/menu/country
+      - generic [ref=f42e40]:
+        - link "Country:" [ref=f42e42] [cursor=pointer]:
+          - /url: /en/menu/country
+        - img "Worldwide" [ref=f42e44]
+      - generic [ref=f42e46]:
+        - button "Language" [ref=f42e48] [cursor=pointer]
+        - generic [ref=f42e50]: English
+    - generic [ref=f42e57]:
+      - link [ref=f42e58] [cursor=pointer]:
+        - /url: /en
+        - img "logo" [ref=f42e59]
+      - generic [ref=f42e60]:
+        - generic [ref=f42e61]:
+          - textbox [ref=f42e62]
+          - button "Icecat search" [ref=f42e63] [cursor=pointer]
+        - generic [ref=f42e65]:
+          - text: "Icecat: syndicator of product information via global"
+          - link "open catalog" [ref=f42e66] [cursor=pointer]:
+            - /url: /en/menu/manufacturers
+          - text: with more than 29565390 data-sheets &
+          - link "29477 brands" [ref=f42e67] [cursor=pointer]:
+            - /url: /en/brands
+          - link "– register (free)" [ref=f42e68] [cursor=pointer]:
+            - /url: /en/registration
+    - generic [ref=f42e69]:
+      - generic [ref=f42e70]:
+        - link "Main page" [ref=f42e71] [cursor=pointer]:
+          - /url: /en
+        - link "product(s) found" [ref=f42e74] [cursor=pointer]:
+          - /url: https://icecat.biz/en/search?keyword=Leitz%20storage%20box
+      - generic [ref=f42e75]:
+        - link "Facebook" [ref=f42e76] [cursor=pointer]:
+          - /url: https://www.facebook.com/sharer/sharer.php?u=https://icecat.biz/en/search?keyword=Leitz%20storage%20box
+        - link "Twitter" [ref=f42e77] [cursor=pointer]:
+          - /url: https://twitter.com/intent/tweet?text=https://icecat.biz/en/search?keyword=Leitz%20storage%20box
+        - link "LinkedIn" [ref=f42e78] [cursor=pointer]:
+          - /url: https://www.linkedin.com/shareArticle?mini=true&url=https://icecat.biz/en/search?keyword=Leitz%20storage%20box
+    - generic [ref=f42e79]:
+      - generic [ref=f42e80]:
+        - complementary [ref=f42e81]:
+          - paragraph [ref=f42e82]: What are your requirements?
+          - generic [ref=f42e83]: Select brand
+          - generic [ref=f42e88]: Select category
+          - generic [ref=f42e93]:
+            - generic [ref=f42e94]: 3D tour
+            - checkbox "3D tour" [ref=f42e95]
+          - generic [ref=f42e96]:
+            - generic [ref=f42e97]: Video
+            - checkbox "Video" [ref=f42e98]
+          - generic [ref=f42e99]:
+            - generic [ref=f42e100]: Reviews
+            - checkbox "Reviews" [ref=f42e101]
+          - generic [ref=f42e102]:
+            - generic [ref=f42e103]: Reasons to buy
+            - checkbox "Reasons to buy" [ref=f42e104]
+          - generic [ref=f42e105]:
+            - generic [ref=f42e106]: Product stories
+            - checkbox "Product stories" [ref=f42e107]
+          - generic [ref=f42e108]:
+            - generic [ref=f42e109]: Related products
+            - checkbox "Related products" [ref=f42e110]
+          - generic [ref=f42e111]:
+            - generic [ref=f42e112]: Brand PDF
+            - checkbox "Brand PDF" [ref=f42e113]
+          - generic [ref=f42e114] [cursor=pointer]: Reset all filters
+        - generic [ref=f42e116]:
+          - link "Contact us" [ref=f42e118] [cursor=pointer]:
+            - /url: /en/menu/contacts
+          - link "Register (free)" [ref=f42e120] [cursor=pointer]:
+            - /url: /en/registration
+      - generic [ref=f42e121]:
+        - generic [ref=f42e122]:
+          - combobox [ref=f42e123] [cursor=pointer]:
+            - option "Relevance" [selected]
+            - option "Popularity"
+            - 'option "Sort by date: old to new"'
+            - 'option "Sort by date: new to old"'
+          - generic "Line mode" [ref=f42e124]
+          - generic "Grid mode" [ref=f42e125] [cursor=pointer]
+        - progressbar [ref=f42e127]
+  - contentinfo [ref=f42e130]:
+    - generic [ref=f42e131]:
+      - generic [ref=f42e132]:
+        - generic [ref=f42e133]:
+          - link "Home page" [ref=f42e134] [cursor=pointer]:
+            - /url: /en/
+            - img "Icecat logo" [ref=f42e135]
+          - paragraph [ref=f42e136]: Icecat NV offers an AI-powered global platform for the management and syndication of product content for Ecommerce.
+          - link "Contact us" [ref=f42e137] [cursor=pointer]:
+            - /url: /en/menu/contacts
+        - generic [ref=f42e138]:
+          - heading "Company" [level=3] [ref=f42e139]
+          - list [ref=f42e140]:
+            - listitem [ref=f42e141]:
+              - link "About Us" [ref=f42e142] [cursor=pointer]:
+                - /url: https://icecat.com/about-us/
+            - listitem [ref=f42e143]:
+              - link "Sponsors" [ref=f42e144] [cursor=pointer]:
+                - /url: /en/menu/partners
+            - listitem [ref=f42e145]:
+              - link "Blog" [ref=f42e146] [cursor=pointer]:
+                - /url: https://iceclog.com
+        - generic [ref=f42e147]:
+          - heading "Brand Partners" [level=3] [ref=f42e148]
+          - list [ref=f42e149]:
+            - listitem [ref=f42e150]:
+              - link "Open Icecat" [ref=f42e151] [cursor=pointer]:
+                - /url: /en/menu/manufacturers
+            - listitem [ref=f42e152]:
+              - link "Icecat Studio" [ref=f42e153] [cursor=pointer]:
+                - /url: https://icecat.com/rich-content-brands/
+            - listitem [ref=f42e154]:
+              - link "Free Brand Cloud" [ref=f42e155] [cursor=pointer]:
+                - /url: https://bo.icecat.biz/
+            - listitem [ref=f42e156]:
+              - link "Pricing" [ref=f42e157] [cursor=pointer]:
+                - /url: https://icecat.com/pricing-brands/
+        - generic [ref=f42e158]:
+          - heading "Channel Partners" [level=3] [ref=f42e159]
+          - list [ref=f42e160]:
+            - listitem [ref=f42e161]:
+              - link "Open Icecat" [ref=f42e162] [cursor=pointer]:
+                - /url: /en/menu/channelpartners
+            - listitem [ref=f42e163]:
+              - link "Full Icecat" [ref=f42e164] [cursor=pointer]:
+                - /url: /en/menu/channelmarketing
+            - listitem [ref=f42e165]:
+              - link "Product Stories" [ref=f42e166] [cursor=pointer]:
+                - /url: https://icecat.com/rich-content-users/
+            - listitem [ref=f42e167]:
+              - link "Icecat Reviews" [ref=f42e168] [cursor=pointer]:
+                - /url: https://icecat.com/reviews-content-users/
+            - listitem [ref=f42e169]:
+              - link "Pricing" [ref=f42e170] [cursor=pointer]:
+                - /url: https://icecat.com/pricing-content-users/
+        - generic [ref=f42e171]:
+          - generic [ref=f42e172]:
+            - heading "Popular Links" [level=3] [ref=f42e173]
+            - list [ref=f42e174]:
+              - listitem [ref=f42e175]:
+                - link "Brand Analytics" [ref=f42e176] [cursor=pointer]:
+                  - /url: /en/brands
+              - listitem [ref=f42e177]:
+                - link "Category Analytics" [ref=f42e178] [cursor=pointer]:
+                  - /url: /en/categories
+              - listitem [ref=f42e179]:
+                - link "User Manuals" [ref=f42e180] [cursor=pointer]:
+                  - /url: https://iceclog.com/manual-overview-for-brands-and-retailers/
+          - generic [ref=f42e181]:
+            - link "Share on LinkedIn" [ref=f42e182] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/officialicecat/
+            - link "Share on YouTube" [ref=f42e184] [cursor=pointer]:
+              - /url: https://www.youtube.com/channel/UCRUJeX0Gxdn4gRmeQeaC2Bg
+      - generic [ref=f42e186]:
+        - generic [ref=f42e187]: © 2026 Icecat N.V. All rights reserved.
+        - generic [ref=f42e188]:
+          - link "Privacy policy" [ref=f42e189] [cursor=pointer]:
+            - /url: /en/menu/privacy
+          - link "Terms of Use" [ref=f42e190] [cursor=pointer]:
+            - /url: https://iceclog.com/open-icecat-fair-use-policy/

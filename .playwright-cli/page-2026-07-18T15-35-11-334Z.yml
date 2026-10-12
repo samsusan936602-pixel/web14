@@ -1,0 +1,251 @@
+- generic [active] [ref=f4e1]:
+  - link "Skip to main content" [ref=f4e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f4e3]:
+    - navigation "Primary navigation" [ref=f4e4]:
+      - link "Driftline home" [ref=f4e5] [cursor=pointer]:
+        - /url: /
+        - text: DRIFTLINE
+      - generic [ref=f4e6]:
+        - link "Search" [ref=f4e7] [cursor=pointer]:
+          - /url: /shop/
+        - button "Cart, 0 items" [ref=f4e11] [cursor=pointer]
+        - button "Open menu" [ref=f4e15] [cursor=pointer]
+  - main [ref=f4e18]:
+    - main [ref=f4e19]:
+      - generic [ref=f4e20]:
+        - navigation "Breadcrumb" [ref=f4e21]:
+          - list [ref=f4e22]:
+            - listitem [ref=f4e23]:
+              - link "Home" [ref=f4e24] [cursor=pointer]:
+                - /url: /
+            - listitem [ref=f4e25]: /
+            - listitem [ref=f4e26]:
+              - link "Shop" [ref=f4e27] [cursor=pointer]:
+                - /url: /shop/?category=tackle-bags
+            - listitem [ref=f4e28]: /
+            - listitem [ref=f4e29]: Thule TDSD-202 Black
+        - generic [ref=f4e30]:
+          - img "Thule TDSD-202 Black, view 1" [ref=f4e32]
+          - region [ref=f4e33]:
+            - paragraph [ref=f4e34]: Field system / tackle bags
+            - heading "Thule TDSD-202 Black" [level=1] [ref=f4e35]
+            - generic [ref=f4e36]:
+              - generic [ref=f4e37]: New procurement candidate
+              - generic [ref=f4e38]: ·
+              - generic [ref=f4e39]: SKU SRC-THU-3204413
+            - paragraph [ref=f4e40]: $149.00
+            - paragraph [ref=f4e41]: Manufacturer-described duffel bags selected by Driftline for carrying tackle trays, layers, and field essentials. A rugged, weather resistant duffel with removable backpack straps and a wide mouth opening.
+            - generic [ref=f4e42]:
+              - group "Quantity" [ref=f4e43]:
+                - button "Decrease quantity" [disabled] [ref=f4e44]
+                - generic [ref=f4e46]:
+                  - generic [ref=f4e47]: "Quantity:"
+                  - text: "1"
+                - button "Increase quantity" [ref=f4e48] [cursor=pointer]
+              - button "Add to cart" [ref=f4e50] [cursor=pointer]
+            - list [ref=f4e51]:
+              - listitem [ref=f4e52]:
+                - generic [ref=f4e57]: In stock. Free shipping over $75.
+              - listitem [ref=f4e58]:
+                - generic [ref=f4e62]: Lifetime repair support.
+              - listitem [ref=f4e63]:
+                - generic [ref=f4e67]: 30-day field returns.
+          - generic "Product gallery" [ref=f4e68]:
+            - button "Show product view 1" [pressed] [ref=f4e69] [cursor=pointer]
+            - button "Show product view 2" [ref=f4e70] [cursor=pointer]
+            - button "Show product view 3" [ref=f4e71] [cursor=pointer]
+      - generic [ref=f4e72]:
+        - generic [ref=f4e73]:
+          - paragraph [ref=f4e74]: Field notes
+          - heading "Made for the miles before first light." [level=2] [ref=f4e75]
+          - paragraph [ref=f4e76]: Manufacturer-described duffel bags selected by Driftline for carrying tackle trays, layers, and field essentials. A rugged, weather resistant duffel with removable backpack straps and a wide mouth opening. Every detail is selected to keep the system dependable, packable, and ready for repeated use on the water.
+        - generic [ref=f4e77]:
+          - heading "Specifications" [level=2] [ref=f4e78]
+          - generic [ref=f4e79]:
+            - generic [ref=f4e80]:
+              - term [ref=f4e81]: Volume
+              - definition [ref=f4e82]: 40 L
+            - generic [ref=f4e83]:
+              - term [ref=f4e84]: Material
+              - definition [ref=f4e85]: Nylon, Thermoplastic elastomer (TPE)
+            - generic [ref=f4e86]:
+              - term [ref=f4e87]: Product colour
+              - definition [ref=f4e88]: Black
+            - generic [ref=f4e89]:
+              - term [ref=f4e90]: Product size
+              - definition [ref=f4e91]: Small
+            - generic [ref=f4e92]:
+              - term [ref=f4e93]: Product main colour
+              - definition [ref=f4e94]: Black
+            - generic [ref=f4e95]:
+              - term [ref=f4e96]: Shoulder strap
+              - definition [ref=f4e97]: "Yes"
+            - generic [ref=f4e98]:
+              - term [ref=f4e99]: Adjustable shoulder strap
+              - definition [ref=f4e100]: "Yes"
+            - generic [ref=f4e101]:
+              - term [ref=f4e102]: Removable shoulder strap
+              - definition [ref=f4e103]: "Yes"
+            - generic [ref=f4e104]:
+              - term [ref=f4e105]: Best uses
+              - definition [ref=f4e106]: Sport, Travel
+            - generic [ref=f4e107]:
+              - term [ref=f4e108]: Water-resistant
+              - definition [ref=f4e109]: "Yes"
+            - generic [ref=f4e110]:
+              - term [ref=f4e111]: Surface coloration
+              - definition [ref=f4e112]: Monochromatic
+            - generic [ref=f4e113]:
+              - term [ref=f4e114]: Handle(s)
+              - definition [ref=f4e115]: "Yes"
+            - generic [ref=f4e116]:
+              - term [ref=f4e117]: Handle(s) features
+              - definition [ref=f4e118]: Adjustable, Detachable
+            - generic [ref=f4e119]:
+              - term [ref=f4e120]: Doesn't contain
+              - definition [ref=f4e121]: Phthalate
+            - generic [ref=f4e122]:
+              - term [ref=f4e123]: Exterior pocket
+              - definition [ref=f4e124]: "Yes"
+            - generic [ref=f4e125]:
+              - term [ref=f4e126]: Interior pockets
+              - definition [ref=f4e127]: Mesh pocket
+            - generic [ref=f4e128]:
+              - term [ref=f4e129]: Country of origin
+              - definition [ref=f4e130]: Vietnam
+            - generic [ref=f4e131]:
+              - term [ref=f4e132]: Width
+              - definition [ref=f4e133]: 560 mm
+            - generic [ref=f4e134]:
+              - term [ref=f4e135]: Depth
+              - definition [ref=f4e136]: 320 mm
+            - generic [ref=f4e137]:
+              - term [ref=f4e138]: Height
+              - definition [ref=f4e139]: 255 mm
+            - generic [ref=f4e140]:
+              - term [ref=f4e141]: Weight
+              - definition [ref=f4e142]: 1.4 kg
+            - generic [ref=f4e143]:
+              - term [ref=f4e144]: Package width
+              - definition [ref=f4e145]: 140 mm
+            - generic [ref=f4e146]:
+              - term [ref=f4e147]: Package depth
+              - definition [ref=f4e148]: 200 mm
+            - generic [ref=f4e149]:
+              - term [ref=f4e150]: Package height
+              - definition [ref=f4e151]: 360 mm
+      - generic [ref=f4e152]:
+        - generic [ref=f4e153]:
+          - paragraph [ref=f4e154]: Complete the system
+          - heading "Built to travel together." [level=2] [ref=f4e155]
+        - generic [ref=f4e156]:
+          - article [ref=f4e157]:
+            - link "Thule TDSD-202 Poseidon" [ref=f4e158] [cursor=pointer]:
+              - /url: /product/thule-tdsd-202-poseidon-77116083/
+              - img "Thule TDSD-202 Poseidon" [ref=f4e159]
+            - generic [ref=f4e160]:
+              - generic [ref=f4e161]:
+                - generic [ref=f4e162]:
+                  - link "Thule TDSD-202 Poseidon" [ref=f4e163] [cursor=pointer]:
+                    - /url: /product/thule-tdsd-202-poseidon-77116083/
+                  - paragraph [ref=f4e164]: Thule
+                - button "Quick add Thule TDSD-202 Poseidon to cart" [ref=f4e165] [cursor=pointer]
+              - generic [ref=f4e170]:
+                - paragraph [ref=f4e171]: $149.00
+                - paragraph [ref=f4e172]:
+                  - generic [ref=f4e175]: New
+          - article [ref=f4e176]:
+            - link "Thule TDSD-202 Autumnal" [ref=f4e177] [cursor=pointer]:
+              - /url: /product/thule-tdsd-202-autumnal-77116089/
+              - img "Thule TDSD-202 Autumnal" [ref=f4e178]
+            - generic [ref=f4e179]:
+              - generic [ref=f4e180]:
+                - generic [ref=f4e181]:
+                  - link "Thule TDSD-202 Autumnal" [ref=f4e182] [cursor=pointer]:
+                    - /url: /product/thule-tdsd-202-autumnal-77116089/
+                  - paragraph [ref=f4e183]: Thule
+                - button "Quick add Thule TDSD-202 Autumnal to cart" [ref=f4e184] [cursor=pointer]
+              - generic [ref=f4e189]:
+                - paragraph [ref=f4e190]: $149.00
+                - paragraph [ref=f4e191]:
+                  - generic [ref=f4e194]: New
+          - article [ref=f4e195]:
+            - link "Thule TDSD-202 Olivine" [ref=f4e196] [cursor=pointer]:
+              - /url: /product/thule-tdsd-202-olivine-77116094/
+              - img "Thule TDSD-202 Olivine" [ref=f4e197]
+            - generic [ref=f4e198]:
+              - generic [ref=f4e199]:
+                - generic [ref=f4e200]:
+                  - link "Thule TDSD-202 Olivine" [ref=f4e201] [cursor=pointer]:
+                    - /url: /product/thule-tdsd-202-olivine-77116094/
+                  - paragraph [ref=f4e202]: Thule
+                - button "Quick add Thule TDSD-202 Olivine to cart" [ref=f4e203] [cursor=pointer]
+              - generic [ref=f4e208]:
+                - paragraph [ref=f4e209]: $149.00
+                - paragraph [ref=f4e210]:
+                  - generic [ref=f4e213]: New
+  - contentinfo [ref=f4e214]:
+    - group "Why shop Driftline" [ref=f4e216]:
+      - generic [ref=f4e220]:
+        - paragraph [ref=f4e221]: Built in Colorado
+        - paragraph [ref=f4e222]: Designed and tested on our home waters.
+      - generic [ref=f4e227]:
+        - paragraph [ref=f4e228]: Lifetime repair
+        - paragraph [ref=f4e229]: We stand behind every piece.
+      - generic [ref=f4e234]:
+        - paragraph [ref=f4e235]: Premium materials
+        - paragraph [ref=f4e236]: Rugged, refined, and built to last.
+      - generic [ref=f4e243]:
+        - paragraph [ref=f4e244]: Free shipping
+        - paragraph [ref=f4e245]: On orders over $75 within the U.S.
+    - generic [ref=f4e246]:
+      - generic [ref=f4e247]:
+        - generic [ref=f4e248]:
+          - link "Driftline home" [ref=f4e249] [cursor=pointer]:
+            - /url: /
+            - text: DRIFTLINE
+          - paragraph [ref=f4e250]: Considered fishing gear for a life shaped by moving water.
+        - generic [ref=f4e251]:
+          - heading "Shop" [level=2] [ref=f4e252]
+          - list [ref=f4e253]:
+            - listitem [ref=f4e254]:
+              - link "All gear" [ref=f4e255] [cursor=pointer]:
+                - /url: /shop/
+            - listitem [ref=f4e256]:
+              - link "Line storage" [ref=f4e257] [cursor=pointer]:
+                - /url: /shop/?cat=line-storage
+            - listitem [ref=f4e258]:
+              - link "Tackle bags" [ref=f4e259] [cursor=pointer]:
+                - /url: /shop/?cat=tackle-bags
+            - listitem [ref=f4e260]:
+              - link "Waterproof gear" [ref=f4e261] [cursor=pointer]:
+                - /url: /shop/?cat=waterproof
+        - generic [ref=f4e262]:
+          - heading "Company" [level=2] [ref=f4e263]
+          - list [ref=f4e264]:
+            - listitem [ref=f4e265]:
+              - link "Our story" [ref=f4e266] [cursor=pointer]:
+                - /url: /about/
+            - listitem [ref=f4e267]:
+              - link "Account" [ref=f4e268] [cursor=pointer]:
+                - /url: /account/
+            - listitem [ref=f4e269]:
+              - link "Cart" [ref=f4e270] [cursor=pointer]:
+                - /url: /cart/
+        - generic [ref=f4e271]:
+          - heading "Legal" [level=2] [ref=f4e272]
+          - list [ref=f4e273]:
+            - listitem [ref=f4e274]:
+              - link "Privacy policy" [ref=f4e275] [cursor=pointer]:
+                - /url: /privacy/
+            - listitem [ref=f4e276]:
+              - link "Refund policy" [ref=f4e277] [cursor=pointer]:
+                - /url: /refund/
+            - listitem [ref=f4e278]:
+              - link "Terms of service" [ref=f4e279] [cursor=pointer]:
+                - /url: /terms/
+      - generic [ref=f4e280]:
+        - paragraph [ref=f4e281]: © 2026 Driftline. Built for the water.
+        - paragraph [ref=f4e282]: Designed and tested in Colorado.
+  - alert [ref=f4e283]

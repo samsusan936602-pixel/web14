@@ -1,0 +1,4 @@
+- generic [active] [ref=f25e1]:
+  - heading "429 Too Many Requests" [level=1] [ref=f25e3]
+  - separator [ref=f25e4]
+  - generic [ref=f25e5]: nginx

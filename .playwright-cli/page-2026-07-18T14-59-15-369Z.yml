@@ -1,0 +1,209 @@
+- generic [ref=f19e3]:
+  - generic [ref=f19e4]:
+    - banner [ref=f19e5]:
+      - list [ref=f19e6]:
+        - listitem [ref=f19e7]:
+          - link "Channel partners" [ref=f19e9] [cursor=pointer]:
+            - /url: /en/menu/channelpartners
+        - listitem [ref=f19e10]:
+          - link "Brand partners" [ref=f19e12] [cursor=pointer]:
+            - /url: /en/menu/manufacturers
+        - listitem [ref=f19e13]:
+          - link "Partners" [ref=f19e15] [cursor=pointer]:
+            - /url: https://www.iceclog.com/category/partners/
+      - generic [ref=f19e16]:
+        - link [ref=f19e17] [cursor=pointer]:
+          - /url: https://icecat.de/prefere/de/search?keyword=waterproof%20equipment%20case
+          - img "/static/images/biz.jpg" [ref=f19e18]
+        - link [ref=f19e19] [cursor=pointer]:
+          - /url: https://icecat.nl/prefere/nl/search?keyword=waterproof%20equipment%20case
+          - img "/static/images/biz.jpg" [ref=f19e20]
+        - link [ref=f19e21] [cursor=pointer]:
+          - /url: https://icecat.es/prefere/es/search?keyword=waterproof%20equipment%20case
+          - img "/static/images/biz.jpg" [ref=f19e22]
+        - link [ref=f19e23] [cursor=pointer]:
+          - /url: https://icecat.co.uk/prefere/gb/search?keyword=waterproof%20equipment%20case
+          - img "/static/images/biz.jpg" [ref=f19e24]
+        - link [ref=f19e25] [cursor=pointer]:
+          - /url: https://icecat.us/prefere/us/search?keyword=waterproof%20equipment%20case
+          - img "/static/images/biz.jpg" [ref=f19e26]
+        - link [ref=f19e27] [cursor=pointer]:
+          - /url: https://pricecat.be/prefere/be/search?keyword=waterproof%20equipment%20case
+          - img "/static/images/biz.jpg" [ref=f19e28]
+        - link [ref=f19e29] [cursor=pointer]:
+          - /url: https://icecat.com.ua/prefere/ua/search?keyword=waterproof%20equipment%20case
+          - img "/static/images/biz.jpg" [ref=f19e30]
+        - link [ref=f19e31] [cursor=pointer]:
+          - /url: https://icecat.se/prefere/se/search?keyword=waterproof%20equipment%20case
+          - img "/static/images/biz.jpg" [ref=f19e32]
+        - link [ref=f19e33] [cursor=pointer]:
+          - /url: https://icecat.at/prefere/at/search?keyword=waterproof%20equipment%20case
+          - img "/static/images/biz.jpg" [ref=f19e34]
+        - link [ref=f19e35] [cursor=pointer]:
+          - /url: https://icecat.ch/prefere/ch/search?keyword=waterproof%20equipment%20case
+          - img "/static/images/biz.jpg" [ref=f19e36]
+        - link [ref=f19e37] [cursor=pointer]:
+          - /url: https://icecat.it/prefere/it/search?keyword=waterproof%20equipment%20case
+          - img "/static/images/biz.jpg" [ref=f19e38]
+        - link "More" [ref=f19e39] [cursor=pointer]:
+          - /url: /en/menu/country
+      - generic [ref=f19e40]:
+        - link "Country:" [ref=f19e42] [cursor=pointer]:
+          - /url: /en/menu/country
+        - img "Worldwide" [ref=f19e44]
+      - generic [ref=f19e46]:
+        - button "Language" [ref=f19e48] [cursor=pointer]
+        - generic [ref=f19e50]: English
+    - generic [ref=f19e57]:
+      - link [ref=f19e58] [cursor=pointer]:
+        - /url: /en
+        - img "logo" [ref=f19e59]
+      - generic [ref=f19e60]:
+        - generic [ref=f19e61]:
+          - textbox [ref=f19e62]
+          - button "Icecat search" [ref=f19e63] [cursor=pointer]
+        - generic [ref=f19e65]:
+          - text: "Icecat: syndicator of product information via global"
+          - link "open catalog" [ref=f19e66] [cursor=pointer]:
+            - /url: /en/menu/manufacturers
+          - text: with more than 29565390 data-sheets &
+          - link "29477 brands" [ref=f19e67] [cursor=pointer]:
+            - /url: /en/brands
+          - link "– register (free)" [ref=f19e68] [cursor=pointer]:
+            - /url: /en/registration
+    - generic [ref=f19e69]:
+      - generic [ref=f19e70]:
+        - link "Main page" [ref=f19e71] [cursor=pointer]:
+          - /url: /en
+        - link "product(s) found" [ref=f19e74] [cursor=pointer]:
+          - /url: https://icecat.biz/en/search?keyword=waterproof%20equipment%20case
+      - generic [ref=f19e75]:
+        - link "Facebook" [ref=f19e76] [cursor=pointer]:
+          - /url: https://www.facebook.com/sharer/sharer.php?u=https://icecat.biz/en/search?keyword=waterproof%20equipment%20case
+        - link "Twitter" [ref=f19e77] [cursor=pointer]:
+          - /url: https://twitter.com/intent/tweet?text=https://icecat.biz/en/search?keyword=waterproof%20equipment%20case
+        - link "LinkedIn" [ref=f19e78] [cursor=pointer]:
+          - /url: https://www.linkedin.com/shareArticle?mini=true&url=https://icecat.biz/en/search?keyword=waterproof%20equipment%20case
+    - generic [ref=f19e79]:
+      - generic [ref=f19e80]:
+        - complementary [ref=f19e81]:
+          - paragraph [ref=f19e82]: What are your requirements?
+          - generic [ref=f19e83]: Select brand
+          - generic [ref=f19e88]: Select category
+          - generic [ref=f19e93]:
+            - generic [ref=f19e94]: 3D tour
+            - checkbox "3D tour" [ref=f19e95]
+          - generic [ref=f19e96]:
+            - generic [ref=f19e97]: Video
+            - checkbox "Video" [ref=f19e98]
+          - generic [ref=f19e99]:
+            - generic [ref=f19e100]: Reviews
+            - checkbox "Reviews" [ref=f19e101]
+          - generic [ref=f19e102]:
+            - generic [ref=f19e103]: Reasons to buy
+            - checkbox "Reasons to buy" [ref=f19e104]
+          - generic [ref=f19e105]:
+            - generic [ref=f19e106]: Product stories
+            - checkbox "Product stories" [ref=f19e107]
+          - generic [ref=f19e108]:
+            - generic [ref=f19e109]: Related products
+            - checkbox "Related products" [ref=f19e110]
+          - generic [ref=f19e111]:
+            - generic [ref=f19e112]: Brand PDF
+            - checkbox "Brand PDF" [ref=f19e113]
+          - generic [ref=f19e114] [cursor=pointer]: Reset all filters
+        - generic [ref=f19e116]:
+          - link "Contact us" [ref=f19e118] [cursor=pointer]:
+            - /url: /en/menu/contacts
+          - link "Register (free)" [ref=f19e120] [cursor=pointer]:
+            - /url: /en/registration
+      - generic [ref=f19e121]:
+        - generic [ref=f19e122]:
+          - combobox [ref=f19e123] [cursor=pointer]:
+            - option "Relevance" [selected]
+            - option "Popularity"
+            - 'option "Sort by date: old to new"'
+            - 'option "Sort by date: new to old"'
+          - generic "Line mode" [ref=f19e124]
+          - generic "Grid mode" [ref=f19e125] [cursor=pointer]
+        - progressbar [ref=f19e127]
+  - contentinfo [ref=f19e130]:
+    - generic [ref=f19e131]:
+      - generic [ref=f19e132]:
+        - generic [ref=f19e133]:
+          - link "Home page" [ref=f19e134] [cursor=pointer]:
+            - /url: /en/
+            - img "Icecat logo" [ref=f19e135]
+          - paragraph [ref=f19e136]: Icecat NV offers an AI-powered global platform for the management and syndication of product content for Ecommerce.
+          - link "Contact us" [ref=f19e137] [cursor=pointer]:
+            - /url: /en/menu/contacts
+        - generic [ref=f19e138]:
+          - heading "Company" [level=3] [ref=f19e139]
+          - list [ref=f19e140]:
+            - listitem [ref=f19e141]:
+              - link "About Us" [ref=f19e142] [cursor=pointer]:
+                - /url: https://icecat.com/about-us/
+            - listitem [ref=f19e143]:
+              - link "Sponsors" [ref=f19e144] [cursor=pointer]:
+                - /url: /en/menu/partners
+            - listitem [ref=f19e145]:
+              - link "Blog" [ref=f19e146] [cursor=pointer]:
+                - /url: https://iceclog.com
+        - generic [ref=f19e147]:
+          - heading "Brand Partners" [level=3] [ref=f19e148]
+          - list [ref=f19e149]:
+            - listitem [ref=f19e150]:
+              - link "Open Icecat" [ref=f19e151] [cursor=pointer]:
+                - /url: /en/menu/manufacturers
+            - listitem [ref=f19e152]:
+              - link "Icecat Studio" [ref=f19e153] [cursor=pointer]:
+                - /url: https://icecat.com/rich-content-brands/
+            - listitem [ref=f19e154]:
+              - link "Free Brand Cloud" [ref=f19e155] [cursor=pointer]:
+                - /url: https://bo.icecat.biz/
+            - listitem [ref=f19e156]:
+              - link "Pricing" [ref=f19e157] [cursor=pointer]:
+                - /url: https://icecat.com/pricing-brands/
+        - generic [ref=f19e158]:
+          - heading "Channel Partners" [level=3] [ref=f19e159]
+          - list [ref=f19e160]:
+            - listitem [ref=f19e161]:
+              - link "Open Icecat" [ref=f19e162] [cursor=pointer]:
+                - /url: /en/menu/channelpartners
+            - listitem [ref=f19e163]:
+              - link "Full Icecat" [ref=f19e164] [cursor=pointer]:
+                - /url: /en/menu/channelmarketing
+            - listitem [ref=f19e165]:
+              - link "Product Stories" [ref=f19e166] [cursor=pointer]:
+                - /url: https://icecat.com/rich-content-users/
+            - listitem [ref=f19e167]:
+              - link "Icecat Reviews" [ref=f19e168] [cursor=pointer]:
+                - /url: https://icecat.com/reviews-content-users/
+            - listitem [ref=f19e169]:
+              - link "Pricing" [ref=f19e170] [cursor=pointer]:
+                - /url: https://icecat.com/pricing-content-users/
+        - generic [ref=f19e171]:
+          - generic [ref=f19e172]:
+            - heading "Popular Links" [level=3] [ref=f19e173]
+            - list [ref=f19e174]:
+              - listitem [ref=f19e175]:
+                - link "Brand Analytics" [ref=f19e176] [cursor=pointer]:
+                  - /url: /en/brands
+              - listitem [ref=f19e177]:
+                - link "Category Analytics" [ref=f19e178] [cursor=pointer]:
+                  - /url: /en/categories
+              - listitem [ref=f19e179]:
+                - link "User Manuals" [ref=f19e180] [cursor=pointer]:
+                  - /url: https://iceclog.com/manual-overview-for-brands-and-retailers/
+          - generic [ref=f19e181]:
+            - link "Share on LinkedIn" [ref=f19e182] [cursor=pointer]:
+              - /url: https://www.linkedin.com/company/officialicecat/
+            - link "Share on YouTube" [ref=f19e184] [cursor=pointer]:
+              - /url: https://www.youtube.com/channel/UCRUJeX0Gxdn4gRmeQeaC2Bg
+      - generic [ref=f19e186]:
+        - generic [ref=f19e187]: © 2026 Icecat N.V. All rights reserved.
+        - generic [ref=f19e188]:
+          - link "Privacy policy" [ref=f19e189] [cursor=pointer]:
+            - /url: /en/menu/privacy
+          - link "Terms of Use" [ref=f19e190] [cursor=pointer]:
+            - /url: https://iceclog.com/open-icecat-fair-use-policy/

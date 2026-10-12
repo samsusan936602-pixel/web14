@@ -1,0 +1,889 @@
+- generic [active] [ref=e1]:
+  - link "Skip to main content" [ref=e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=e3]:
+    - navigation "Primary navigation" [ref=e4]:
+      - link "Driftline home" [ref=e5] [cursor=pointer]:
+        - /url: /
+        - text: DRIFTLINE
+      - generic [ref=e6]:
+        - link "Shop" [ref=e7] [cursor=pointer]:
+          - /url: /shop/
+        - link "Collections" [ref=e8] [cursor=pointer]:
+          - /url: /shop/
+        - link "Journal" [ref=e9] [cursor=pointer]:
+          - /url: /about/
+        - link "Our Story" [ref=e10] [cursor=pointer]:
+          - /url: /about/
+      - generic [ref=e11]:
+        - link "Search" [ref=e12] [cursor=pointer]:
+          - /url: /shop/
+        - link "Login" [ref=e16] [cursor=pointer]:
+          - /url: /account/
+        - button "Cart, 0 items" [ref=e20] [cursor=pointer]
+  - main [ref=e25]:
+    - generic [ref=e27]:
+      - generic [ref=e28]:
+        - paragraph [ref=e29]: Field catalog
+        - generic [ref=e30]:
+          - generic [ref=e31]:
+            - heading "Shop all gear" [level=1] [ref=e32]
+            - paragraph [ref=e33]: Purpose-built storage and tools for ordered days on the water.
+          - paragraph [ref=e34]:
+            - generic [ref=e35]: 50 gear systems
+            - generic [ref=e36]: ·
+            - generic [ref=e37]: 50 variants
+      - generic [ref=e38]:
+        - generic [ref=e39]:
+          - generic [ref=e40]: Search gear
+          - searchbox "Search gear" [ref=e41]
+        - generic [ref=e43]:
+          - generic [ref=e44]: Sort
+          - combobox "Sort products" [ref=e45]:
+            - option "Featured" [selected]
+            - 'option "Price: Low to High"'
+            - 'option "Price: High to Low"'
+            - option "Top Rated"
+      - generic [ref=e46]:
+        - complementary "Catalog filters" [ref=e47]:
+          - generic [ref=e48]:
+            - group "Category" [ref=e49]:
+              - generic [ref=e51]:
+                - button "All gear" [pressed] [ref=e52] [cursor=pointer]
+                - button "Line Storage" [ref=e53] [cursor=pointer]
+                - button "Hook Boxes" [ref=e54] [cursor=pointer]
+                - button "Lure Storage" [ref=e55] [cursor=pointer]
+                - button "Tools" [ref=e56] [cursor=pointer]
+                - button "Tackle Bags" [ref=e57] [cursor=pointer]
+                - button "Waterproof Gear" [ref=e58] [cursor=pointer]
+                - button "Electronics" [ref=e59] [cursor=pointer]
+            - group "Attributes" [ref=e60]:
+              - generic [ref=e62]:
+                - button "Filter by waterproof" [ref=e63] [cursor=pointer]: waterproof
+                - button "Filter by storage" [ref=e64] [cursor=pointer]: storage
+                - button "Filter by tools" [ref=e65] [cursor=pointer]: tools
+                - button "Filter by lures" [ref=e66] [cursor=pointer]: lures
+                - button "Filter by hooks" [ref=e67] [cursor=pointer]: hooks
+                - button "Filter by bag" [ref=e68] [cursor=pointer]: bag
+                - button "Filter by electronics" [ref=e69] [cursor=pointer]: electronics
+            - generic [ref=e70]:
+              - generic [ref=e71]:
+                - text: Price
+                - generic [ref=e72]: Up to $160.00
+              - slider "Maximum price" [ref=e73]: "160"
+        - region "Catalog results" [ref=e74]:
+          - generic [ref=e75]:
+            - article [ref=e76]:
+              - link "Leitz Storage Box MyBox WOW Small with lid" [ref=e77] [cursor=pointer]:
+                - /url: /product/leitz-storage-box-mybox-wow-small-with-lid-102190793/
+                - img "Leitz Storage Box MyBox WOW Small with lid" [ref=e78]
+              - generic [ref=e79]:
+                - generic [ref=e80]:
+                  - generic [ref=e81]:
+                    - link "Leitz Storage Box MyBox WOW Small with lid" [ref=e82] [cursor=pointer]:
+                      - /url: /product/leitz-storage-box-mybox-wow-small-with-lid-102190793/
+                    - paragraph [ref=e83]: Leitz
+                  - button "Quick add Leitz Storage Box MyBox WOW Small with lid to cart" [ref=e84] [cursor=pointer]
+                - generic [ref=e89]:
+                  - paragraph [ref=e90]: $22.00
+                  - paragraph [ref=e91]:
+                    - generic [ref=e94]: New
+            - article [ref=e95]:
+              - link "Leitz Storage Box MyBox WOW Small with lid" [ref=e96] [cursor=pointer]:
+                - /url: /product/leitz-storage-box-mybox-wow-small-with-lid-102190803/
+                - img "Leitz Storage Box MyBox WOW Small with lid" [ref=e97]
+              - generic [ref=e98]:
+                - generic [ref=e99]:
+                  - generic [ref=e100]:
+                    - link "Leitz Storage Box MyBox WOW Small with lid" [ref=e101] [cursor=pointer]:
+                      - /url: /product/leitz-storage-box-mybox-wow-small-with-lid-102190803/
+                    - paragraph [ref=e102]: Leitz
+                  - button "Quick add Leitz Storage Box MyBox WOW Small with lid to cart" [ref=e103] [cursor=pointer]
+                - generic [ref=e108]:
+                  - paragraph [ref=e109]: $24.00
+                  - paragraph [ref=e110]:
+                    - generic [ref=e113]: New
+            - article [ref=e114]:
+              - link "Leitz Storage Box MyBox WOW Small with lid" [ref=e115] [cursor=pointer]:
+                - /url: /product/leitz-storage-box-mybox-wow-small-with-lid-102190807/
+                - img "Leitz Storage Box MyBox WOW Small with lid" [ref=e116]
+              - generic [ref=e117]:
+                - generic [ref=e118]:
+                  - generic [ref=e119]:
+                    - link "Leitz Storage Box MyBox WOW Small with lid" [ref=e120] [cursor=pointer]:
+                      - /url: /product/leitz-storage-box-mybox-wow-small-with-lid-102190807/
+                    - paragraph [ref=e121]: Leitz
+                  - button "Quick add Leitz Storage Box MyBox WOW Small with lid to cart" [ref=e122] [cursor=pointer]
+                - generic [ref=e127]:
+                  - paragraph [ref=e128]: $26.00
+                  - paragraph [ref=e129]:
+                    - generic [ref=e132]: New
+            - article [ref=e133]:
+              - link "Leitz MyBox Small with lid, Storage Box" [ref=e134] [cursor=pointer]:
+                - /url: /product/leitz-mybox-small-with-lid-storage-box-37592425/
+                - img "Leitz MyBox Small with lid, Storage Box" [ref=e135]
+              - generic [ref=e136]:
+                - generic [ref=e137]:
+                  - generic [ref=e138]:
+                    - link "Leitz MyBox Small with lid, Storage Box" [ref=e139] [cursor=pointer]:
+                      - /url: /product/leitz-mybox-small-with-lid-storage-box-37592425/
+                    - paragraph [ref=e140]: Leitz
+                  - button "Quick add Leitz MyBox Small with lid, Storage Box to cart" [ref=e141] [cursor=pointer]
+                - generic [ref=e146]:
+                  - paragraph [ref=e147]: $27.00
+                  - paragraph [ref=e148]:
+                    - generic [ref=e151]: New
+            - article [ref=e152]:
+              - link "Leitz Storage Box MyBox WOW Small with lid" [ref=e153] [cursor=pointer]:
+                - /url: /product/leitz-storage-box-mybox-wow-small-with-lid-37592426/
+                - img "Leitz Storage Box MyBox WOW Small with lid" [ref=e154]
+              - generic [ref=e155]:
+                - generic [ref=e156]:
+                  - generic [ref=e157]:
+                    - link "Leitz Storage Box MyBox WOW Small with lid" [ref=e158] [cursor=pointer]:
+                      - /url: /product/leitz-storage-box-mybox-wow-small-with-lid-37592426/
+                    - paragraph [ref=e159]: Leitz
+                  - button "Quick add Leitz Storage Box MyBox WOW Small with lid to cart" [ref=e160] [cursor=pointer]
+                - generic [ref=e165]:
+                  - paragraph [ref=e166]: $29.00
+                  - paragraph [ref=e167]:
+                    - generic [ref=e170]: New
+            - article [ref=e171]:
+              - link "Leitz Storage Box MyBox WOW Small with lid" [ref=e172] [cursor=pointer]:
+                - /url: /product/leitz-storage-box-mybox-wow-small-with-lid-37592427/
+                - img "Leitz Storage Box MyBox WOW Small with lid" [ref=e173]
+              - generic [ref=e174]:
+                - generic [ref=e175]:
+                  - generic [ref=e176]:
+                    - link "Leitz Storage Box MyBox WOW Small with lid" [ref=e177] [cursor=pointer]:
+                      - /url: /product/leitz-storage-box-mybox-wow-small-with-lid-37592427/
+                    - paragraph [ref=e178]: Leitz
+                  - button "Quick add Leitz Storage Box MyBox WOW Small with lid to cart" [ref=e179] [cursor=pointer]
+                - generic [ref=e184]:
+                  - paragraph [ref=e185]: $30.00
+                  - paragraph [ref=e186]:
+                    - generic [ref=e189]: New
+            - article [ref=e190]:
+              - link "Leitz Storage Box MyBox WOW Small with lid" [ref=e191] [cursor=pointer]:
+                - /url: /product/leitz-storage-box-mybox-wow-small-with-lid-77740506/
+                - img "Leitz Storage Box MyBox WOW Small with lid" [ref=e192]
+              - generic [ref=e193]:
+                - generic [ref=e194]:
+                  - generic [ref=e195]:
+                    - link "Leitz Storage Box MyBox WOW Small with lid" [ref=e196] [cursor=pointer]:
+                      - /url: /product/leitz-storage-box-mybox-wow-small-with-lid-77740506/
+                    - paragraph [ref=e197]: Leitz
+                  - button "Quick add Leitz Storage Box MyBox WOW Small with lid to cart" [ref=e198] [cursor=pointer]
+                - generic [ref=e203]:
+                  - paragraph [ref=e204]: $32.00
+                  - paragraph [ref=e205]:
+                    - generic [ref=e208]: New
+            - article [ref=e209]:
+              - link "Leitz Storage Box MyBox WOW Small with lid" [ref=e210] [cursor=pointer]:
+                - /url: /product/leitz-storage-box-mybox-wow-small-with-lid-77740514/
+                - img "Leitz Storage Box MyBox WOW Small with lid" [ref=e211]
+              - generic [ref=e212]:
+                - generic [ref=e213]:
+                  - generic [ref=e214]:
+                    - link "Leitz Storage Box MyBox WOW Small with lid" [ref=e215] [cursor=pointer]:
+                      - /url: /product/leitz-storage-box-mybox-wow-small-with-lid-77740514/
+                    - paragraph [ref=e216]: Leitz
+                  - button "Quick add Leitz Storage Box MyBox WOW Small with lid to cart" [ref=e217] [cursor=pointer]
+                - generic [ref=e222]:
+                  - paragraph [ref=e223]: $34.00
+                  - paragraph [ref=e224]:
+                    - generic [ref=e227]: New
+            - article [ref=e228]:
+              - link "Leitz Click & Store WOW Small Storage Box" [ref=e229] [cursor=pointer]:
+                - /url: /product/leitz-click-and-store-wow-small-storage-box-118304236/
+                - img "Leitz Click & Store WOW Small Storage Box" [ref=e230]
+              - generic [ref=e231]:
+                - generic [ref=e232]:
+                  - generic [ref=e233]:
+                    - link "Leitz Click & Store WOW Small Storage Box" [ref=e234] [cursor=pointer]:
+                      - /url: /product/leitz-click-and-store-wow-small-storage-box-118304236/
+                    - paragraph [ref=e235]: Leitz
+                  - button "Quick add Leitz Click & Store WOW Small Storage Box to cart" [ref=e236] [cursor=pointer]
+                - generic [ref=e241]:
+                  - paragraph [ref=e242]: $36.00
+                  - paragraph [ref=e243]:
+                    - generic [ref=e246]: New
+            - article [ref=e247]:
+              - link "Leitz MyBox Organiser Tray Long, Storage" [ref=e248] [cursor=pointer]:
+                - /url: /product/leitz-mybox-organiser-tray-long-storage-37592433/
+                - img "Leitz MyBox Organiser Tray Long, Storage" [ref=e249]
+              - generic [ref=e250]:
+                - generic [ref=e251]:
+                  - generic [ref=e252]:
+                    - link "Leitz MyBox Organiser Tray Long, Storage" [ref=e253] [cursor=pointer]:
+                      - /url: /product/leitz-mybox-organiser-tray-long-storage-37592433/
+                    - paragraph [ref=e254]: Leitz
+                  - button "Quick add Leitz MyBox Organiser Tray Long, Storage to cart" [ref=e255] [cursor=pointer]
+                - generic [ref=e260]:
+                  - paragraph [ref=e261]: $18.00
+                  - paragraph [ref=e262]:
+                    - generic [ref=e265]: New
+            - article [ref=e266]:
+              - link "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e267] [cursor=pointer]:
+                - /url: /product/leitz-organizer-tray-long-storage-mybox-wow-37592434/
+                - img "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e268]
+              - generic [ref=e269]:
+                - generic [ref=e270]:
+                  - generic [ref=e271]:
+                    - link "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e272] [cursor=pointer]:
+                      - /url: /product/leitz-organizer-tray-long-storage-mybox-wow-37592434/
+                    - paragraph [ref=e273]: Leitz
+                  - button "Quick add Leitz Organizer Tray Long, Storage MyBox WOW to cart" [ref=e274] [cursor=pointer]
+                - generic [ref=e279]:
+                  - paragraph [ref=e280]: $19.00
+                  - paragraph [ref=e281]:
+                    - generic [ref=e284]: New
+            - article [ref=e285]:
+              - link "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e286] [cursor=pointer]:
+                - /url: /product/leitz-organizer-tray-long-storage-mybox-wow-37592435/
+                - img "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e287]
+              - generic [ref=e288]:
+                - generic [ref=e289]:
+                  - generic [ref=e290]:
+                    - link "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e291] [cursor=pointer]:
+                      - /url: /product/leitz-organizer-tray-long-storage-mybox-wow-37592435/
+                    - paragraph [ref=e292]: Leitz
+                  - button "Quick add Leitz Organizer Tray Long, Storage MyBox WOW to cart" [ref=e293] [cursor=pointer]
+                - generic [ref=e298]:
+                  - paragraph [ref=e299]: $20.00
+                  - paragraph [ref=e300]:
+                    - generic [ref=e303]: New
+            - article [ref=e304]:
+              - link "Leitz MyBox Organiser Tray with handle Large, Storage" [ref=e305] [cursor=pointer]:
+                - /url: /product/leitz-mybox-organiser-tray-with-handle-large-storage-37592437/
+                - img "Leitz MyBox Organiser Tray with handle Large, Storage" [ref=e306]
+              - generic [ref=e307]:
+                - generic [ref=e308]:
+                  - generic [ref=e309]:
+                    - link "Leitz MyBox Organiser Tray with handle Large, Storage" [ref=e310] [cursor=pointer]:
+                      - /url: /product/leitz-mybox-organiser-tray-with-handle-large-storage-37592437/
+                    - paragraph [ref=e311]: Leitz
+                  - button "Quick add Leitz MyBox Organiser Tray with handle Large, Storage to cart" [ref=e312] [cursor=pointer]
+                - generic [ref=e317]:
+                  - paragraph [ref=e318]: $24.00
+                  - paragraph [ref=e319]:
+                    - generic [ref=e322]: New
+            - article [ref=e323]:
+              - link "Leitz MyBox Organiser Tray with handle Small, Storage" [ref=e324] [cursor=pointer]:
+                - /url: /product/leitz-mybox-organiser-tray-with-handle-small-storage-37592438/
+                - img "Leitz MyBox Organiser Tray with handle Small, Storage" [ref=e325]
+              - generic [ref=e326]:
+                - generic [ref=e327]:
+                  - generic [ref=e328]:
+                    - link "Leitz MyBox Organiser Tray with handle Small, Storage" [ref=e329] [cursor=pointer]:
+                      - /url: /product/leitz-mybox-organiser-tray-with-handle-small-storage-37592438/
+                    - paragraph [ref=e330]: Leitz
+                  - button "Quick add Leitz MyBox Organiser Tray with handle Small, Storage to cart" [ref=e331] [cursor=pointer]
+                - generic [ref=e336]:
+                  - paragraph [ref=e337]: $26.00
+                  - paragraph [ref=e338]:
+                    - generic [ref=e341]: New
+            - article [ref=e342]:
+              - link "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e343] [cursor=pointer]:
+                - /url: /product/leitz-organizer-tray-long-storage-mybox-wow-77740492/
+                - img "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e344]
+              - generic [ref=e345]:
+                - generic [ref=e346]:
+                  - generic [ref=e347]:
+                    - link "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e348] [cursor=pointer]:
+                      - /url: /product/leitz-organizer-tray-long-storage-mybox-wow-77740492/
+                    - paragraph [ref=e349]: Leitz
+                  - button "Quick add Leitz Organizer Tray Long, Storage MyBox WOW to cart" [ref=e350] [cursor=pointer]
+                - generic [ref=e355]:
+                  - paragraph [ref=e356]: $27.00
+                  - paragraph [ref=e357]:
+                    - generic [ref=e360]: New
+            - article [ref=e361]:
+              - link "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e362] [cursor=pointer]:
+                - /url: /product/leitz-organizer-tray-long-storage-mybox-wow-77740525/
+                - img "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e363]
+              - generic [ref=e364]:
+                - generic [ref=e365]:
+                  - generic [ref=e366]:
+                    - link "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e367] [cursor=pointer]:
+                      - /url: /product/leitz-organizer-tray-long-storage-mybox-wow-77740525/
+                    - paragraph [ref=e368]: Leitz
+                  - button "Quick add Leitz Organizer Tray Long, Storage MyBox WOW to cart" [ref=e369] [cursor=pointer]
+                - generic [ref=e374]:
+                  - paragraph [ref=e375]: $29.00
+                  - paragraph [ref=e376]:
+                    - generic [ref=e379]: New
+            - article [ref=e380]:
+              - link "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e381] [cursor=pointer]:
+                - /url: /product/leitz-organizer-tray-long-storage-mybox-wow-102190831/
+                - img "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e382]
+              - generic [ref=e383]:
+                - generic [ref=e384]:
+                  - generic [ref=e385]:
+                    - link "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e386] [cursor=pointer]:
+                      - /url: /product/leitz-organizer-tray-long-storage-mybox-wow-102190831/
+                    - paragraph [ref=e387]: Leitz
+                  - button "Quick add Leitz Organizer Tray Long, Storage MyBox WOW to cart" [ref=e388] [cursor=pointer]
+                - generic [ref=e393]:
+                  - paragraph [ref=e394]: $31.00
+                  - paragraph [ref=e395]:
+                    - generic [ref=e398]: New
+            - article [ref=e399]:
+              - link "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e400] [cursor=pointer]:
+                - /url: /product/leitz-organizer-tray-long-storage-mybox-wow-102190834/
+                - img "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e401]
+              - generic [ref=e402]:
+                - generic [ref=e403]:
+                  - generic [ref=e404]:
+                    - link "Leitz Organizer Tray Long, Storage MyBox WOW" [ref=e405] [cursor=pointer]:
+                      - /url: /product/leitz-organizer-tray-long-storage-mybox-wow-102190834/
+                    - paragraph [ref=e406]: Leitz
+                  - button "Quick add Leitz Organizer Tray Long, Storage MyBox WOW to cart" [ref=e407] [cursor=pointer]
+                - generic [ref=e412]:
+                  - paragraph [ref=e413]: $33.00
+                  - paragraph [ref=e414]:
+                    - generic [ref=e417]: New
+            - article [ref=e418]:
+              - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e419] [cursor=pointer]:
+                - /url: /product/leitz-click-and-store-wow-medium-organiser-box-24964113/
+                - img "Leitz Click & Store WOW Medium Organiser Box" [ref=e420]
+              - generic [ref=e421]:
+                - generic [ref=e422]:
+                  - generic [ref=e423]:
+                    - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e424] [cursor=pointer]:
+                      - /url: /product/leitz-click-and-store-wow-medium-organiser-box-24964113/
+                    - paragraph [ref=e425]: Leitz
+                  - button "Quick add Leitz Click & Store WOW Medium Organiser Box to cart" [ref=e426] [cursor=pointer]
+                - generic [ref=e431]:
+                  - paragraph [ref=e432]: $34.00
+                  - paragraph [ref=e433]:
+                    - generic [ref=e436]: New
+            - article [ref=e437]:
+              - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e438] [cursor=pointer]:
+                - /url: /product/leitz-click-and-store-wow-medium-organiser-box-24964114/
+                - img "Leitz Click & Store WOW Medium Organiser Box" [ref=e439]
+              - generic [ref=e440]:
+                - generic [ref=e441]:
+                  - generic [ref=e442]:
+                    - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e443] [cursor=pointer]:
+                      - /url: /product/leitz-click-and-store-wow-medium-organiser-box-24964114/
+                    - paragraph [ref=e444]: Leitz
+                  - button "Quick add Leitz Click & Store WOW Medium Organiser Box to cart" [ref=e445] [cursor=pointer]
+                - generic [ref=e450]:
+                  - paragraph [ref=e451]: $36.00
+                  - paragraph [ref=e452]:
+                    - generic [ref=e455]: New
+            - article [ref=e456]:
+              - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e457] [cursor=pointer]:
+                - /url: /product/leitz-click-and-store-wow-medium-organiser-box-24964115/
+                - img "Leitz Click & Store WOW Medium Organiser Box" [ref=e458]
+              - generic [ref=e459]:
+                - generic [ref=e460]:
+                  - generic [ref=e461]:
+                    - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e462] [cursor=pointer]:
+                      - /url: /product/leitz-click-and-store-wow-medium-organiser-box-24964115/
+                    - paragraph [ref=e463]: Leitz
+                  - button "Quick add Leitz Click & Store WOW Medium Organiser Box to cart" [ref=e464] [cursor=pointer]
+                - generic [ref=e469]:
+                  - paragraph [ref=e470]: $38.00
+                  - paragraph [ref=e471]:
+                    - generic [ref=e474]: New
+            - article [ref=e475]:
+              - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e476] [cursor=pointer]:
+                - /url: /product/leitz-click-and-store-wow-medium-organiser-box-24964117/
+                - img "Leitz Click & Store WOW Medium Organiser Box" [ref=e477]
+              - generic [ref=e478]:
+                - generic [ref=e479]:
+                  - generic [ref=e480]:
+                    - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e481] [cursor=pointer]:
+                      - /url: /product/leitz-click-and-store-wow-medium-organiser-box-24964117/
+                    - paragraph [ref=e482]: Leitz
+                  - button "Quick add Leitz Click & Store WOW Medium Organiser Box to cart" [ref=e483] [cursor=pointer]
+                - generic [ref=e488]:
+                  - paragraph [ref=e489]: $39.00
+                  - paragraph [ref=e490]:
+                    - generic [ref=e493]: New
+            - article [ref=e494]:
+              - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e495] [cursor=pointer]:
+                - /url: /product/leitz-click-and-store-wow-medium-organiser-box-24964118/
+                - img "Leitz Click & Store WOW Medium Organiser Box" [ref=e496]
+              - generic [ref=e497]:
+                - generic [ref=e498]:
+                  - generic [ref=e499]:
+                    - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e500] [cursor=pointer]:
+                      - /url: /product/leitz-click-and-store-wow-medium-organiser-box-24964118/
+                    - paragraph [ref=e501]: Leitz
+                  - button "Quick add Leitz Click & Store WOW Medium Organiser Box to cart" [ref=e502] [cursor=pointer]
+                - generic [ref=e507]:
+                  - paragraph [ref=e508]: $42.00
+                  - paragraph [ref=e509]:
+                    - generic [ref=e512]: New
+            - article [ref=e513]:
+              - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e514] [cursor=pointer]:
+                - /url: /product/leitz-click-and-store-wow-medium-organiser-box-24964120/
+                - img "Leitz Click & Store WOW Medium Organiser Box" [ref=e515]
+              - generic [ref=e516]:
+                - generic [ref=e517]:
+                  - generic [ref=e518]:
+                    - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e519] [cursor=pointer]:
+                      - /url: /product/leitz-click-and-store-wow-medium-organiser-box-24964120/
+                    - paragraph [ref=e520]: Leitz
+                  - button "Quick add Leitz Click & Store WOW Medium Organiser Box to cart" [ref=e521] [cursor=pointer]
+                - generic [ref=e526]:
+                  - paragraph [ref=e527]: $44.00
+                  - paragraph [ref=e528]:
+                    - generic [ref=e531]: New
+            - article [ref=e532]:
+              - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e533] [cursor=pointer]:
+                - /url: /product/leitz-click-and-store-wow-medium-organiser-box-102191005/
+                - img "Leitz Click & Store WOW Medium Organiser Box" [ref=e534]
+              - generic [ref=e535]:
+                - generic [ref=e536]:
+                  - generic [ref=e537]:
+                    - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e538] [cursor=pointer]:
+                      - /url: /product/leitz-click-and-store-wow-medium-organiser-box-102191005/
+                    - paragraph [ref=e539]: Leitz
+                  - button "Quick add Leitz Click & Store WOW Medium Organiser Box to cart" [ref=e540] [cursor=pointer]
+                - generic [ref=e545]:
+                  - paragraph [ref=e546]: $46.00
+                  - paragraph [ref=e547]:
+                    - generic [ref=e550]: New
+            - article [ref=e551]:
+              - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e552] [cursor=pointer]:
+                - /url: /product/leitz-click-and-store-wow-medium-organiser-box-102191009/
+                - img "Leitz Click & Store WOW Medium Organiser Box" [ref=e553]
+              - generic [ref=e554]:
+                - generic [ref=e555]:
+                  - generic [ref=e556]:
+                    - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e557] [cursor=pointer]:
+                      - /url: /product/leitz-click-and-store-wow-medium-organiser-box-102191009/
+                    - paragraph [ref=e558]: Leitz
+                  - button "Quick add Leitz Click & Store WOW Medium Organiser Box to cart" [ref=e559] [cursor=pointer]
+                - generic [ref=e564]:
+                  - paragraph [ref=e565]: $48.00
+                  - paragraph [ref=e566]:
+                    - generic [ref=e569]: New
+            - article [ref=e570]:
+              - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e571] [cursor=pointer]:
+                - /url: /product/leitz-click-and-store-wow-medium-organiser-box-118304238/
+                - img "Leitz Click & Store WOW Medium Organiser Box" [ref=e572]
+              - generic [ref=e573]:
+                - generic [ref=e574]:
+                  - generic [ref=e575]:
+                    - link "Leitz Click & Store WOW Medium Organiser Box" [ref=e576] [cursor=pointer]:
+                      - /url: /product/leitz-click-and-store-wow-medium-organiser-box-118304238/
+                    - paragraph [ref=e577]: Leitz
+                  - button "Quick add Leitz Click & Store WOW Medium Organiser Box to cart" [ref=e578] [cursor=pointer]
+                - generic [ref=e583]:
+                  - paragraph [ref=e584]: $52.00
+                  - paragraph [ref=e585]:
+                    - generic [ref=e588]: New
+            - article [ref=e589]:
+              - link "New Zealand Strike Indicator Tool Kit" [ref=e590] [cursor=pointer]:
+                - /url: /product/new-zealand-strike-indicator-tool-kit/
+                - img "New Zealand Strike Indicator Tool Kit" [ref=e591]
+              - generic [ref=e592]:
+                - generic [ref=e593]:
+                  - generic [ref=e594]:
+                    - link "New Zealand Strike Indicator Tool Kit" [ref=e595] [cursor=pointer]:
+                      - /url: /product/new-zealand-strike-indicator-tool-kit/
+                    - paragraph [ref=e596]: New Zealand Strike Indicator
+                  - button "Quick add New Zealand Strike Indicator Tool Kit to cart" [ref=e597] [cursor=pointer]
+                - generic [ref=e602]:
+                  - paragraph [ref=e603]: $24.00
+                  - paragraph [ref=e604]:
+                    - generic [ref=e607]: New
+            - article [ref=e608]:
+              - link "Philips Up to 300 lumens of brightness HL22M" [ref=e609] [cursor=pointer]:
+                - /url: /product/philips-up-to-300-lumens-of-brightness-hl22m-80471087/
+                - img "Philips Up to 300 lumens of brightness HL22M" [ref=e610]
+              - generic [ref=e611]:
+                - generic [ref=e612]:
+                  - generic [ref=e613]:
+                    - link "Philips Up to 300 lumens of brightness HL22M" [ref=e614] [cursor=pointer]:
+                      - /url: /product/philips-up-to-300-lumens-of-brightness-hl22m-80471087/
+                    - paragraph [ref=e615]: Philips
+                  - button "Quick add Philips Up to 300 lumens of brightness HL22M to cart" [ref=e616] [cursor=pointer]
+                - generic [ref=e621]:
+                  - paragraph [ref=e622]: $49.00
+                  - paragraph [ref=e623]:
+                    - generic [ref=e626]: New
+            - article [ref=e627]:
+              - link "Philips Xperion 6000 X60POCKX1 Pocket" [ref=e628] [cursor=pointer]:
+                - /url: /product/philips-xperion-6000-x60pockx1-pocket-93586757/
+                - img "Philips Xperion 6000 X60POCKX1 Pocket" [ref=e629]
+              - generic [ref=e630]:
+                - generic [ref=e631]:
+                  - generic [ref=e632]:
+                    - link "Philips Xperion 6000 X60POCKX1 Pocket" [ref=e633] [cursor=pointer]:
+                      - /url: /product/philips-xperion-6000-x60pockx1-pocket-93586757/
+                    - paragraph [ref=e634]: Philips
+                  - button "Quick add Philips Xperion 6000 X60POCKX1 Pocket to cart" [ref=e635] [cursor=pointer]
+                - generic [ref=e640]:
+                  - paragraph [ref=e641]: $69.00
+                  - paragraph [ref=e642]:
+                    - generic [ref=e645]: New
+            - article [ref=e646]:
+              - link "Thule TDSD-202 Black" [ref=e647] [cursor=pointer]:
+                - /url: /product/thule-tdsd-202-black-77116081/
+                - img "Thule TDSD-202 Black" [ref=e648]
+              - generic [ref=e649]:
+                - generic [ref=e650]:
+                  - generic [ref=e651]:
+                    - link "Thule TDSD-202 Black" [ref=e652] [cursor=pointer]:
+                      - /url: /product/thule-tdsd-202-black-77116081/
+                    - paragraph [ref=e653]: Thule
+                  - button "Quick add Thule TDSD-202 Black to cart" [ref=e654] [cursor=pointer]
+                - generic [ref=e659]:
+                  - paragraph [ref=e660]: $149.00
+                  - paragraph [ref=e661]:
+                    - generic [ref=e664]: New
+            - article [ref=e665]:
+              - link "Thule TDSD-202 Poseidon" [ref=e666] [cursor=pointer]:
+                - /url: /product/thule-tdsd-202-poseidon-77116083/
+                - img "Thule TDSD-202 Poseidon" [ref=e667]
+              - generic [ref=e668]:
+                - generic [ref=e669]:
+                  - generic [ref=e670]:
+                    - link "Thule TDSD-202 Poseidon" [ref=e671] [cursor=pointer]:
+                      - /url: /product/thule-tdsd-202-poseidon-77116083/
+                    - paragraph [ref=e672]: Thule
+                  - button "Quick add Thule TDSD-202 Poseidon to cart" [ref=e673] [cursor=pointer]
+                - generic [ref=e678]:
+                  - paragraph [ref=e679]: $149.00
+                  - paragraph [ref=e680]:
+                    - generic [ref=e683]: New
+            - article [ref=e684]:
+              - link "Thule TDSD-202 Autumnal" [ref=e685] [cursor=pointer]:
+                - /url: /product/thule-tdsd-202-autumnal-77116089/
+                - img "Thule TDSD-202 Autumnal" [ref=e686]
+              - generic [ref=e687]:
+                - generic [ref=e688]:
+                  - generic [ref=e689]:
+                    - link "Thule TDSD-202 Autumnal" [ref=e690] [cursor=pointer]:
+                      - /url: /product/thule-tdsd-202-autumnal-77116089/
+                    - paragraph [ref=e691]: Thule
+                  - button "Quick add Thule TDSD-202 Autumnal to cart" [ref=e692] [cursor=pointer]
+                - generic [ref=e697]:
+                  - paragraph [ref=e698]: $149.00
+                  - paragraph [ref=e699]:
+                    - generic [ref=e702]: New
+            - article [ref=e703]:
+              - link "Thule TDSD-202 Olivine" [ref=e704] [cursor=pointer]:
+                - /url: /product/thule-tdsd-202-olivine-77116094/
+                - img "Thule TDSD-202 Olivine" [ref=e705]
+              - generic [ref=e706]:
+                - generic [ref=e707]:
+                  - generic [ref=e708]:
+                    - link "Thule TDSD-202 Olivine" [ref=e709] [cursor=pointer]:
+                      - /url: /product/thule-tdsd-202-olivine-77116094/
+                    - paragraph [ref=e710]: Thule
+                  - button "Quick add Thule TDSD-202 Olivine to cart" [ref=e711] [cursor=pointer]
+                - generic [ref=e716]:
+                  - paragraph [ref=e717]: $149.00
+                  - paragraph [ref=e718]:
+                    - generic [ref=e721]: New
+            - article [ref=e722]:
+              - link "Thule TCHB-115 Black" [ref=e723] [cursor=pointer]:
+                - /url: /product/thule-tchb-115-black-77117463/
+                - img "Thule TCHB-115 Black" [ref=e724]
+              - generic [ref=e725]:
+                - generic [ref=e726]:
+                  - generic [ref=e727]:
+                    - link "Thule TCHB-115 Black" [ref=e728] [cursor=pointer]:
+                      - /url: /product/thule-tchb-115-black-77117463/
+                    - paragraph [ref=e729]: Thule
+                  - button "Quick add Thule TCHB-115 Black to cart" [ref=e730] [cursor=pointer]
+                - generic [ref=e735]:
+                  - paragraph [ref=e736]: $119.00
+                  - paragraph [ref=e737]:
+                    - generic [ref=e740]: New
+            - article [ref=e741]:
+              - link "Thule TCHB-115 Poseidon" [ref=e742] [cursor=pointer]:
+                - /url: /product/thule-tchb-115-poseidon-77117465/
+                - img "Thule TCHB-115 Poseidon" [ref=e743]
+              - generic [ref=e744]:
+                - generic [ref=e745]:
+                  - generic [ref=e746]:
+                    - link "Thule TCHB-115 Poseidon" [ref=e747] [cursor=pointer]:
+                      - /url: /product/thule-tchb-115-poseidon-77117465/
+                    - paragraph [ref=e748]: Thule
+                  - button "Quick add Thule TCHB-115 Poseidon to cart" [ref=e749] [cursor=pointer]
+                - generic [ref=e754]:
+                  - paragraph [ref=e755]: $119.00
+                  - paragraph [ref=e756]:
+                    - generic [ref=e759]: New
+            - article [ref=e760]:
+              - link "Thule TCHB-115 Olivine" [ref=e761] [cursor=pointer]:
+                - /url: /product/thule-tchb-115-olivine-77117466/
+                - img "Thule TCHB-115 Olivine" [ref=e762]
+              - generic [ref=e763]:
+                - generic [ref=e764]:
+                  - generic [ref=e765]:
+                    - link "Thule TCHB-115 Olivine" [ref=e766] [cursor=pointer]:
+                      - /url: /product/thule-tchb-115-olivine-77117466/
+                    - paragraph [ref=e767]: Thule
+                  - button "Quick add Thule TCHB-115 Olivine to cart" [ref=e768] [cursor=pointer]
+                - generic [ref=e773]:
+                  - paragraph [ref=e774]: $119.00
+                  - paragraph [ref=e775]:
+                    - generic [ref=e778]: New
+            - article [ref=e779]:
+              - link "Thule TCHB-115 Autumnal" [ref=e780] [cursor=pointer]:
+                - /url: /product/thule-tchb-115-autumnal-77117467/
+                - img "Thule TCHB-115 Autumnal" [ref=e781]
+              - generic [ref=e782]:
+                - generic [ref=e783]:
+                  - generic [ref=e784]:
+                    - link "Thule TCHB-115 Autumnal" [ref=e785] [cursor=pointer]:
+                      - /url: /product/thule-tchb-115-autumnal-77117467/
+                    - paragraph [ref=e786]: Thule
+                  - button "Quick add Thule TCHB-115 Autumnal to cart" [ref=e787] [cursor=pointer]
+                - generic [ref=e792]:
+                  - paragraph [ref=e793]: $119.00
+                  - paragraph [ref=e794]:
+                    - generic [ref=e797]: New
+            - article [ref=e798]:
+              - link "Nilox Dry Bag 5L" [ref=e799] [cursor=pointer]:
+                - /url: /product/nilox-dry-bag-5l-140387920/
+                - img "Nilox Dry Bag 5L" [ref=e800]
+              - generic [ref=e801]:
+                - generic [ref=e802]:
+                  - generic [ref=e803]:
+                    - link "Nilox Dry Bag 5L" [ref=e804] [cursor=pointer]:
+                      - /url: /product/nilox-dry-bag-5l-140387920/
+                    - paragraph [ref=e805]: Nilox
+                  - button "Quick add Nilox Dry Bag 5L to cart" [ref=e806] [cursor=pointer]
+                - generic [ref=e811]:
+                  - paragraph [ref=e812]: $24.00
+                  - paragraph [ref=e813]:
+                    - generic [ref=e816]: New
+            - article [ref=e817]:
+              - link "Area WATERPROOF8Y" [ref=e818] [cursor=pointer]:
+                - /url: /product/area-waterproof8y-37267740/
+                - img "Area WATERPROOF8Y" [ref=e819]
+              - generic [ref=e820]:
+                - generic [ref=e821]:
+                  - generic [ref=e822]:
+                    - link "Area WATERPROOF8Y" [ref=e823] [cursor=pointer]:
+                      - /url: /product/area-waterproof8y-37267740/
+                    - paragraph [ref=e824]: Area
+                  - button "Quick add Area WATERPROOF8Y to cart" [ref=e825] [cursor=pointer]
+                - generic [ref=e830]:
+                  - paragraph [ref=e831]: $29.00
+                  - paragraph [ref=e832]:
+                    - generic [ref=e835]: New
+            - article [ref=e836]:
+              - link "Area WATERPROOF8" [ref=e837] [cursor=pointer]:
+                - /url: /product/area-waterproof8-37267749/
+                - img "Area WATERPROOF8" [ref=e838]
+              - generic [ref=e839]:
+                - generic [ref=e840]:
+                  - generic [ref=e841]:
+                    - link "Area WATERPROOF8" [ref=e842] [cursor=pointer]:
+                      - /url: /product/area-waterproof8-37267749/
+                    - paragraph [ref=e843]: Area
+                  - button "Quick add Area WATERPROOF8 to cart" [ref=e844] [cursor=pointer]
+                - generic [ref=e849]:
+                  - paragraph [ref=e850]: $29.00
+                  - paragraph [ref=e851]:
+                    - generic [ref=e854]: New
+            - article [ref=e855]:
+              - link "Area WATERPROOF10Y" [ref=e856] [cursor=pointer]:
+                - /url: /product/area-waterproof10y-37267771/
+                - img "Area WATERPROOF10Y" [ref=e857]
+              - generic [ref=e858]:
+                - generic [ref=e859]:
+                  - generic [ref=e860]:
+                    - link "Area WATERPROOF10Y" [ref=e861] [cursor=pointer]:
+                      - /url: /product/area-waterproof10y-37267771/
+                    - paragraph [ref=e862]: Area
+                  - button "Quick add Area WATERPROOF10Y to cart" [ref=e863] [cursor=pointer]
+                - generic [ref=e868]:
+                  - paragraph [ref=e869]: $34.00
+                  - paragraph [ref=e870]:
+                    - generic [ref=e873]: New
+            - article [ref=e874]:
+              - link "Area WATERPROOF10" [ref=e875] [cursor=pointer]:
+                - /url: /product/area-waterproof10-37267778/
+                - img "Area WATERPROOF10" [ref=e876]
+              - generic [ref=e877]:
+                - generic [ref=e878]:
+                  - generic [ref=e879]:
+                    - link "Area WATERPROOF10" [ref=e880] [cursor=pointer]:
+                      - /url: /product/area-waterproof10-37267778/
+                    - paragraph [ref=e881]: Area
+                  - button "Quick add Area WATERPROOF10 to cart" [ref=e882] [cursor=pointer]
+                - generic [ref=e887]:
+                  - paragraph [ref=e888]: $34.00
+                  - paragraph [ref=e889]:
+                    - generic [ref=e892]: New
+            - article [ref=e893]:
+              - link "Acer Portable Power Bank" [ref=e894] [cursor=pointer]:
+                - /url: /product/acer-portable-power-bank-21001232/
+                - img "Acer Portable Power Bank" [ref=e895]
+              - generic [ref=e896]:
+                - generic [ref=e897]:
+                  - generic [ref=e898]:
+                    - link "Acer Portable Power Bank" [ref=e899] [cursor=pointer]:
+                      - /url: /product/acer-portable-power-bank-21001232/
+                    - paragraph [ref=e900]: Acer
+                  - button "Quick add Acer Portable Power Bank to cart" [ref=e901] [cursor=pointer]
+                - generic [ref=e906]:
+                  - paragraph [ref=e907]: $39.00
+                  - paragraph [ref=e908]:
+                    - generic [ref=e911]: New
+            - article [ref=e912]:
+              - link "Trust Power Bank" [ref=e913] [cursor=pointer]:
+                - /url: /product/trust-power-bank-23116242/
+                - img "Trust Power Bank" [ref=e914]
+              - generic [ref=e915]:
+                - generic [ref=e916]:
+                  - generic [ref=e917]:
+                    - link "Trust Power Bank" [ref=e918] [cursor=pointer]:
+                      - /url: /product/trust-power-bank-23116242/
+                    - paragraph [ref=e919]: Trust
+                  - button "Quick add Trust Power Bank to cart" [ref=e920] [cursor=pointer]
+                - generic [ref=e925]:
+                  - paragraph [ref=e926]: $29.00
+                  - paragraph [ref=e927]:
+                    - generic [ref=e930]: New
+            - article [ref=e931]:
+              - link "Cellularline Accessory Organizer Big - Universal" [ref=e932] [cursor=pointer]:
+                - /url: /product/cellularline-accessory-organizer-big-universal-30582257/
+                - img "Cellularline Accessory Organizer Big - Universal" [ref=e933]
+              - generic [ref=e934]:
+                - generic [ref=e935]:
+                  - generic [ref=e936]:
+                    - link "Cellularline Accessory Organizer Big - Universal" [ref=e937] [cursor=pointer]:
+                      - /url: /product/cellularline-accessory-organizer-big-universal-30582257/
+                    - paragraph [ref=e938]: Cellularline
+                  - button "Quick add Cellularline Accessory Organizer Big - Universal to cart" [ref=e939] [cursor=pointer]
+                - generic [ref=e944]:
+                  - paragraph [ref=e945]: $24.00
+                  - paragraph [ref=e946]:
+                    - generic [ref=e949]: New
+            - article [ref=e950]:
+              - link "NGS Organizer 16\"" [ref=e951] [cursor=pointer]:
+                - /url: /product/ngs-organizer-16-3271495/
+                - img "NGS Organizer 16\"" [ref=e952]
+              - generic [ref=e953]:
+                - generic [ref=e954]:
+                  - generic [ref=e955]:
+                    - link "NGS Organizer 16\"" [ref=e956] [cursor=pointer]:
+                      - /url: /product/ngs-organizer-16-3271495/
+                    - paragraph [ref=e957]: NGS
+                  - button "Quick add NGS Organizer 16\" to cart" [ref=e958] [cursor=pointer]
+                - generic [ref=e963]:
+                  - paragraph [ref=e964]: $49.00
+                  - paragraph [ref=e965]:
+                    - generic [ref=e968]: New
+            - article [ref=e969]:
+              - link "Sandberg Solar Charger 10W 2xUSB" [ref=e970] [cursor=pointer]:
+                - /url: /product/sandberg-solar-charger-10w-2xusb-97545641/
+                - img "Sandberg Solar Charger 10W 2xUSB" [ref=e971]
+              - generic [ref=e972]:
+                - generic [ref=e973]:
+                  - generic [ref=e974]:
+                    - link "Sandberg Solar Charger 10W 2xUSB" [ref=e975] [cursor=pointer]:
+                      - /url: /product/sandberg-solar-charger-10w-2xusb-97545641/
+                    - paragraph [ref=e976]: Sandberg
+                  - button "Quick add Sandberg Solar Charger 10W 2xUSB to cart" [ref=e977] [cursor=pointer]
+                - generic [ref=e982]:
+                  - paragraph [ref=e983]: $69.00
+                  - paragraph [ref=e984]:
+                    - generic [ref=e987]: New
+            - article [ref=e988]:
+              - link "mophie powerstation go rugged AC" [ref=e989] [cursor=pointer]:
+                - /url: /product/mophie-powerstation-go-rugged-ac-110105158/
+                - img "mophie powerstation go rugged AC" [ref=e990]
+              - generic [ref=e991]:
+                - generic [ref=e992]:
+                  - generic [ref=e993]:
+                    - link "mophie powerstation go rugged AC" [ref=e994] [cursor=pointer]:
+                      - /url: /product/mophie-powerstation-go-rugged-ac-110105158/
+                    - paragraph [ref=e995]: mophie
+                  - button "Quick add mophie powerstation go rugged AC to cart" [ref=e996] [cursor=pointer]
+                - generic [ref=e1001]:
+                  - paragraph [ref=e1002]: $149.00
+                  - paragraph [ref=e1003]:
+                    - generic [ref=e1006]: New
+            - article [ref=e1007]:
+              - link "Samsung Galaxy SmartTag2" [ref=e1008] [cursor=pointer]:
+                - /url: /product/samsung-galaxy-smarttag2-114166904/
+                - img "Samsung Galaxy SmartTag2" [ref=e1009]
+              - generic [ref=e1010]:
+                - generic [ref=e1011]:
+                  - generic [ref=e1012]:
+                    - link "Samsung Galaxy SmartTag2" [ref=e1013] [cursor=pointer]:
+                      - /url: /product/samsung-galaxy-smarttag2-114166904/
+                    - paragraph [ref=e1014]: Samsung
+                  - button "Quick add Samsung Galaxy SmartTag2 to cart" [ref=e1015] [cursor=pointer]
+                - generic [ref=e1020]:
+                  - paragraph [ref=e1021]: $29.00
+                  - paragraph [ref=e1022]:
+                    - generic [ref=e1025]: New
+  - contentinfo [ref=e1026]:
+    - group "Why shop Driftline" [ref=e1028]:
+      - generic [ref=e1032]:
+        - paragraph [ref=e1033]: Built in Colorado
+        - paragraph [ref=e1034]: Designed and tested on our home waters.
+      - generic [ref=e1039]:
+        - paragraph [ref=e1040]: Lifetime repair
+        - paragraph [ref=e1041]: We stand behind every piece.
+      - generic [ref=e1046]:
+        - paragraph [ref=e1047]: Premium materials
+        - paragraph [ref=e1048]: Rugged, refined, and built to last.
+      - generic [ref=e1055]:
+        - paragraph [ref=e1056]: Free shipping
+        - paragraph [ref=e1057]: On orders over $75 within the U.S.
+    - generic [ref=e1058]:
+      - generic [ref=e1059]:
+        - generic [ref=e1060]:
+          - link "Driftline home" [ref=e1061] [cursor=pointer]:
+            - /url: /
+            - text: DRIFTLINE
+          - paragraph [ref=e1062]: Considered fishing gear for a life shaped by moving water.
+        - generic [ref=e1063]:
+          - heading "Shop" [level=2] [ref=e1064]
+          - list [ref=e1065]:
+            - listitem [ref=e1066]:
+              - link "All gear" [ref=e1067] [cursor=pointer]:
+                - /url: /shop/
+            - listitem [ref=e1068]:
+              - link "Line storage" [ref=e1069] [cursor=pointer]:
+                - /url: /shop/?cat=line-storage
+            - listitem [ref=e1070]:
+              - link "Tackle bags" [ref=e1071] [cursor=pointer]:
+                - /url: /shop/?cat=tackle-bags
+            - listitem [ref=e1072]:
+              - link "Waterproof gear" [ref=e1073] [cursor=pointer]:
+                - /url: /shop/?cat=waterproof
+        - generic [ref=e1074]:
+          - heading "Company" [level=2] [ref=e1075]
+          - list [ref=e1076]:
+            - listitem [ref=e1077]:
+              - link "Our story" [ref=e1078] [cursor=pointer]:
+                - /url: /about/
+            - listitem [ref=e1079]:
+              - link "Account" [ref=e1080] [cursor=pointer]:
+                - /url: /account/
+            - listitem [ref=e1081]:
+              - link "Cart" [ref=e1082] [cursor=pointer]:
+                - /url: /cart/
+        - generic [ref=e1083]:
+          - heading "Legal" [level=2] [ref=e1084]
+          - list [ref=e1085]:
+            - listitem [ref=e1086]:
+              - link "Privacy policy" [ref=e1087] [cursor=pointer]:
+                - /url: /privacy/
+            - listitem [ref=e1088]:
+              - link "Refund policy" [ref=e1089] [cursor=pointer]:
+                - /url: /refund/
+            - listitem [ref=e1090]:
+              - link "Terms of service" [ref=e1091] [cursor=pointer]:
+                - /url: /terms/
+      - generic [ref=e1092]:
+        - paragraph [ref=e1093]: © 2026 Driftline. Built for the water.
+        - paragraph [ref=e1094]: Designed and tested in Colorado.
+  - alert [ref=e1095]

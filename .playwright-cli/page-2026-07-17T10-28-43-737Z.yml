@@ -1,0 +1,229 @@
+- generic [active] [ref=e1]:
+  - banner [ref=e2]:
+    - navigation [ref=e3]:
+      - link "LINKSMITH" [ref=e4] [cursor=pointer]:
+        - /url: /
+      - generic [ref=e5]:
+        - link "Shop" [ref=e6] [cursor=pointer]:
+          - /url: /shop/
+        - link "Ball Markers" [ref=e7] [cursor=pointer]:
+          - /url: /shop/?cat=ball-markers
+        - link "Gift Boxes" [ref=e8] [cursor=pointer]:
+          - /url: /shop/?cat=gift-boxes
+        - link "Story" [ref=e9] [cursor=pointer]:
+          - /url: /about/
+        - link "Login" [ref=e10] [cursor=pointer]:
+          - /url: /account/
+      - button "Cart" [ref=e12] [cursor=pointer]
+  - main [ref=e13]:
+    - generic [ref=e14]:
+      - generic [ref=e16]:
+        - generic [ref=e17]:
+          - text: Golf Accessories & Lifestyle
+          - heading "Craft for every round." [level=1] [ref=e18]
+          - paragraph [ref=e19]: Markers, towels, organizers, gifts, training aids and travel — designed in Colorado, built to earn a place in your bag for years.
+          - generic [ref=e20]:
+            - link "Shop the collection" [ref=e21] [cursor=pointer]:
+              - /url: /shop/
+            - link "Our story" [ref=e22] [cursor=pointer]:
+              - /url: /about/
+        - img "Craft for every round" [ref=e24]
+      - generic [ref=e25]:
+        - generic [ref=e26]:
+          - heading "Shop by category" [level=2] [ref=e27]
+          - paragraph [ref=e28]: Six collections for the complete golfer.
+        - generic [ref=e29]:
+          - link "Ball Markers Ball Markers Mark your line in style" [ref=e31] [cursor=pointer]:
+            - /url: /shop/?cat=ball-markers
+            - img "Ball Markers" [ref=e32]
+            - generic [ref=e33]:
+              - generic [ref=e34]: Ball Markers
+              - generic [ref=e35]: Mark your line in style
+          - link "Towels Towels Clean grooves, clean game" [ref=e37] [cursor=pointer]:
+            - /url: /shop/?cat=towels
+            - img "Towels" [ref=e38]
+            - generic [ref=e39]:
+              - generic [ref=e40]: Towels
+              - generic [ref=e41]: Clean grooves, clean game
+          - link "Organizers Organizers Order for cart and trunk" [ref=e43] [cursor=pointer]:
+            - /url: /shop/?cat=organizers
+            - img "Organizers" [ref=e44]
+            - generic [ref=e45]:
+              - generic [ref=e46]: Organizers
+              - generic [ref=e47]: Order for cart and trunk
+          - link "Gift Boxes Gift Boxes The gift for every golfer" [ref=e49] [cursor=pointer]:
+            - /url: /shop/?cat=gift-boxes
+            - img "Gift Boxes" [ref=e50]
+            - generic [ref=e51]:
+              - generic [ref=e52]: Gift Boxes
+              - generic [ref=e53]: The gift for every golfer
+          - link "Training Aids Training Aids Groove a better swing" [ref=e55] [cursor=pointer]:
+            - /url: /shop/?cat=training-aids
+            - img "Training Aids" [ref=e56]
+            - generic [ref=e57]:
+              - generic [ref=e58]: Training Aids
+              - generic [ref=e59]: Groove a better swing
+          - link "Travel Cases Travel Cases Arrive ready to play" [ref=e61] [cursor=pointer]:
+            - /url: /shop/?cat=travel-cases
+            - img "Travel Cases" [ref=e62]
+            - generic [ref=e63]:
+              - generic [ref=e64]: Travel Cases
+              - generic [ref=e65]: Arrive ready to play
+      - generic [ref=e66]:
+        - heading "Most loved" [level=2] [ref=e68]
+        - generic [ref=e69]:
+          - generic [ref=e70]:
+            - link [ref=e71] [cursor=pointer]:
+              - /url: /product/premium-cotton-towel-navy/
+              - img "Premium Cotton Towel" [ref=e73]
+            - generic [ref=e74]:
+              - link "Premium Cotton Towel" [ref=e75] [cursor=pointer]:
+                - /url: /product/premium-cotton-towel-navy/
+              - generic [ref=e76]: Navy
+              - generic [ref=e77]:
+                - generic [ref=e78]: $49.00
+                - generic [ref=e79]: ★ 4.9
+              - button "Add to cart" [ref=e80] [cursor=pointer]
+          - generic [ref=e81]:
+            - link [ref=e82] [cursor=pointer]:
+              - /url: /product/premium-cotton-towel-camel/
+              - img "Premium Cotton Towel" [ref=e84]
+            - generic [ref=e85]:
+              - link "Premium Cotton Towel" [ref=e86] [cursor=pointer]:
+                - /url: /product/premium-cotton-towel-camel/
+              - generic [ref=e87]: Camel
+              - generic [ref=e88]:
+                - generic [ref=e89]: $49.00
+                - generic [ref=e90]: ★ 4.9
+              - button "Add to cart" [ref=e91] [cursor=pointer]
+          - generic [ref=e92]:
+            - link [ref=e93] [cursor=pointer]:
+              - /url: /product/essentials-gift-box-navy/
+              - img "Essentials Gift Box" [ref=e95]
+            - generic [ref=e96]:
+              - link "Essentials Gift Box" [ref=e97] [cursor=pointer]:
+                - /url: /product/essentials-gift-box-navy/
+              - generic [ref=e98]: Navy
+              - generic [ref=e99]:
+                - generic [ref=e100]: $99.00
+                - generic [ref=e101]: ★ 4.9
+              - button "Add to cart" [ref=e102] [cursor=pointer]
+          - generic [ref=e103]:
+            - link [ref=e104] [cursor=pointer]:
+              - /url: /product/essentials-gift-box-camel/
+              - img "Essentials Gift Box" [ref=e106]
+            - generic [ref=e107]:
+              - link "Essentials Gift Box" [ref=e108] [cursor=pointer]:
+                - /url: /product/essentials-gift-box-camel/
+              - generic [ref=e109]: Camel
+              - generic [ref=e110]:
+                - generic [ref=e111]: $99.00
+                - generic [ref=e112]: ★ 4.9
+              - button "Add to cart" [ref=e113] [cursor=pointer]
+          - generic [ref=e114]:
+            - link [ref=e115] [cursor=pointer]:
+              - /url: /product/executive-gift-box-navy/
+              - img "Executive Gift Box" [ref=e117]
+            - generic [ref=e118]:
+              - link "Executive Gift Box" [ref=e119] [cursor=pointer]:
+                - /url: /product/executive-gift-box-navy/
+              - generic [ref=e120]: Navy
+              - generic [ref=e121]:
+                - generic [ref=e122]: $200.00
+                - generic [ref=e123]: ★ 4.9
+              - button "Add to cart" [ref=e124] [cursor=pointer]
+          - generic [ref=e125]:
+            - link [ref=e126] [cursor=pointer]:
+              - /url: /product/executive-gift-box-camel/
+              - img "Executive Gift Box" [ref=e128]
+            - generic [ref=e129]:
+              - link "Executive Gift Box" [ref=e130] [cursor=pointer]:
+                - /url: /product/executive-gift-box-camel/
+              - generic [ref=e131]: Camel
+              - generic [ref=e132]:
+                - generic [ref=e133]: $200.00
+                - generic [ref=e134]: ★ 4.9
+              - button "Add to cart" [ref=e135] [cursor=pointer]
+      - generic [ref=e137]:
+        - generic [ref=e138]:
+          - heading "Made for the modern golfer." [level=2] [ref=e139]
+          - paragraph [ref=e140]: "LINKSMITH began with a simple frustration: the accessories we carried never matched the game we loved. So we set out to make the markers, towels, and travel goods we always wanted — refined, durable, and quietly premium."
+          - link "Read our story" [ref=e141] [cursor=pointer]:
+            - /url: /about/
+        - img "Crafted in Colorado" [ref=e143]
+      - generic [ref=e144]:
+        - heading "From the clubhouse" [level=2] [ref=e146]
+        - generic [ref=e147]:
+          - generic [ref=e149]:
+            - generic [ref=e150]: “
+            - paragraph [ref=e151]: The magnetic towel and marker set never leave my bag. Beautifully made, worth every dollar.
+            - generic [ref=e152]: — Michael R.
+          - generic [ref=e154]:
+            - generic [ref=e155]: “
+            - paragraph [ref=e156]: Gifted the Executive Box to my father — best golf gift he has ever received.
+            - generic [ref=e157]: — David T.
+          - generic [ref=e159]:
+            - generic [ref=e160]: “
+            - paragraph [ref=e161]: Finally accessories that match how seriously I take the game. The leather ages perfectly.
+            - generic [ref=e162]: — James P.
+      - generic [ref=e165]:
+        - heading "Join the club" [level=2] [ref=e166]
+        - paragraph [ref=e167]: Early drops, field notes, and 10% off your first order.
+        - generic [ref=e168]:
+          - textbox "you@email.com" [ref=e169]
+          - button "Subscribe" [ref=e170] [cursor=pointer]
+  - contentinfo [ref=e171]:
+    - generic [ref=e172]:
+      - generic [ref=e173]:
+        - generic [ref=e174]: LINKSMITH
+        - paragraph [ref=e175]: Refined golf accessories & lifestyle goods. Est. Colorado, USA.
+      - generic [ref=e176]:
+        - generic [ref=e177]: Shop
+        - list [ref=e178]:
+          - listitem [ref=e179]:
+            - link "Ball Markers" [ref=e180] [cursor=pointer]:
+              - /url: /shop/?cat=ball-markers
+          - listitem [ref=e181]:
+            - link "Towels" [ref=e182] [cursor=pointer]:
+              - /url: /shop/?cat=towels
+          - listitem [ref=e183]:
+            - link "Organizers" [ref=e184] [cursor=pointer]:
+              - /url: /shop/?cat=organizers
+          - listitem [ref=e185]:
+            - link "Gift Boxes" [ref=e186] [cursor=pointer]:
+              - /url: /shop/?cat=gift-boxes
+          - listitem [ref=e187]:
+            - link "Training Aids" [ref=e188] [cursor=pointer]:
+              - /url: /shop/?cat=training-aids
+          - listitem [ref=e189]:
+            - link "Travel Cases" [ref=e190] [cursor=pointer]:
+              - /url: /shop/?cat=travel-cases
+      - generic [ref=e191]:
+        - generic [ref=e192]: Company
+        - list [ref=e193]:
+          - listitem [ref=e194]:
+            - link "Our Story" [ref=e195] [cursor=pointer]:
+              - /url: /about/
+          - listitem [ref=e196]:
+            - link "Account" [ref=e197] [cursor=pointer]:
+              - /url: /account/
+          - listitem [ref=e198]:
+            - link "Cart" [ref=e199] [cursor=pointer]:
+              - /url: /cart/
+      - generic [ref=e200]:
+        - generic [ref=e201]: Legal
+        - list [ref=e202]:
+          - listitem [ref=e203]:
+            - link "Privacy Policy" [ref=e204] [cursor=pointer]:
+              - /url: /privacy/
+          - listitem [ref=e205]:
+            - link "Refund Policy" [ref=e206] [cursor=pointer]:
+              - /url: /refund/
+          - listitem [ref=e207]:
+            - link "Terms of Service" [ref=e208] [cursor=pointer]:
+              - /url: /terms/
+          - listitem [ref=e209]:
+            - link "Shipping Policy" [ref=e210] [cursor=pointer]:
+              - /url: /shipping/
+    - generic [ref=e211]: © 2026 LINKSMITH LLC · Colorado, USA · From the first tee to the 19th hole.
+  - alert [ref=e212]

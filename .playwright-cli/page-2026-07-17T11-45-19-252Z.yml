@@ -1,0 +1,130 @@
+- generic [active] [ref=f6e1]:
+  - link "Skip to main content" [ref=f6e2] [cursor=pointer]:
+    - /url: "#main-content"
+  - banner [ref=f6e3]:
+    - navigation "Primary navigation" [ref=f6e4]:
+      - link "Driftline home" [ref=f6e5] [cursor=pointer]:
+        - /url: /
+        - text: DRIFTLINE
+      - generic [ref=f6e6]:
+        - link "Shop" [ref=f6e7] [cursor=pointer]:
+          - /url: /shop/
+        - link "Collections" [ref=f6e8] [cursor=pointer]:
+          - /url: /shop/
+        - link "Journal" [ref=f6e9] [cursor=pointer]:
+          - /url: /about/
+        - link "Our Story" [ref=f6e10] [cursor=pointer]:
+          - /url: /about/
+      - generic [ref=f6e11]:
+        - link "Search" [ref=f6e12] [cursor=pointer]:
+          - /url: /shop/
+        - link "Login" [ref=f6e16] [cursor=pointer]:
+          - /url: /account/
+        - button "Cart, 0 items" [ref=f6e20] [cursor=pointer]
+  - main [ref=f6e24]:
+    - generic [ref=f6e25]:
+      - region [ref=f6e26]:
+        - img "Angler organizing Driftline field gear beside a Colorado river at dawn" [ref=f6e28]
+        - generic [ref=f6e31]:
+          - paragraph [ref=f6e32]: Colorado · Field tested
+          - heading "Built for the hours no one sees." [level=1] [ref=f6e33]
+          - paragraph [ref=f6e34]: Disciplined organization. Trusted materials. More time on the water that matters.
+          - generic [ref=f6e35]:
+            - link "Explore the collection" [ref=f6e36] [cursor=pointer]:
+              - /url: /shop/
+            - link "Our story" [ref=f6e37] [cursor=pointer]:
+              - /url: /about/
+          - list [ref=f6e38]:
+            - listitem [ref=f6e39]:
+              - generic [ref=f6e42]: Colorado
+            - listitem [ref=f6e43]:
+              - generic [ref=f6e47]: Field tested
+            - listitem [ref=f6e48]:
+              - generic [ref=f6e51]: Lifetime repair
+      - region [ref=f6e52]:
+        - generic [ref=f6e53]:
+          - img "Water-beaded Driftline tackle organizer, fly boxes, and line storage laid out on river rock" [ref=f6e56]
+          - generic [ref=f6e57]:
+            - generic [ref=f6e58]:
+              - paragraph [ref=f6e59]: Featured collection
+              - heading "Organized for the moments that stay with you." [level=2] [ref=f6e60]
+              - paragraph [ref=f6e62]: Every piece we build has a purpose—durability you can feel, details that save time, and a system that keeps you ready for what’s next. No clutter. No compromise.
+              - link "Shop the collection" [ref=f6e63] [cursor=pointer]:
+                - /url: /shop/
+            - region [ref=f6e66]:
+              - generic [ref=f6e67]:
+                - heading "Bestsellers" [level=3] [ref=f6e68]
+                - link "View all" [ref=f6e69] [cursor=pointer]:
+                  - /url: /shop/
+              - status [ref=f6e71]: Loading bestsellers
+      - region [ref=f6e87]:
+        - generic [ref=f6e90]:
+          - paragraph [ref=f6e91]: Field journal
+          - heading "Notes from the water." [level=2] [ref=f6e92]
+          - paragraph [ref=f6e93]: Colorado field notes on considered gear, changing water, and the lessons carried home.
+          - link "Read the journal" [ref=f6e94] [cursor=pointer]:
+            - /url: /about/
+        - img "Angler walking a sunlit Colorado river beneath a mountain canyon" [ref=f6e98]
+  - contentinfo [ref=f6e99]:
+    - group "Why shop Driftline" [ref=f6e101]:
+      - generic [ref=f6e105]:
+        - paragraph [ref=f6e106]: Built in Colorado
+        - paragraph [ref=f6e107]: Designed and tested on our home waters.
+      - generic [ref=f6e112]:
+        - paragraph [ref=f6e113]: Lifetime repair
+        - paragraph [ref=f6e114]: We stand behind every piece.
+      - generic [ref=f6e119]:
+        - paragraph [ref=f6e120]: Premium materials
+        - paragraph [ref=f6e121]: Rugged, refined, and built to last.
+      - generic [ref=f6e128]:
+        - paragraph [ref=f6e129]: Free shipping
+        - paragraph [ref=f6e130]: On orders over $75 within the U.S.
+    - generic [ref=f6e131]:
+      - generic [ref=f6e132]:
+        - generic [ref=f6e133]:
+          - link "Driftline home" [ref=f6e134] [cursor=pointer]:
+            - /url: /
+            - text: DRIFTLINE
+          - paragraph [ref=f6e135]: Considered fishing gear for a life shaped by moving water.
+        - generic [ref=f6e136]:
+          - heading "Shop" [level=2] [ref=f6e137]
+          - list [ref=f6e138]:
+            - listitem [ref=f6e139]:
+              - link "All gear" [ref=f6e140] [cursor=pointer]:
+                - /url: /shop/
+            - listitem [ref=f6e141]:
+              - link "Line storage" [ref=f6e142] [cursor=pointer]:
+                - /url: /shop/?cat=line-storage
+            - listitem [ref=f6e143]:
+              - link "Tackle bags" [ref=f6e144] [cursor=pointer]:
+                - /url: /shop/?cat=tackle-bags
+            - listitem [ref=f6e145]:
+              - link "Waterproof gear" [ref=f6e146] [cursor=pointer]:
+                - /url: /shop/?cat=waterproof
+        - generic [ref=f6e147]:
+          - heading "Company" [level=2] [ref=f6e148]
+          - list [ref=f6e149]:
+            - listitem [ref=f6e150]:
+              - link "Our story" [ref=f6e151] [cursor=pointer]:
+                - /url: /about/
+            - listitem [ref=f6e152]:
+              - link "Account" [ref=f6e153] [cursor=pointer]:
+                - /url: /account/
+            - listitem [ref=f6e154]:
+              - link "Cart" [ref=f6e155] [cursor=pointer]:
+                - /url: /cart/
+        - generic [ref=f6e156]:
+          - heading "Legal" [level=2] [ref=f6e157]
+          - list [ref=f6e158]:
+            - listitem [ref=f6e159]:
+              - link "Privacy policy" [ref=f6e160] [cursor=pointer]:
+                - /url: /privacy/
+            - listitem [ref=f6e161]:
+              - link "Refund policy" [ref=f6e162] [cursor=pointer]:
+                - /url: /refund/
+            - listitem [ref=f6e163]:
+              - link "Terms of service" [ref=f6e164] [cursor=pointer]:
+                - /url: /terms/
+      - generic [ref=f6e165]:
+        - paragraph [ref=f6e166]: © 2026 Driftline. Built for the water.
+        - paragraph [ref=f6e167]: Designed and tested in Colorado.

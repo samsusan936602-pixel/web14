@@ -1,0 +1,14 @@
+[   23906ms] [ERROR] TypeError: Cannot convert undefined or null to object
+    at Object.keys (<anonymous>)
+    at https://icecat.biz/dist/app.js?20260715T124413:2:124709
+    at s (https://icecat.biz/dist/app.js?20260715T124413:2:113071)
+    at Generator.<anonymous> (https://icecat.biz/dist/app.js?20260715T124413:2:114427)
+    at Generator.next (https://icecat.biz/dist/app.js?20260715T124413:2:113434)
+    at Je (https://icecat.biz/dist/app.js?20260715T124413:2:119663)
+    at a (https://icecat.biz/dist/app.js?20260715T124413:2:119867)
+    at https://icecat.biz/dist/app.js?20260715T124413:2:119928
+    at new Promise (<anonymous>)
+    at a.<anonymous> (https://icecat.biz/dist/app.js?20260715T124413:2:119807) @ https://icecat.biz/dist/app.js?20260715T124413:1
+[   25450ms] [LOG] 🚀 Icecat Widget loaded successfully @ https://chat.icecat.ai/widget.js:1071
+[   25450ms] [LOG] Widget ID: d2e0e064-8708-4158-aaea-dfedd1477556 @ https://chat.icecat.ai/widget.js:1071
+[   25450ms] [LOG] API URL: https://chat-api.icecat.ai/api @ https://chat.icecat.ai/widget.js:1071
