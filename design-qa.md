@@ -1,51 +1,63 @@
-# Driftline Cinematic Expedition — Design QA
+# Design QA
 
-- Source visual truth: `C:\Users\app\.codex\generated_images\019f6eb5-4c61-7c01-83dc-b9751f78734a\call_muhc0phvLysVqsQhZRRrSivz.png`
-- Browser-rendered implementation: `output/playwright/final/home-viewport-1440-pass2.png`
-- Side-by-side comparison: `output/playwright/final/home-comparison-pass2.png`
-- Additional evidence: `output/playwright/final/shop-1440.png`, `output/playwright/final/shop-390.png`, `output/playwright/final/pdp-1440.png`, `output/playwright/final/pdp-390.png`, `output/playwright/final/home-390.png`
-- Primary comparison viewport/state: 1440×1024, homepage, default unauthenticated state
+**Comparison Target**
 
-## Findings
+- Source visual truth: `.superpowers/brainstorm/footer-brand-20260728231502/content/footer-business-layout-options.html` (approved Option A)
+- Rendered implementation: `https://geranoprime.com/#business-information-heading`
+- Intended state: desktop footer, default theme, Business Information band visible
 
-No actionable P0, P1, or P2 findings remain.
+**Capture Evidence**
 
-- Typography: Fraunces and Inter preserve the target's editorial display/body contrast, optical hierarchy, and compact uppercase utility labels. Heading wrapping remains intentional at desktop and mobile sizes.
-- Spacing and layout: the dark photographic hero, proof row, bone editorial collection section, journal section, and dark trust/footer rhythm follow the selected composition. The revised desktop hero exposes the next editorial section within the initial viewport.
-- Colors and tokens: Obsidian/Ink, Bone/Ivory, Moss, and Ember are consistently mapped to navigation, content, controls, dividers, and commerce states. Visible CTA and text contrast is sufficient.
-- Image quality: all visible hero, editorial, category, and product surfaces use local raster photography. No placeholder SVGs, CSS drawings, emoji illustrations, gradients, or handcrafted inline artwork replace target imagery.
-- Copy/content: field-tested Colorado positioning, organization-led product language, reassurance copy, and commerce labels are coherent and consistent across the homepage, catalog, PDP, and supporting routes.
-- Icons and controls: Lucide icons are visually consistent. Primary icon controls and quantity controls meet the 44px target.
-- Responsiveness: browser checks at 1440×1024 and 390×844 found no horizontal overflow on home, Shop, or PDP.
-- Accessibility and behavior: skip link, labeled icon buttons, text-labeled variant controls, keyboard-operable gallery, quantity live region, cart dialog focus, Escape close, and focus restoration are present. Content remains visible without relying on animation.
+- Source screenshot path: unavailable
+- Implementation screenshot path: unavailable
+- Viewport: unavailable
+- Source pixel dimensions: unavailable
+- Implementation pixel dimensions: unavailable
+- CSS size and density normalization: unavailable
+- Browser-rendered evidence blocker: the Opera Browser Connector is not connected, and the Windows Computer Use JavaScript runtime is not available in this session. Product Design requires explicit user permission before using Playwright CLI as the fallback.
 
-The full-view comparison was sufficient for the primary fidelity pass because the target's navigation, hero typography, CTA treatment, proof row, image crop, and start of the editorial section are all legible at 1440×1024. PDP and mobile screenshots provide focused evidence for commerce controls, typography, image treatment, and responsive stacking.
+**Full-view Comparison Evidence**
 
-## Primary Interactions Tested
+Blocked before visual comparison because neither artifact could be captured in the user-selected browser.
 
-- Navigated home → Shop → product detail.
-- Selected and added the active Moss SKU from the PDP.
-- Confirmed the cart drawer opened with the correct product, color, price, quantity, and local image.
-- Closed the drawer with Escape.
-- Checked mobile home, Shop, and PDP layouts at 390×844.
-- Checked browser console; no application errors were present. The observed development-only favicon request does not affect the exported experience.
+**Focused Region Comparison Evidence**
 
-## Comparison History
+Not performed. The required footer region captures are unavailable.
 
-### Pass 1
+**Required Fidelity Surfaces**
 
-- Finding: P2 — the desktop hero occupied the full initial viewport, hiding the editorial collection section and materially changing the target's above-the-fold proportions.
-- Evidence: `output/playwright/final/home-comparison.png`
-- Fix: changed the desktop hero and content frame from a viewport-height maximum to a 640px desktop height while preserving a full-height mobile hero.
+- Fonts and typography: blocked pending matched browser captures.
+- Spacing and layout rhythm: blocked pending matched browser captures.
+- Colors and visual tokens: blocked pending matched browser captures.
+- Image quality and asset fidelity: no new image assets were introduced; visual confirmation remains blocked.
+- Copy and content: automated and production HTML checks confirm `GERANO PRIME`, `GERANO VELTIS LLC`, the legal address, phone link, and Cloudflare-protected support email are present.
 
-### Pass 2
+**Findings**
 
-- Post-fix evidence: `output/playwright/final/home-comparison-pass2.png`
-- Result: the collection section is visible within the 1440×1024 viewport, restoring the target's dark-hero-to-bone-editorial rhythm. Remaining differences are P3 crop and scale variations caused by using production-local photography rather than the exact mock composite.
+- [P2] Browser-rendered comparison evidence is missing
+  - Location: approved footer mock and production footer.
+  - Evidence: source and implementation screenshots could not be captured at a matched viewport.
+  - Impact: typography, spacing, wrapping, and responsive fidelity cannot be signed off visually.
+  - Fix: capture both artifacts at the same desktop viewport, combine them into one comparison image, inspect all required fidelity surfaces, and repeat at the mobile breakpoint.
 
-## Follow-up Polish
+**Open Questions**
 
-- P3: introduce more unique product-level photography over time; current catalog images intentionally repeat by category.
-- P3: tune individual category crops as the final product photo library expands.
+- Permission is required to use Playwright CLI for the matched desktop and mobile captures.
 
-final result: passed
+**Implementation Checklist**
+
+- Capture the approved source footer at a fixed desktop viewport.
+- Capture the production footer at the same viewport and state.
+- Compare both images in one combined input and fix any P0/P1/P2 mismatch.
+- Repeat at the mobile breakpoint.
+- Verify primary footer links and browser console errors.
+
+**Comparison History**
+
+- No visual comparison iteration has run; capture is blocked.
+
+**Follow-up Polish**
+
+- None recorded until matched visual evidence is available.
+
+final result: blocked
