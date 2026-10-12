@@ -1,0 +1,113 @@
+- generic [active] [ref=f1e1]:
+  - banner [ref=f1e2]:
+    - navigation [ref=f1e3]:
+      - link "DRIFTLINE" [ref=f1e4] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f1e5]:
+        - link "Shop" [ref=f1e6] [cursor=pointer]:
+          - /url: /shop/
+        - link "Story" [ref=f1e7] [cursor=pointer]:
+          - /url: /about/
+        - link "Login" [ref=f1e8] [cursor=pointer]:
+          - /url: /account/
+      - button "Cart" [ref=f1e10] [cursor=pointer]
+  - main [ref=f1e11]:
+    - generic [ref=f1e12]:
+      - heading "Shop All" [level=1] [ref=f1e13]
+      - paragraph [ref=f1e14]: 0 products · storage, organization & tools
+      - generic [ref=f1e15]:
+        - complementary [ref=f1e16]:
+          - generic [ref=f1e17]:
+            - generic [ref=f1e18]: Category
+            - list [ref=f1e19]:
+              - listitem [ref=f1e20]:
+                - button "All" [ref=f1e21] [cursor=pointer]
+              - listitem [ref=f1e22]:
+                - button "Line Storage" [ref=f1e23] [cursor=pointer]
+              - listitem [ref=f1e24]:
+                - button "Hook Boxes" [ref=f1e25] [cursor=pointer]
+              - listitem [ref=f1e26]:
+                - button "Lure Storage" [ref=f1e27] [cursor=pointer]
+              - listitem [ref=f1e28]:
+                - button "Tools" [ref=f1e29] [cursor=pointer]
+              - listitem [ref=f1e30]:
+                - button "Tackle Bags" [ref=f1e31] [cursor=pointer]
+              - listitem [ref=f1e32]:
+                - button "Waterproof Gear" [ref=f1e33] [cursor=pointer]
+              - listitem [ref=f1e34]:
+                - button "Electronics" [ref=f1e35] [cursor=pointer]
+          - generic [ref=f1e36]:
+            - generic [ref=f1e37]: Attributes
+            - generic [ref=f1e38]:
+              - button "waterproof" [ref=f1e39] [cursor=pointer]
+              - button "storage" [ref=f1e40] [cursor=pointer]
+              - button "tools" [ref=f1e41] [cursor=pointer]
+              - button "lures" [ref=f1e42] [cursor=pointer]
+              - button "hooks" [ref=f1e43] [cursor=pointer]
+              - button "bag" [ref=f1e44] [cursor=pointer]
+              - button "electronics" [ref=f1e45] [cursor=pointer]
+          - generic [ref=f1e46]:
+            - generic [ref=f1e47]: Price
+            - generic [ref=f1e48]: Up to $160.00
+            - slider [ref=f1e49]: "160"
+        - generic [ref=f1e51]:
+          - textbox "Search gear…" [ref=f1e52]
+          - combobox [ref=f1e53]:
+            - option "Featured" [selected]
+            - 'option "Price: Low to High"'
+            - 'option "Price: High to Low"'
+            - option "Top Rated"
+  - contentinfo [ref=f1e61]:
+    - generic [ref=f1e62]:
+      - generic [ref=f1e63]:
+        - generic [ref=f1e64]: DRIFTLINE
+        - paragraph [ref=f1e65]: Premium fishing lifestyle gear. Est. Colorado.
+      - generic [ref=f1e66]:
+        - generic [ref=f1e67]: Shop
+        - list [ref=f1e68]:
+          - listitem [ref=f1e69]:
+            - link "Line Storage" [ref=f1e70] [cursor=pointer]:
+              - /url: /shop/?cat=line-storage
+          - listitem [ref=f1e71]:
+            - link "Hook Boxes" [ref=f1e72] [cursor=pointer]:
+              - /url: /shop/?cat=hook-boxes
+          - listitem [ref=f1e73]:
+            - link "Lure Storage" [ref=f1e74] [cursor=pointer]:
+              - /url: /shop/?cat=lure-storage
+          - listitem [ref=f1e75]:
+            - link "Tools" [ref=f1e76] [cursor=pointer]:
+              - /url: /shop/?cat=tools
+          - listitem [ref=f1e77]:
+            - link "Tackle Bags" [ref=f1e78] [cursor=pointer]:
+              - /url: /shop/?cat=tackle-bags
+          - listitem [ref=f1e79]:
+            - link "Waterproof Gear" [ref=f1e80] [cursor=pointer]:
+              - /url: /shop/?cat=waterproof
+          - listitem [ref=f1e81]:
+            - link "Electronics" [ref=f1e82] [cursor=pointer]:
+              - /url: /shop/?cat=electronics
+      - generic [ref=f1e83]:
+        - generic [ref=f1e84]: Company
+        - list [ref=f1e85]:
+          - listitem [ref=f1e86]:
+            - link "Our Story" [ref=f1e87] [cursor=pointer]:
+              - /url: /about/
+          - listitem [ref=f1e88]:
+            - link "Account" [ref=f1e89] [cursor=pointer]:
+              - /url: /account/
+          - listitem [ref=f1e90]:
+            - link "Cart" [ref=f1e91] [cursor=pointer]:
+              - /url: /cart/
+      - generic [ref=f1e92]:
+        - generic [ref=f1e93]: Legal
+        - list [ref=f1e94]:
+          - listitem [ref=f1e95]:
+            - link "Privacy Policy" [ref=f1e96] [cursor=pointer]:
+              - /url: /privacy/
+          - listitem [ref=f1e97]:
+            - link "Refund Policy" [ref=f1e98] [cursor=pointer]:
+              - /url: /refund/
+          - listitem [ref=f1e99]:
+            - link "Terms of Service" [ref=f1e100] [cursor=pointer]:
+              - /url: /terms/
+    - generic [ref=f1e101]: © 2026 Driftline. Privacy · Refund · Terms · Built for the water.

@@ -1,0 +1,150 @@
+- generic [active] [ref=f3e1]:
+  - banner [ref=f3e2]:
+    - navigation [ref=f3e3]:
+      - link "DRIFTLINE" [ref=f3e4] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f3e5]:
+        - button "Cart" [ref=f3e6] [cursor=pointer]
+        - button "Menu" [ref=f3e7] [cursor=pointer]: ☰
+  - main [ref=f3e8]:
+    - generic [ref=f3e9]:
+      - generic [ref=f3e11]:
+        - generic [ref=f3e12]:
+          - heading "Gear for the Serious Angler" [level=1] [ref=f3e13]
+          - paragraph [ref=f3e14]: Premium storage, organization & tools built for life on the water. Designed in Colorado, made to last a lifetime of seasons.
+          - generic [ref=f3e15]:
+            - link "Shop Collection" [ref=f3e16] [cursor=pointer]:
+              - /url: /shop/
+            - link "Our Story" [ref=f3e17] [cursor=pointer]:
+              - /url: /about/
+        - img "Life on the water" [ref=f3e19]
+      - generic [ref=f3e21]:
+        - generic [ref=f3e22]:
+          - heading "Shop by category" [level=2] [ref=f3e23]
+          - paragraph [ref=f3e24]: Seven systems for a tighter kit.
+        - generic [ref=f3e25]:
+          - link "Line Storage Line Storage Tangle-free spool organization" [ref=f3e27] [cursor=pointer]:
+            - /url: /shop/?cat=line-storage
+            - img "Line Storage" [ref=f3e28]
+            - generic [ref=f3e29]:
+              - generic [ref=f3e30]: Line Storage
+              - generic [ref=f3e31]: Tangle-free spool organization
+          - link "Hook Boxes Hook Boxes Keep every hook accounted for" [ref=f3e33] [cursor=pointer]:
+            - /url: /shop/?cat=hook-boxes
+            - img "Hook Boxes" [ref=f3e34]
+            - generic [ref=f3e35]:
+              - generic [ref=f3e36]: Hook Boxes
+              - generic [ref=f3e37]: Keep every hook accounted for
+          - link "Lure Storage Lure Storage Protect your lure investments" [ref=f3e39] [cursor=pointer]:
+            - /url: /shop/?cat=lure-storage
+            - img "Lure Storage" [ref=f3e40]
+            - generic [ref=f3e41]:
+              - generic [ref=f3e42]: Lure Storage
+              - generic [ref=f3e43]: Protect your lure investments
+          - link "Tools Tools Precision gear for the bench" [ref=f3e45] [cursor=pointer]:
+            - /url: /shop/?cat=tools
+            - img "Tools" [ref=f3e46]
+            - generic [ref=f3e47]:
+              - generic [ref=f3e48]: Tools
+              - generic [ref=f3e49]: Precision gear for the bench
+          - link "Tackle Bags Tackle Bags Carry it all, comfortably" [ref=f3e51] [cursor=pointer]:
+            - /url: /shop/?cat=tackle-bags
+            - img "Tackle Bags" [ref=f3e52]
+            - generic [ref=f3e53]:
+              - generic [ref=f3e54]: Tackle Bags
+              - generic [ref=f3e55]: Carry it all, comfortably
+          - link "Waterproof Gear Waterproof Gear Defy the elements" [ref=f3e57] [cursor=pointer]:
+            - /url: /shop/?cat=waterproof
+            - img "Waterproof Gear" [ref=f3e58]
+            - generic [ref=f3e59]:
+              - generic [ref=f3e60]: Waterproof Gear
+              - generic [ref=f3e61]: Defy the elements
+          - link "Electronics Electronics Tech for the serious angler" [ref=f3e63] [cursor=pointer]:
+            - /url: /shop/?cat=electronics
+            - img "Electronics" [ref=f3e64]
+            - generic [ref=f3e65]:
+              - generic [ref=f3e66]: Electronics
+              - generic [ref=f3e67]: Tech for the serious angler
+      - heading "Featured gear" [level=2] [ref=f3e70]
+      - generic [ref=f3e79]:
+        - generic [ref=f3e80]:
+          - heading "Built for the water." [level=2] [ref=f3e81]
+          - paragraph [ref=f3e82]: "Driftline started on a cold Colorado tailwater with a simple frustration: gear that wasn’t worthy of the passion. We make the storage, organization, and tools we always wanted — and nothing else."
+          - link "Read our story" [ref=f3e83] [cursor=pointer]:
+            - /url: /about/
+        - img "Crafted in Colorado" [ref=f3e85]
+      - generic [ref=f3e86]:
+        - heading "From the water" [level=2] [ref=f3e88]
+        - generic [ref=f3e89]:
+          - generic [ref=f3e91]:
+            - generic [ref=f3e92]: “
+            - paragraph [ref=f3e93]: The Line Wraps Pro ended 20 years of bird’s nests. Beautifully made.
+            - generic [ref=f3e94]: — Jordan M.
+          - generic [ref=f3e96]:
+            - generic [ref=f3e97]: “
+            - paragraph [ref=f3e98]: Tackle Tote swallows my whole kit and still looks sharp at the lodge.
+            - generic [ref=f3e99]: — Sasha K.
+          - generic [ref=f3e101]:
+            - generic [ref=f3e102]: “
+            - paragraph [ref=f3e103]: Finally gear that matches how serious I take the water.
+            - generic [ref=f3e104]: — Eli R.
+      - generic [ref=f3e107]:
+        - heading "Join the drift" [level=2] [ref=f3e108]
+        - paragraph [ref=f3e109]: Early drops, field notes, and 10% off your first order.
+        - generic [ref=f3e110]:
+          - textbox "you@email.com" [ref=f3e111]
+          - button "Subscribe" [ref=f3e112] [cursor=pointer]
+  - contentinfo [ref=f3e113]:
+    - generic [ref=f3e114]:
+      - generic [ref=f3e115]:
+        - generic [ref=f3e116]: DRIFTLINE
+        - paragraph [ref=f3e117]: Premium fishing lifestyle gear. Est. Colorado.
+      - generic [ref=f3e118]:
+        - generic [ref=f3e119]: Shop
+        - list [ref=f3e120]:
+          - listitem [ref=f3e121]:
+            - link "Line Storage" [ref=f3e122] [cursor=pointer]:
+              - /url: /shop/?cat=line-storage
+          - listitem [ref=f3e123]:
+            - link "Hook Boxes" [ref=f3e124] [cursor=pointer]:
+              - /url: /shop/?cat=hook-boxes
+          - listitem [ref=f3e125]:
+            - link "Lure Storage" [ref=f3e126] [cursor=pointer]:
+              - /url: /shop/?cat=lure-storage
+          - listitem [ref=f3e127]:
+            - link "Tools" [ref=f3e128] [cursor=pointer]:
+              - /url: /shop/?cat=tools
+          - listitem [ref=f3e129]:
+            - link "Tackle Bags" [ref=f3e130] [cursor=pointer]:
+              - /url: /shop/?cat=tackle-bags
+          - listitem [ref=f3e131]:
+            - link "Waterproof Gear" [ref=f3e132] [cursor=pointer]:
+              - /url: /shop/?cat=waterproof
+          - listitem [ref=f3e133]:
+            - link "Electronics" [ref=f3e134] [cursor=pointer]:
+              - /url: /shop/?cat=electronics
+      - generic [ref=f3e135]:
+        - generic [ref=f3e136]: Company
+        - list [ref=f3e137]:
+          - listitem [ref=f3e138]:
+            - link "Our Story" [ref=f3e139] [cursor=pointer]:
+              - /url: /about/
+          - listitem [ref=f3e140]:
+            - link "Account" [ref=f3e141] [cursor=pointer]:
+              - /url: /account/
+          - listitem [ref=f3e142]:
+            - link "Cart" [ref=f3e143] [cursor=pointer]:
+              - /url: /cart/
+      - generic [ref=f3e144]:
+        - generic [ref=f3e145]: Legal
+        - list [ref=f3e146]:
+          - listitem [ref=f3e147]:
+            - link "Privacy Policy" [ref=f3e148] [cursor=pointer]:
+              - /url: /privacy/
+          - listitem [ref=f3e149]:
+            - link "Refund Policy" [ref=f3e150] [cursor=pointer]:
+              - /url: /refund/
+          - listitem [ref=f3e151]:
+            - link "Terms of Service" [ref=f3e152] [cursor=pointer]:
+              - /url: /terms/
+    - generic [ref=f3e153]: © 2026 Driftline. Privacy · Refund · Terms · Built for the water.

@@ -1,0 +1,150 @@
+- generic [active] [ref=f2e1]:
+  - banner [ref=f2e2]:
+    - navigation [ref=f2e3]:
+      - link "DRIFTLINE" [ref=f2e4] [cursor=pointer]:
+        - /url: /
+      - generic [ref=f2e5]:
+        - link "Shop" [ref=f2e6] [cursor=pointer]:
+          - /url: /shop/
+        - link "Story" [ref=f2e7] [cursor=pointer]:
+          - /url: /about/
+        - link "Login" [ref=f2e8] [cursor=pointer]:
+          - /url: /account/
+      - button "Cart" [ref=f2e10] [cursor=pointer]
+  - main [ref=f2e11]:
+    - generic [ref=f2e12]:
+      - generic [ref=f2e13]:
+        - link "Home" [ref=f2e14] [cursor=pointer]:
+          - /url: /shop/
+        - text: /
+        - link "Shop" [ref=f2e15] [cursor=pointer]:
+          - /url: /shop/?cat=line-storage
+        - text: / Line Wraps Pro
+      - generic [ref=f2e16]:
+        - generic [ref=f2e17]:
+          - img "Line Wraps Pro" [ref=f2e19]
+          - generic [ref=f2e20]:
+            - button [ref=f2e21] [cursor=pointer]
+            - button [ref=f2e22] [cursor=pointer]
+            - button [ref=f2e23] [cursor=pointer]
+        - generic [ref=f2e24]:
+          - heading "Line Wraps Pro" [level=1] [ref=f2e25]
+          - generic [ref=f2e26]: ★ 4.8 (212 reviews) · SKU DL-LIN-01-I
+          - generic [ref=f2e27]: $38.00
+          - paragraph [ref=f2e28]: Magnetic-closure wraps hold up to 8 spools tangle-free.
+          - generic [ref=f2e29]:
+            - generic [ref=f2e30]: Color
+            - generic [ref=f2e31]:
+              - button "Ink" [ref=f2e32] [cursor=pointer]
+              - button "Moss" [ref=f2e33] [cursor=pointer]
+          - generic [ref=f2e34]:
+            - generic [ref=f2e35]:
+              - button "-" [ref=f2e36] [cursor=pointer]
+              - generic [ref=f2e37]: "1"
+              - button "+" [ref=f2e38] [cursor=pointer]
+            - button "Add to cart" [ref=f2e39] [cursor=pointer]
+          - generic [ref=f2e40]:
+            - generic [ref=f2e41]: Specs
+            - generic [ref=f2e42]:
+              - generic [ref=f2e43]:
+                - term [ref=f2e44]: Material
+                - definition [ref=f2e45]: Anodized aluminum
+              - generic [ref=f2e46]:
+                - term [ref=f2e47]: Capacity
+                - definition [ref=f2e48]: 8 spools
+              - generic [ref=f2e49]:
+                - term [ref=f2e50]: Weight
+                - definition [ref=f2e51]: 180g
+      - generic [ref=f2e52]:
+        - heading "You may also like" [level=2] [ref=f2e54]
+        - generic [ref=f2e55]:
+          - generic [ref=f2e56]:
+            - link [ref=f2e57] [cursor=pointer]:
+              - /url: /product/line-wraps-pro-moss/
+              - img "Line Wraps Pro" [ref=f2e59]
+            - generic [ref=f2e60]:
+              - link "Line Wraps Pro" [ref=f2e61] [cursor=pointer]:
+                - /url: /product/line-wraps-pro-moss/
+              - generic [ref=f2e62]: Moss
+              - generic [ref=f2e63]:
+                - generic [ref=f2e64]: $38.00
+                - generic [ref=f2e65]: ★ 4.8
+              - button "Add to cart" [ref=f2e66] [cursor=pointer]
+          - generic [ref=f2e67]:
+            - link [ref=f2e68] [cursor=pointer]:
+              - /url: /product/spool-wallet-ink/
+              - img "Spool Wallet" [ref=f2e70]
+            - generic [ref=f2e71]:
+              - link "Spool Wallet" [ref=f2e72] [cursor=pointer]:
+                - /url: /product/spool-wallet-ink/
+              - generic [ref=f2e73]: Ink
+              - generic [ref=f2e74]:
+                - generic [ref=f2e75]: $29.00
+                - generic [ref=f2e76]: ★ 4.6
+              - button "Add to cart" [ref=f2e77] [cursor=pointer]
+          - generic [ref=f2e78]:
+            - link [ref=f2e79] [cursor=pointer]:
+              - /url: /product/spool-wallet-moss/
+              - img "Spool Wallet" [ref=f2e81]
+            - generic [ref=f2e82]:
+              - link "Spool Wallet" [ref=f2e83] [cursor=pointer]:
+                - /url: /product/spool-wallet-moss/
+              - generic [ref=f2e84]: Moss
+              - generic [ref=f2e85]:
+                - generic [ref=f2e86]: $29.00
+                - generic [ref=f2e87]: ★ 4.6
+              - button "Add to cart" [ref=f2e88] [cursor=pointer]
+  - contentinfo [ref=f2e89]:
+    - generic [ref=f2e90]:
+      - generic [ref=f2e91]:
+        - generic [ref=f2e92]: DRIFTLINE
+        - paragraph [ref=f2e93]: Premium fishing lifestyle gear. Est. Colorado.
+      - generic [ref=f2e94]:
+        - generic [ref=f2e95]: Shop
+        - list [ref=f2e96]:
+          - listitem [ref=f2e97]:
+            - link "Line Storage" [ref=f2e98] [cursor=pointer]:
+              - /url: /shop/?cat=line-storage
+          - listitem [ref=f2e99]:
+            - link "Hook Boxes" [ref=f2e100] [cursor=pointer]:
+              - /url: /shop/?cat=hook-boxes
+          - listitem [ref=f2e101]:
+            - link "Lure Storage" [ref=f2e102] [cursor=pointer]:
+              - /url: /shop/?cat=lure-storage
+          - listitem [ref=f2e103]:
+            - link "Tools" [ref=f2e104] [cursor=pointer]:
+              - /url: /shop/?cat=tools
+          - listitem [ref=f2e105]:
+            - link "Tackle Bags" [ref=f2e106] [cursor=pointer]:
+              - /url: /shop/?cat=tackle-bags
+          - listitem [ref=f2e107]:
+            - link "Waterproof Gear" [ref=f2e108] [cursor=pointer]:
+              - /url: /shop/?cat=waterproof
+          - listitem [ref=f2e109]:
+            - link "Electronics" [ref=f2e110] [cursor=pointer]:
+              - /url: /shop/?cat=electronics
+      - generic [ref=f2e111]:
+        - generic [ref=f2e112]: Company
+        - list [ref=f2e113]:
+          - listitem [ref=f2e114]:
+            - link "Our Story" [ref=f2e115] [cursor=pointer]:
+              - /url: /about/
+          - listitem [ref=f2e116]:
+            - link "Account" [ref=f2e117] [cursor=pointer]:
+              - /url: /account/
+          - listitem [ref=f2e118]:
+            - link "Cart" [ref=f2e119] [cursor=pointer]:
+              - /url: /cart/
+      - generic [ref=f2e120]:
+        - generic [ref=f2e121]: Legal
+        - list [ref=f2e122]:
+          - listitem [ref=f2e123]:
+            - link "Privacy Policy" [ref=f2e124] [cursor=pointer]:
+              - /url: /privacy/
+          - listitem [ref=f2e125]:
+            - link "Refund Policy" [ref=f2e126] [cursor=pointer]:
+              - /url: /refund/
+          - listitem [ref=f2e127]:
+            - link "Terms of Service" [ref=f2e128] [cursor=pointer]:
+              - /url: /terms/
+    - generic [ref=f2e129]: © 2026 Driftline. Privacy · Refund · Terms · Built for the water.
